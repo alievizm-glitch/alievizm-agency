@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alievizm Agency | Dijital Reklam & Performans Ajansı — Bakü & Sumgayıt</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: {
+                            950: '#070709',
+                            900: '#0F1015',
+                            800: '#161821',
+                            700: '#1F2230',
+                        },
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        },
+                        electric: {
+                            500: '#6366F1',
+                            600: '#8B5CF6',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #070709;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(15, 16, 21, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold-500 selection:text-obsidian-950">
+
+    <!-- Arka Plan Parıltı Efektleri -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div class="absolute -top-40 -left-32 w-96 h-96 bg-gold-500/10 rounded-full blur-[130px]"></div>
+        <div class="absolute top-1/3 -right-32 w-[480px] h-[480px] bg-electric-500/10 rounded-full blur-[140px]"></div>
+        <div class="absolute bottom-0 left-1/4 w-96 h-96 bg-electric-600/10 rounded-full blur-[130px]"></div>
+    </div>
+
+    <!-- 1) STICKY NAVBAR -->
+    <header class="fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-obsidian-950/85 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Marka Logosu -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 via-gold-500 to-electric-500 flex items-center justify-center text-obsidian-950 font-display font-extrabold text-xl shadow-lg shadow-gold-500/20 group-hover:scale-105 transition-transform">
+                        A
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-extrabold text-xl tracking-tight text-white">
+                            Alievizm<span class="text-gold-400">.</span>
+                        </span>
+                        <span class="text-[10px] uppercase tracking-[0.25em] text-slate-400 -mt-1">Agency</span>
+                    </div>
+                </a>
+
+                <!-- Masaüstü Menü -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#hizmetler" class="text-sm font-medium text-slate-300 hover:text-gold-400 transition-colors">Hizmetler</a>
+                    <a href="#portfoy" class="text-sm font-medium text-slate-300 hover:text-gold-400 transition-colors">Portföy</a>
+                    <a href="#surec" class="text-sm font-medium text-slate-300 hover:text-gold-400 transition-colors">Süreç</a>
+                    <a href="#paketler" class="text-sm font-medium text-slate-300 hover:text-gold-400 transition-colors">Paketler</a>
+                    <a href="#iletisim" class="text-sm font-medium text-slate-300 hover:text-gold-400 transition-colors">İletişim</a>
+                </nav>
+
+                <!-- Sağ CTA & Mobil Buton -->
+                <div class="flex items-center gap-3">
+                    <a href="https://wa.me/994516162691?text=Merhaba%20Alievizm%20Agency%2C%20dijital%20reklam%20hizmetleriniz%20hakk%C4%B1nda%20teklif%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-obsidian-950 font-bold text-sm shadow-lg shadow-gold-500/20 transition-all hover:-translate-y-0.5">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>Teklif Al</span>
+                    </a>
+
+                    <button id="mobile-menu-btn" aria-label="Menüyü Aç/Kapat" class="md:hidden p-3 rounded-xl bg-obsidian-900 border border-white/10 text-slate-200 hover:text-gold-400">
+                        <i id="menu-icon" class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobil Menü -->
+        <div id="mobile-menu" class="hidden md:hidden bg-obsidian-900/95 backdrop-blur-2xl border-b border-white/10 px-4 pt-2 pb-6 space-y-2">
+            <a href="#hizmetler" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-gold-400">Hizmetler</a>
+            <a href="#portfoy" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-gold-400">Portföy</a>
+            <a href="#surec" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-gold-400">Süreç</a>
+            <a href="#paketler" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-gold-400">Paketler (AZN / TRY)</a>
+            <a href="#iletisim" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-gold-400">İletişim</a>
+            <div class="pt-2">
+                <a href="https://wa.me/994516162691?text=Merhaba%20Alievizm%20Agency%2C%20teklif%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full px-5 py-3.5 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 text-obsidian-950 font-bold text-base shadow-lg">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>WhatsApp ile Teklif Al</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10">
+
+        <!-- 2) HERO BÖLÜMÜ -->
+        <section class="pt-32 pb-20 lg:pt-44 lg:pb-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center max-w-4xl mx-auto">
+                <!-- Üst Rozet -->
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-obsidian-900 border border-white/10 text-gold-400 text-xs sm:text-sm font-medium mb-8 shadow-lg">
+                    <span class="w-2 h-2 rounded-full bg-gold-400 animate-ping"></span>
+                    <span>Alievizm Agency • Bakü & Sumgayıt Merkezli Dijital Güç</span>
+                </div>
+
+                <!-- Ana Başlık -->
+                <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white leading-[1.1] mb-6">
+                    Markanızı Dijitalde <br class="hidden sm:block">
+                    <span class="bg-gradient-to-r from-gold-400 via-gold-500 to-electric-500 bg-clip-text text-transparent">
+                        Zirveye Taşıyoruz
+                    </span>
+                </h1>
+
+                <!-- Alt Başlık -->
+                <p class="text-base sm:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed mb-10">
+                    Bakü, Sumgayıt ve Türkiye pazarlarında yüksek dönüşümlü performans reklamları, etkileyici kreatif tasarımlar ve modern web çözümleriyle markanızı rakiplerinizin önüne geçiriyoruz.
+                </p>
+
+                <!-- Çift CTA Butonu -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+                    <a href="https://wa.me/994516162691?text=Merhaba%20Alievizm%20Agency%2C%20markam%20i%C3%A7in%20h%C4%B1zl%C4%B1%20teklif%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-obsidian-950 font-bold text-base shadow-xl shadow-gold-500/25 transition-all hover:-translate-y-1 flex items-center justify-center gap-2.5">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>WhatsApp ile Hızlı Teklif</span>
+                    </a>
+                    <a href="#paketler" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-obsidian-900 hover:bg-obsidian-800 border border-white/10 text-white font-semibold text-base transition-all hover:-translate-y-1 flex items-center justify-center gap-2">
+                        <span>Paketleri İncele</span>
+                        <i class="fa-solid fa-arrow-down text-gold-400 text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- İstatistik Kartları -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 max-w-3xl mx-auto pt-8 border-t border-white/10">
+                    <div class="p-5 rounded-2xl glass-card border border-gold-500/20">
+                        <div class="font-display font-extrabold text-3xl sm:text-4xl text-gold-400 mb-1">
+                            +<span class="counter" data-target="320">0</span>%
+                        </div>
+                        <div class="text-sm text-slate-300 font-medium">Ortalama ROAS Getirisi</div>
+                    </div>
+                    <div class="p-5 rounded-2xl glass-card border border-white/10">
+                        <div class="font-display font-extrabold text-3xl sm:text-4xl text-white mb-1">
+                            <span class="counter" data-target="150">0</span>+
+                        </div>
+                        <div class="text-sm text-slate-400 font-medium">Başarılı Kampanya</div>
+                    </div>
+                    <div class="p-5 rounded-2xl glass-card border border-electric-500/20">
+                        <div class="font-display font-extrabold text-2xl sm:text-3xl text-electric-500 mb-1 mt-1">
+                            Bakü & Sumgayıt
+                        </div>
+                        <div class="text-sm text-slate-300 font-medium">Merkezli & Global Hizmet</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3) HİZMETLERİMİZ -->
+        <section id="hizmetler" class="py-20 lg:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5 reveal">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+                <div>
+                    <span class="text-gold-400 font-semibold text-sm uppercase tracking-wider">Hizmetlerimiz</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-5xl text-white mt-2">360° Dijital Büyüme Çözümleri</h2>
+                </div>
+                <p class="text-slate-400 max-w-md text-sm sm:text-base">
+                    Alievizm Agency olarak markanızın dijitaldeki her temas noktasını ölçülebilir satış ve prestije dönüştürüyoruz.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 1. Sosyal Medya Yönetimi -->
+                <div class="group p-8 rounded-3xl bg-obsidian-900 border border-white/10 hover:border-gold-500/50 transition-all duration-300 hover:-translate-y-1.5">
+                    <div class="w-14 h-14 rounded-2xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center text-gold-400 mb-6 group-hover:bg-gold-500 group-hover:text-obsidian-950 transition-all">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14"/></svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Sosyal Medya Yönetimi</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                        Instagram, TikTok ve LinkedIn hesaplarınız için düzenli içerik planlaması, yaratıcı post/story kurgusu ve aktif topluluk yönetimi.
+                    </p>
+                    <a href="https://wa.me/994516162691?text=Merhaba%20Alievizm%20Agency%2C%20Sosyal%20Medya%20Y%C3%B6netimi%20hizmeti%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-gold-400 group-hover:translate-x-1 transition-transform">
+                        <span>Bilgi Al</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- 2. Meta & Google Ads Performans Reklamları -->
+                <div class="group p-8 rounded-3xl bg-obsidian-900 border border-white/10 hover:border-electric-500/50 transition-all duration-300 hover:-translate-y-1.5">
+                    <div class="w-14 h-14 rounded-2xl bg-electric-500/10 border border-electric-500/20 flex items-center justify-center text-electric-500 mb-6 group-hover:bg-electric-500 group-hover:text-white transition-all">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Meta & Google Ads Performans Reklamları</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                        Doğru hedef kitle analizi, dönüşüm odaklı A/B testleri ve bütçe optimizasyonu ile reklam harcamalarınızdan maksimum ciro elde edin.
+                    </p>
+                    <a href="https://wa.me/994516162691?text=Merhaba%20Alievizm%20Agency%2C%20Meta%20%26%20Google%20Ads%20Performans%20Reklamlar%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-electric-500 group-hover:translate-x-1 transition-transform">
+                        <span>Bilgi Al</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- 3. Marka Kimliği & Grafik Tasarım -->
+                <div class="group p-8 rounded-3xl bg-obsidian-900 border border-white/10 hover:border-gold-500/50 transition-all duration-300 hover:-translate-y-1.5">
+                    <div class="w-14 h-14 rounded-2xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center text-gold-400 mb-6 group-hover:bg-gold-500 group-hover:text-obsidian-950 transition-all">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Marka Kimliği & Grafik Tasarım</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                        Özgün logo tasarımı, kurumsal kimlik rehberi, sosyal medya kreatifleri ve reklam afişleri ile markanıza lüks bir kimlik kazandırıyoruz.
+                    </p>
+                    <a href="https://wa.me/994516162691?text=Merhaba%20Alievizm%20Agency%2C%20Marka%20Kimli%C4%9Fi%20%26%20Grafik%20Tasar%C4%B1m%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-gold-400 group-hover:translate-x-1 transition-transform">
+                        <span>Bilgi Al</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- 4. Web Tasarım & Yazılım -->
+                <div class="group p-8 rounded-3xl bg-obsidian-900 border border-white/10 hover:border-electric-500/50 transition-all duration-300 hover:-translate-y-1.5">
+                    <div class="w-14 h-14 rounded-2xl bg-electric-500/10 border border-electric-500/20 flex items-center justify-center text-electric-500 mb-6 group-hover:bg-electric-500 group-hover:text-white transition-all">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Web Tasarım & Yazılım</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                        Hızlı açılan, mobil öncelikli, modern UI/UX standartlarında kurumsal web siteleri, landing page ve e-ticaret sistemleri kuruyoruz.
+                    </p>
+                    <a href="https://wa.me/994516162691?text=Merhaba%20Alievizm%20Agency%2C%20Web%20Tasar%C4%B1m%20%26%20Yaz%C4%B1l%C4%B1m%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-electric-500 group-hover:translate-x-1 transition-transform">
+                        <span>Bilgi Al</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- 5. Video Prodüksiyon & Reels -->
+                <div class="group p-8 rounded-3xl bg-obsidian-900 border border-white/10 hover:border-gold-500/50 transition-all duration-300 hover:-translate-y-1.5">
+                    <div class="w-14 h-14 rounded-2xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center text-gold-400 mb-6 group-hover:bg-gold-500 group-hover:text-obsidian-950 transition-all">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Video Prodüksiyon & Reels</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                        Bakü ve Sumgayıt'ta profesyonel çekim, dinamik kurgu, viral Reels/TikTok videoları ve dikkat çekici ürün tanıtım filmleri.
+                    </p>
+                    <a href="https://wa.me/994516162691?text=Merhaba%20Alievizm%20Agency%2C%20Video%20Prod%C3%BCksiyon%20%26%20Reels%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-gold-400 group-hover:translate-x-1 transition-transform">
+                        <span>Bilgi Al</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- 6. SEO & İçerik Stratejisi -->
+                <div class="group p-8 rounded-3xl bg-obsidian-900 border border-white/10 hover:border-electric-500/50 transition-all duration-300 hover:-translate-y-1.5">
+                    <div class="w-14 h-14 rounded-2xl bg-electric-500/10 border border-electric-500/20 flex items-center justify-center text-electric-500 mb-6 group-hover:bg-electric-500 group-hover:text-white transition-all">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">SEO & İçerik Stratejisi</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                        Google aramalarında organik olarak üst sıralara çıkmanızı sağlayan teknik SEO optimizasyonu ve otorite artırıcı içerik planları.
+                    </p>
+                    <a href="https://wa.me/994516162691?text=Merhaba%20Alievizm%20Agency%2C%20SEO%20%26%20%C4%B0%C3%A7erik%20Stratejisi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-electric-500 group-hover:translate-x-1 transition-transform">
+                        <span>Bilgi Al</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4) PORTFÖY / SEÇİLMİŞ PROJELER -->
+        <section id="portfoy" class="py-20 lg:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5 reveal">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-gold-400 font-semibold text-sm uppercase tracking-wider">Portföy & Sonuçlar</span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-white mt-2 mb-4">Seçilmiş Projeler</h2>
+                <p class="text-slate-400 text-sm sm:text-base">
+                    Farklı sektörlerdeki iş ortaklarımız için ürettiğimiz yaratıcı kampanyalar ve elde ettiğimiz somut büyüme metrikleri.
+                </p>
+            </div>
+
+            <!-- Filtre Butonları -->
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12">
+                <button data-filter="all" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-gold-400 text-obsidian-950 transition-all">
+                    Tümü
+                </button>
+                <button data-filter="social" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-obsidian-900 text-slate-300 hover:bg-obsidian-800 border border-white/10 transition-all">
+                    Sosyal Medya
+                </button>
+                <button data-filter="ads" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-obsidian-900 text-slate-300 hover:bg-obsidian-800 border border-white/10 transition-all">
+                    Performans Ads
+                </button>
+                <button data-filter="web" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-obsidian-900 text-slate-300 hover:bg-obsidian-800 border border-white/10 transition-all">
+                    Web & Marka
+                </button>
+            </div>
+
+            <!-- Portföy Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Proje 1 -->
+                <div class="portfolio-item group rounded-3xl bg-obsidian-900 border border-white/10 overflow-hidden hover:border-gold-500/40 transition-all" data-category="ads">
+                    <div class="relative h-56 overflow-hidden bg-obsidian-800">
+                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80" alt="Caspian Fashion E-Ticaret" onerror="this.src='https://placehold.co/800x600/0F1015/FBBF24?text=Caspian+Store'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian-900 via-obsidian-900/30 to-transparent"></div>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-lg bg-obsidian-950/85 backdrop-blur-md text-gold-400 text-xs font-bold border border-gold-500/20">
+                            Performans Ads
+                        </span>
+                        <span class="absolute bottom-4 left-4 px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-500/30">
+                            6.4x ROAS • +280% Satış
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display font-bold text-xl text-white mb-2">Caspian Luxury E-Ticaret</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">Meta dinamik katalog reklamları ve dönüşüm hunisi optimizasyonu ile 60 günde online sipariş hacmini 3.8 katına çıkardık.</p>
+                    </div>
+                </div>
+
+                <!-- Proje 2 -->
+                <div class="portfolio-item group rounded-3xl bg-obsidian-900 border border-white/10 overflow-hidden hover:border-electric-500/40 transition-all" data-category="web">
+                    <div class="relative h-56 overflow-hidden bg-obsidian-800">
+                        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80" alt="Absheron Tech Web & Marka" onerror="this.src='https://placehold.co/800x600/0F1015/6366F1?text=Absheron+Tech'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian-900 via-obsidian-900/30 to-transparent"></div>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-lg bg-obsidian-950/85 backdrop-blur-md text-electric-500 text-xs font-bold border border-electric-500/20">
+                            Web & Marka
+                        </span>
+                        <span class="absolute bottom-4 left-4 px-3 py-1 rounded-lg bg-electric-500/20 text-indigo-300 text-xs font-bold border border-electric-500/30">
+                            +%190 Form Dönüşümü
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display font-bold text-xl text-white mb-2">Absheron Solar & Enerji</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">Bakü merkezli enerji firması için kurumsal marka kimliği yenilemesi ve yüksek hızlı teklif toplama web platformu.</p>
+                    </div>
+                </div>
+
+                <!-- Proje 3 -->
+                <div class="portfolio-item group rounded-3xl bg-obsidian-900 border border-white/10 overflow-hidden hover:border-gold-500/40 transition-all" data-category="social">
+                    <div class="relative h-56 overflow-hidden bg-obsidian-800">
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" alt="Sumgayıt Lounge Sosyal Medya" onerror="this.src='https://placehold.co/800x600/0F1015/FBBF24?text=Baku+Gastro'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian-900 via-obsidian-900/30 to-transparent"></div>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-lg bg-obsidian-950/85 backdrop-blur-md text-gold-400 text-xs font-bold border border-gold-500/20">
+                            Sosyal Medya
+                        </span>
+                        <span class="absolute bottom-4 left-4 px-3 py-1 rounded-lg bg-gold-500/20 text-gold-300 text-xs font-bold border border-gold-500/30">
+                            1.8M+ Organik İzlenme
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display font-bold text-xl text-white mb-2">Baku & Sumgayıt Gastro Club</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">Profesyonel Reels prodüksiyonları ve yerel hedeflemeli kampanyalarla 4 ayda 32.000 organik takipçi ve tam doluluk.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5) ÇALIŞMA SÜRECİMİZ -->
+        <section id="surec" class="py-20 lg:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5 reveal">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-gold-400 font-semibold text-sm uppercase tracking-wider">Çalışma Sistemimiz</span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-white mt-2 mb-4">4 Adımda Dijital Dönüşüm</h2>
+                <p class="text-slate-400 text-sm sm:text-base">
+                    Her markaya özel veri odaklı strateji kurguluyor, şeffaf raporlarla büyümeyi adım adım yönetiyoruz.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="p-7 rounded-3xl bg-obsidian-900 border border-white/10">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="font-display font-extrabold text-4xl text-gold-400/25">01</span>
+                        <div class="w-10 h-10 rounded-xl bg-gold-500/10 text-gold-400 flex items-center justify-center">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </div>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Analiz & Strateji</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Sektör, rakip ve hedef kitle analizi yaparak markanıza en yüksek getiriyi sağlayacak yol haritasını oluşturuyoruz.</p>
+                </div>
+
+                <div class="p-7 rounded-3xl bg-obsidian-900 border border-white/10">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="font-display font-extrabold text-4xl text-electric-500/25">02</span>
+                        <div class="w-10 h-10 rounded-xl bg-electric-500/10 text-electric-500 flex items-center justify-center">
+                            <i class="fa-solid fa-palette"></i>
+                        </div>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Kreatif & Prodüksiyon</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Dikkat çekici görseller, ikna edici reklam metinleri ve yüksek etkileşimli video içerikler üretiyoruz.</p>
+                </div>
+
+                <div class="p-7 rounded-3xl bg-obsidian-900 border border-white/10">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="font-display font-extrabold text-4xl text-gold-400/25">03</span>
+                        <div class="w-10 h-10 rounded-xl bg-gold-500/10 text-gold-400 flex items-center justify-center">
+                            <i class="fa-solid fa-sliders"></i>
+                        </div>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Kampanya & Optimizasyon</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Reklamları yayına alıyor, günlük A/B testleriyle tıklama ve dönüşüm maliyetlerini minimuma indiriyoruz.</p>
+                </div>
+
+                <div class="p-7 rounded-3xl bg-obsidian-900 border border-white/10">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="font-display font-extrabold text-4xl text-electric-500/25">04</span>
+                        <div class="w-10 h-10 rounded-xl bg-electric-500/10 text-electric-500 flex items-center justify-center">
+                            <i class="fa-solid fa-chart-pie"></i>
+                        </div>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Raporlama & Ölçekleme</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Net verilerle büyüme raporunuzu sunuyor, yüksek performans veren kampanyaları ölçekleyerek cironuzu büyütüyoruz.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6) HİZMET PAKETLERİ (ÇİFT PARA BİRİMİ: AZN ₼ & TRY ₺) -->
+        <section id="paketler" class="py-20 lg:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5 reveal">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-gold-400 font-semibold text-sm uppercase tracking-wider">Şeffaf Fiyatlandırma</span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-white mt-2 mb-4">Hizmet Paketlerimiz</h2>
+                <p class="text-slate-400 text-sm sm:text-base mb-8">
+                    Azerbaycan (AZN ₼) ve Türkiye (TRY ₺) müşterilerimiz için esnek ödeme seçenekleri. Para birimini değiştirerek fiyatları inceleyebilirsiniz.
+                </p>
+
+                <!-- İnteraktif Para Birimi Seçici (AZN ₼ / TRY ₺) -->
+                <div class="inline-flex items-center p-1.5 rounded-2xl bg-obsidian-900 border border-white/10 shadow-xl" role="group" aria-label="Para Birimi Seçici">
+                    <button type="button" id="btn-azn" onclick="setCurrency('AZN')" class="px-6 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-gold-400 to-gold-500 text-obsidian-950 shadow-md transition-all">
+                        AZN (₼) Manat
+                    </button>
+                    <button type="button" id="btn-try" onclick="setCurrency('TRY')" class="px-6 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white transition-all">
+                        TRY (₺) Türk Lirası
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch mt-12">
+                <!-- Paket 1: Başlangıç -->
+                <div class="p-8 rounded-3xl bg-obsidian-900 border border-white/10 flex flex-col justify-between hover:border-white/20 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-display font-bold text-2xl text-white">Başlangıç</h3>
+                            <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 text-xs font-medium">Girişimler İçin</span>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-6">Dijitalde profesyonel görünüm kazanmak ve düzenli müşteri akışı başlatmak isteyen markalar için.</p>
+                        
+                        <!-- Çift Para Birimi Alanı -->
+                        <div class="mb-8 p-4 rounded-2xl bg-obsidian-950/80 border border-white/5">
+                            <div class="flex items-baseline gap-2">
+                                <span id="price-starter-main" class="font-display font-extrabold text-4xl text-white">450 ₼</span>
+                                <span class="text-slate-400 text-sm">/ aylık</span>
+                            </div>
+                            <div id="price-starter-sub" class="text-xs font-medium text-gold-400/90 mt-1">
+                                Karşılığı: 12.500 ₺ / aylık
+                            </div>
+                        </div>
+
+                        <ul class="space-y-4 text-sm text-slate-300 mb-8">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-400"></i> 2 Sosyal Medya Platformu Yönetimi</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-400"></i> Aylık 12 Tasarım Post + 4 Reels Kurgusu</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-400"></i> Meta (Instagram / Facebook) Reklam Kurulumu</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-400"></i> Aylık Detaylı Performans Raporu</li>
+                            <li class="flex items-center gap-3 text-slate-600"><i class="fa-solid fa-xmark"></i> Google Ads & Teknik SEO</li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="orderPackageWhatsApp('Başlangıç', '450 ₼', '12.500 ₺')" class="w-full py-4 rounded-2xl bg-obsidian-800 hover:bg-obsidian-700 border border-white/10 text-white font-bold text-sm transition-all flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-gold-400 text-base"></i>
+                        <span>Paketi Seç (WhatsApp)</span>
+                    </button>
+                </div>
+
+                <!-- Paket 2: Büyüme (En Popüler) -->
+                <div class="p-8 rounded-3xl bg-gradient-to-b from-obsidian-800 to-obsidian-900 border-2 border-gold-400 shadow-2xl shadow-gold-500/15 flex flex-col justify-between relative lg:-translate-y-4">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-gold-400 to-gold-500 text-obsidian-950 font-extrabold text-xs uppercase tracking-wider shadow-lg">
+                        En Popüler Paket
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-4 mt-2">
+                            <h3 class="font-display font-bold text-2xl text-white">Büyüme</h3>
+                            <span class="px-3 py-1 rounded-full bg-gold-500/15 text-gold-400 text-xs font-bold">Yüksek Dönüşüm</span>
+                        </div>
+                        <p class="text-slate-300 text-sm mb-6">Satışlarını agresif şekilde büyütmek ve pazar payını hızla artırmak isteyen işletmeler için en ideal seçim.</p>
+                        
+                        <!-- Çift Para Birimi Alanı -->
+                        <div class="mb-8 p-4 rounded-2xl bg-obsidian-950/90 border border-gold-500/20">
+                            <div class="flex items-baseline gap-2">
+                                <span id="price-growth-main" class="font-display font-extrabold text-4xl text-gold-400">850 ₼</span>
+                                <span class="text-slate-400 text-sm">/ aylık</span>
+                            </div>
+                            <div id="price-growth-sub" class="text-xs font-medium text-slate-300 mt-1">
+                                Karşılığı: 22.500 ₺ / aylık
+                            </div>
+                        </div>
+
+                        <ul class="space-y-4 text-sm text-slate-200 mb-8">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-400"></i> 3 Sosyal Medya Platformu Tam Yönetim</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-400"></i> Aylık 20 Tasarım Post + 8 Profesyonel Reels</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-400"></i> Meta Ads + Google Ads Performans Yönetimi</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-400"></i> Pixel & Dönüşüm Hunisi (Funnel) Kurulumu</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-400"></i> 15 Günde Bir Strateji & Büyüme Toplantısı</li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="orderPackageWhatsApp('Büyüme (En Popüler)', '850 ₼', '22.500 ₺')" class="w-full py-4 rounded-2xl bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-obsidian-950 font-bold text-sm shadow-lg shadow-gold-500/25 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>Paketi Seç (WhatsApp)</span>
+                    </button>
+                </div>
+
+                <!-- Paket 3: Kurumsal -->
+                <div class="p-8 rounded-3xl bg-obsidian-900 border border-white/10 flex flex-col justify-between hover:border-electric-500/40 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-display font-bold text-2xl text-white">Kurumsal</h3>
+                            <span class="px-3 py-1 rounded-full bg-electric-500/15 text-electric-500 text-xs font-bold">360° Tam Ekip</span>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-6">Pazar lideri olmayı hedefleyen markalar için yerinde prodüksiyon ve tam kapsamlı dijital ajans desteği.</p>
+                        
+                        <!-- Çift Para Birimi Alanı -->
+                        <div class="mb-8 p-4 rounded-2xl bg-obsidian-950/80 border border-white/5">
+                            <div class="flex items-baseline gap-2">
+                                <span id="price-enterprise-main" class="font-display font-extrabold text-4xl text-white">1.650 ₼</span>
+                                <span class="text-slate-400 text-sm">/ aylık</span>
+                            </div>
+                            <div id="price-enterprise-sub" class="text-xs font-medium text-electric-500 mt-1">
+                                Karşılığı: 45.000 ₺ / aylık
+                            </div>
+                        </div>
+
+                        <ul class="space-y-4 text-sm text-slate-300 mb-8">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-electric-500"></i> Tüm Dijital Kanallarda 360° Yönetim</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-electric-500"></i> Bakü & Sumgayıt Yerinde Video Prodüksiyon</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-electric-500"></i> Özel Web Sitesi / Landing Page & CRO</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-electric-500"></i> Teknik SEO & Influencer Kampanya Yönetimi</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-electric-500"></i> Özel Hesap Yöneticisi & 7/24 Öncelikli Destek</li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="orderPackageWhatsApp('Kurumsal', '1.650 ₼', '45.000 ₺')" class="w-full py-4 rounded-2xl bg-obsidian-800 hover:bg-obsidian-700 border border-white/10 text-white font-bold text-sm transition-all flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-electric-500 text-base"></i>
+                        <span>Paketi Seç (WhatsApp)</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7) İLETİŞİM & HIZLI PROJE FORMU -->
+        <section id="iletisim" class="py-20 lg:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5 reveal">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <!-- Sol: Doğrudan Tıklanabilir İletişim Kartları -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="text-gold-400 font-semibold text-sm uppercase tracking-wider">İletişim</span>
+                        <h2 class="font-display font-bold text-3xl sm:text-5xl text-white mt-2 mb-4">Hemen Tanışalım.</h2>
+                        <p class="text-slate-400 text-base leading-relaxed">
+                            Bakü ve Sumgayıt'taki ekibimizle yüz yüze veya dünyanın her yerinden online olarak markanızı büyütmeye hazırız.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- WhatsApp Kartı -->
+                        <a href="https://wa.me/994516162691?text=Merhaba%20Alievizm%20Agency%2C%20projem%20hakk%C4%B1nda%20g%C3%B6r%C3%BC%C5%9Fmek%20istiyorum." target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-5 rounded-2xl bg-obsidian-900 border border-white/10 hover:border-emerald-500/50 transition-all group">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition-transform">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400 font-medium">WhatsApp & Telefon (7/24 Hızlı Yanıt)</div>
+                                <div class="text-white font-display font-bold text-lg group-hover:text-emerald-400 transition-colors">+994 51 616 26 91</div>
+                            </div>
+                        </a>
+
+                        <!-- E-Posta Kartı -->
+                        <a href="mailto:alievizm@gmail.com" class="flex items-center gap-4 p-5 rounded-2xl bg-obsidian-900 border border-white/10 hover:border-gold-500/50 transition-all group">
+                            <div class="w-12 h-12 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400 font-medium">E-Posta Adresimiz</div>
+                                <div class="text-white font-display font-bold text-lg group-hover:text-gold-400 transition-colors">alievizm@gmail.com</div>
+                            </div>
+                        </a>
+
+                        <!-- Konum Kartı -->
+                        <div class="flex items-center gap-4 p-5 rounded-2xl bg-obsidian-900 border border-white/10">
+                            <div class="w-12 h-12 rounded-xl bg-electric-500/15 text-electric-500 flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400 font-medium">Ofis & Hizmet Bölgelerimiz</div>
+                                <div class="text-white font-display font-bold text-lg">Bakü & Sumgayıt, Azerbaycan</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sağ: WhatsApp Entegreli Hızlı Teklif Formu -->
+                <div class="lg:col-span-7">
+                    <div class="p-6 sm:p-10 rounded-3xl bg-obsidian-900 border border-white/10 shadow-2xl">
+                        <h3 class="font-display font-bold text-2xl text-white mb-2">Hızlı Proje Briefi Oluştur</h3>
+                        <p class="text-slate-400 text-sm mb-6">Bilgilerinizi doldurun, mesajınız otomatik hazırlanarak doğrudan WhatsApp hattımıza yönlendirilsin.</p>
+                        
+                        <form id="whatsapp-brief-form" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="client-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Adınız Soyadınız *</label>
+                                    <input type="text" id="client-name" required placeholder="Örn: Orhan Aliyev" class="w-full px-4 py-3.5 rounded-xl bg-obsidian-950 border border-white/10 text-white placeholder-slate-600 focus:outline-none focus:border-gold-400 transition-colors">
+                                </div>
+                                <div>
+                                    <label for="client-brand" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Marka / Şirket Adı *</label>
+                                    <input type="text" id="client-brand" required placeholder="Örn: Caspian Store" class="w-full px-4 py-3.5 rounded-xl bg-obsidian-950 border border-white/10 text-white placeholder-slate-600 focus:outline-none focus:border-gold-400 transition-colors">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="client-service" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">İlgilendiğiniz Hizmet</label>
+                                    <select id="client-service" class="w-full px-4 py-3.5 rounded-xl bg-obsidian-950 border border-white/10 text-white focus:outline-none focus:border-gold-400 transition-colors">
+                                        <option value="Sosyal Medya Yönetimi">Sosyal Medya Yönetimi</option>
+                                        <option value="Meta & Google Ads Performans Reklamları">Meta & Google Ads Performans Reklamları</option>
+                                        <option value="Marka Kimliği & Grafik Tasarım">Marka Kimliği & Grafik Tasarım</option>
+                                        <option value="Web Tasarım & Yazılım">Web Tasarım & Yazılım</option>
+                                        <option value="Video Prodüksiyon & Reels">Video Prodüksiyon & Reels</option>
+                                        <option value="SEO & İçerik Stratejisi">SEO & İçerik Stratejisi</option>
+                                        <option value="360° Tam Ajans Hizmeti">360° Tam Ajans Hizmeti</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="client-budget" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Tercih Edilen Bütçe / Paket</label>
+                                    <select id="client-budget" class="w-full px-4 py-3.5 rounded-xl bg-obsidian-950 border border-white/10 text-white focus:outline-none focus:border-gold-400 transition-colors">
+                                        <option value="Başlangıç Paketi (450 ₼ / 12.500 ₺)">Başlangıç Paketi (450 ₼ / 12.500 ₺)</option>
+                                        <option value="Büyüme Paketi (850 ₼ / 22.500 ₺)" selected>Büyüme Paketi (850 ₼ / 22.500 ₺)</option>
+                                        <option value="Kurumsal Paket (1.650 ₼ / 45.000 ₺)">Kurumsal Paket (1.650 ₼ / 45.000 ₺)</option>
+                                        <option value="Özel Proje Bütçesi">Özel Proje Bütçesi</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="client-note" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Proje Detayları</label>
+                                <textarea id="client-note" rows="3" placeholder="Hedeflerinizden ve markanızdan kısaca bahsedin..." class="w-full px-4 py-3.5 rounded-xl bg-obsidian-950 border border-white/10 text-white placeholder-slate-600 focus:outline-none focus:border-gold-400 transition-colors"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-obsidian-950 font-bold text-base shadow-xl shadow-gold-500/20 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2.5">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                                <span>WhatsApp ile Teklif Gönder</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 8) FOOTER -->
+    <footer class="relative z-10 border-t border-white/10 bg-obsidian-900/90 pt-16 pb-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <!-- Marka -->
+                <div class="lg:col-span-2 space-y-4">
+                    <a href="#" class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 via-gold-500 to-electric-500 flex items-center justify-center text-obsidian-950 font-display font-extrabold text-xl">
+                            A
+                        </div>
+                        <span class="font-display font-extrabold text-2xl text-white">Alievizm<span class="text-gold-400">.</span> Agency</span>
+                    </a>
+                    <p class="text-slate-400 text-sm max-w-md leading-relaxed">
+                        Bakü ve Sumgayıt merkezli yeni nesil dijital reklam ajansı. Performans pazarlaması, kreatif tasarım ve modern web teknolojileriyle markanızı büyütüyoruz.
+                    </p>
+                </div>
+
+                <!-- Hızlı Linkler -->
+                <div>
+                    <h4 class="font-display font-bold text-white mb-4">Hızlı Erişim</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#hizmetler" class="hover:text-gold-400 transition-colors">Hizmetlerimiz</a></li>
+                        <li><a href="#portfoy" class="hover:text-gold-400 transition-colors">Seçilmiş Projeler</a></li>
+                        <li><a href="#surec" class="hover:text-gold-400 transition-colors">Çalışma Sürecimiz</a></li>
+                        <li><a href="#paketler" class="hover:text-gold-400 transition-colors">Paketler (AZN / TRY)</a></li>
+                        <li><a href="#iletisim" class="hover:text-gold-400 transition-colors">İletişim</a></li>
+                    </ul>
+                </div>
+
+                <!-- İletişim & Konum -->
+                <div>
+                    <h4 class="font-display font-bold text-white mb-4">İletişim & Konum</h4>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li>
+                            <a href="https://wa.me/994516162691" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 hover:text-emerald-400 transition-colors">
+                                <i class="fa-brands fa-whatsapp text-emerald-400"></i>
+                                <span>+994 51 616 26 91</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="mailto:alievizm@gmail.com" class="flex items-center gap-2.5 hover:text-gold-400 transition-colors">
+                                <i class="fa-solid fa-envelope text-gold-400"></i>
+                                <span>alievizm@gmail.com</span>
+                            </a>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-location-dot text-electric-500"></i>
+                            <span>Bakü & Sumgayıt, Azerbaycan</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 Alievizm Agency. Tüm hakları saklıdır.</p>
+                <p>Bakü • Sumgayıt • Türkiye</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SAĞ ALT SABİT WHATSAPP BUTONU -->
+    <a href="https://wa.me/994516162691?text=Merhaba%20Alievizm%20Agency%2C%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ile Hızlı İletişim" class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white shadow-2xl shadow-emerald-500/40 flex items-center justify-center text-3xl transition-transform hover:scale-110">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- JAVASCRIPT ETKİLEŞİMLERİ -->
+    <script>
+        // 1. Mobil Menü Aç/Kapat
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            } else {
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+            }
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            });
+        });
+
+        // 2. Çift Para Birimi Geçişi (AZN ₼ / TRY ₺)
+        let currentCurrency = 'AZN';
+
+        const pricingData = {
+            starter: { azn: '450 ₼', try: '12.500 ₺' },
+            growth: { azn: '850 ₼', try: '22.500 ₺' },
+            enterprise: { azn: '1.650 ₼', try: '45.000 ₺' }
+        };
+
+        function setCurrency(currency) {
+            currentCurrency = currency;
+            const btnAzn = document.getElementById('btn-azn');
+            const btnTry = document.getElementById('btn-try');
+
+            if (currency === 'AZN') {
+                btnAzn.className = 'px-6 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-gold-400 to-gold-500 text-obsidian-950 shadow-md transition-all';
+                btnTry.className = 'px-6 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white transition-all';
+
+                document.getElementById('price-starter-main').textContent = pricingData.starter.azn;
+                document.getElementById('price-starter-sub').textContent = `Karşılığı: ${pricingData.starter.try} / aylık`;
+
+                document.getElementById('price-growth-main').textContent = pricingData.growth.azn;
+                document.getElementById('price-growth-sub').textContent = `Karşılığı: ${pricingData.growth.try} / aylık`;
+
+                document.getElementById('price-enterprise-main').textContent = pricingData.enterprise.azn;
+                document.getElementById('price-enterprise-sub').textContent = `Karşılığı: ${pricingData.enterprise.try} / aylık`;
+            } else {
+                btnTry.className = 'px-6 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-gold-400 to-gold-500 text-obsidian-950 shadow-md transition-all';
+                btnAzn.className = 'px-6 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white transition-all';
+
+                document.getElementById('price-starter-main').textContent = pricingData.starter.try;
+                document.getElementById('price-starter-sub').textContent = `Karşılığı: ${pricingData.starter.azn} / aylık`;
+
+                document.getElementById('price-growth-main').textContent = pricingData.growth.try;
+                document.getElementById('price-growth-sub').textContent = `Karşılığı: ${pricingData.growth.azn} / aylık`;
+
+                document.getElementById('price-enterprise-main').textContent = pricingData.enterprise.try;
+                document.getElementById('price-enterprise-sub').textContent = `Karşılığı: ${pricingData.enterprise.azn} / aylık`;
+            }
+        }
+
+        // 3. Paket Seçildiğinde Doğrudan WhatsApp'a Yönlendirme
+        function orderPackageWhatsApp(packageName, priceAzn, priceTry) {
+            const activePrice = currentCurrency === 'AZN' ? `${priceAzn} (${priceTry})` : `${priceTry} (${priceAzn})`;
+            const text = `Merhaba Alievizm Agency! *${packageName}* paketini (${activePrice}) seçmek ve detayları görüşmek istiyorum.`;
+            const url = `https://wa.me/994516162691?text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        // 4. İletişim Formunu WhatsApp Mesajına Çevirme
+        document.getElementById('whatsapp-brief-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('client-name').value.trim();
+            const brand = document.getElementById('client-brand').value.trim();
+            const service = document.getElementById('client-service').value;
+            const budget = document.getElementById('client-budget').value;
+            const note = document.getElementById('client-note').value.trim();
+
+            let message = `Merhaba Alievizm Agency! Web siteniz üzerinden teklif talebi gönderiyorum:\n\n`;
+            message += `• *Ad Soyad:* ${name}\n`;
+            message += `• *Marka/Şirket:* ${brand}\n`;
+            message += `• *Hizmet:* ${service}\n`;
+            message += `• *Paket/Bütçe:* ${budget}\n`;
+            if (note) {
+                message += `• *Proje Notu:* ${note}\n`;
+            }
+
+            const whatsappUrl = `https://wa.me/994516162691?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        });
+
+        // 5. Portföy Filtreleme
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.className = 'filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-obsidian-900 text-slate-300 hover:bg-obsidian-800 border border-white/10 transition-all';
+                });
+                btn.className = 'filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-gold-400 text-obsidian-950 transition-all';
+
+                const filter = btn.getAttribute('data-filter');
+                portfolioItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 6. Scroll Reveal & Sayaç Animasyonu
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            revealElements.forEach(el => {
+                const top = el.getBoundingClientRect().top;
+                if (top < windowHeight - 80) {
+                    el.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', () => {
+            revealOnScroll();
+            // Hero Sayaç Animasyonu
+            document.querySelectorAll('.counter').forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const duration = 1500;
+                const stepTime = 20;
+                const steps = duration / stepTime;
+                const increment = target / steps;
+                let current = 0;
+
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        counter.textContent = target;
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = Math.floor(current);
+                    }
+                }, stepTime);
+            });
+        });
+    </script>
+</body>
+  </html>
