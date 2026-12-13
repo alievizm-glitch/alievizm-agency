@@ -7,9 +7,8 @@
   <style>
     :root {
       --bg-main: #05060a;
-      --bg-surface: rgba(16, 19, 29, 0.72);
-      --bg-card: rgba(20, 24, 36, 0.85);
-      --bg-card-hover: rgba(28, 33, 50, 0.95);
+      --bg-card: rgba(20, 24, 36, 0.88);
+      --bg-card-hover: rgba(28, 33, 50, 0.96);
       --border: rgba(255, 255, 255, 0.08);
       --border-gold: rgba(245, 158, 11, 0.45);
       --text-main: #f8fafc;
@@ -19,6 +18,7 @@
       --purple: #8b5cf6;
       --green: #10b981;
       --cyan: #06b6d4;
+      --red: #ef4444;
     }
 
     * {
@@ -75,7 +75,6 @@
       padding: 9px 14px;
       font-size: 0.84rem;
       font-weight: 800;
-      letter-spacing: 0.2px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -95,15 +94,14 @@
       border-radius: 999px;
       font-size: 0.74rem;
       font-weight: 900;
-      letter-spacing: 0.5px;
     }
 
-    /* GLASS HEADER */
+    /* HEADER */
     header {
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(5, 6, 10, 0.82);
+      background: rgba(5, 6, 10, 0.86);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
@@ -123,7 +121,6 @@
       gap: 11px;
       font-weight: 900;
       font-size: 1.22rem;
-      letter-spacing: -0.4px;
     }
 
     .brand-icon {
@@ -153,9 +150,31 @@
       position: relative;
     }
 
+    .live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .live-dot::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+    }
+
     /* HORIZONTAL SWIPE CATEGORY BAR */
     .cat-bar-wrap {
-      background: rgba(12, 15, 24, 0.9);
+      background: rgba(12, 15, 24, 0.92);
       border-bottom: 1px solid rgba(245, 158, 11, 0.22);
       padding: 10px 0;
     }
@@ -197,7 +216,6 @@
     .cat-tab:hover {
       border-color: var(--border-gold);
       color: var(--text-main);
-      background: rgba(255, 255, 255, 0.06);
     }
 
     .cat-tab.active {
@@ -217,7 +235,6 @@
       background: linear-gradient(135deg, #34d399, #059669);
       color: #04130d;
       border-color: #10b981;
-      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
     }
 
     .count-badge {
@@ -231,7 +248,7 @@
 
     .tab-panel {
       display: none;
-      animation: panelSlide 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: panelSlide 0.28s ease;
     }
 
     .tab-panel.active {
@@ -289,6 +306,285 @@
     .escrow-desc {
       font-size: 0.87rem;
       color: #cbd5e1;
+    }
+
+    /* PUBG STICKER STUDIO (7 AZN PAKET) */
+    .sticker-studio {
+      background: linear-gradient(145deg, rgba(139, 92, 246, 0.12), rgba(245, 158, 11, 0.08));
+      border: 1.5px solid rgba(245, 158, 11, 0.45);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .sticker-studio-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .sticker-studio-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .sticker-price-tag {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #05060a;
+      font-size: 0.74rem;
+      font-weight: 900;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .sticker-price-tag.unlocked {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #04130d;
+    }
+
+    .sticker-cat-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .sticker-cat-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .st-cat-btn {
+      background: rgba(5, 6, 10, 0.78);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .st-cat-btn.active {
+      border-color: var(--gold);
+      color: var(--gold-light);
+      background: rgba(245, 158, 11, 0.14);
+    }
+
+    .sticker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+      gap: 8px;
+      max-height: 240px;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin-bottom: 12px;
+    }
+
+    .sticker-item {
+      position: relative;
+      background: #080a10;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 5px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.18s;
+      user-select: none;
+    }
+
+    .sticker-item:hover {
+      border-color: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .sticker-item.selected {
+      border-color: var(--green);
+      background: rgba(16, 185, 129, 0.16);
+    }
+
+    .sticker-badge-icon {
+      width: 40px;
+      height: 40px;
+      margin: 0 auto 5px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.22rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .st-mythic { background: linear-gradient(135deg, #9f1239, #f43f5e); }
+    .st-glacier { background: linear-gradient(135deg, #0369a1, #38bdf8); }
+    .st-gold { background: linear-gradient(135deg, #92400e, #fbbf24); }
+    .st-xsuit { background: linear-gradient(135deg, #5b21b6, #c084fc); }
+    .st-car { background: linear-gradient(135deg, #b91c1c, #f97316); }
+    .st-gear { background: linear-gradient(135deg, #065f46, #34d399); }
+
+    .sticker-name {
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      line-height: 1.2;
+    }
+
+    .sticker-lock-overlay {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background: rgba(5, 6, 10, 0.88);
+      color: var(--gold-light);
+      font-size: 0.63rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 6px;
+      border: 1px solid var(--border-gold);
+    }
+
+    .sticker-builder-row {
+      display: grid;
+      grid-template-columns: 1fr 78px auto;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .sticker-builder-row input {
+      padding: 9px 10px !important;
+      font-size: 0.83rem !important;
+    }
+
+    .selected-stickers-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .added-sticker-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(5, 6, 10, 0.88);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    .added-sticker-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mini-sticker-pill {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.84rem;
+      flex-shrink: 0;
+    }
+
+    /* CARD STICKER DISPLAY (TELEGRAM STYLE) */
+    .card-sticker-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 10px 0 14px;
+      background: rgba(5, 6, 10, 0.65);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .card-sticker-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    .card-sticker-lvl {
+      color: var(--gold-light);
+      font-weight: 800;
+    }
+
+    /* MODAL FOR 7 AZN STICKER PACK */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 4, 8, 0.88);
+      backdrop-filter: blur(10px);
+      z-index: 6000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #10131e;
+      border: 1.5px solid var(--border-gold);
+      border-radius: 22px;
+      max-width: 440px;
+      width: 100%;
+      padding: 26px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-card h3 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin: 10px 0 8px;
+      color: var(--gold-light);
+    }
+
+    .modal-card p {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+    }
+
+    .unlock-code-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .unlock-code-row input {
+      flex: 1;
+      background: #07090f;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      outline: none;
     }
 
     /* EMPTY STATE */
@@ -352,7 +648,6 @@
       background: var(--bg-card-hover);
       border-color: var(--border-gold);
       transform: translateY(-4px);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
     }
 
     .acc-media-box {
@@ -364,7 +659,7 @@
 
     .acc-main-media {
       width: 100%;
-      height: 210px;
+      height: 215px;
       object-fit: cover;
       display: block;
       cursor: pointer;
@@ -391,12 +686,6 @@
       border: 1.5px solid var(--border);
       cursor: pointer;
       flex-shrink: 0;
-      transition: 0.15s;
-    }
-
-    .acc-thumb-item:hover {
-      border-color: var(--gold-light);
-      transform: scale(1.05);
     }
 
     .acc-body {
@@ -439,7 +728,7 @@
 
     .acc-specs {
       list-style: none;
-      margin: 8px 0 16px;
+      margin: 6px 0 14px;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -553,6 +842,37 @@
       justify-content: center;
     }
 
+    .upload-progress-wrap {
+      display: none;
+      margin-top: 12px;
+      background: #080a10;
+      border: 1px solid var(--border-gold);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .upload-progress-text {
+      font-size: 0.82rem;
+      color: var(--gold-light);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .upload-progress-track {
+      width: 100%;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .upload-progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--green));
+      transition: width 0.2s ease;
+    }
+
     /* LIGHTBOX MODAL */
     .lightbox {
       display: none;
@@ -598,7 +918,7 @@
       cursor: pointer;
     }
 
-    /* LANGUAGE DROPDOWN */
+    /* LANGUAGE DROPDOWN (YALNIZ 4 DİL) */
     .lang-btn {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -606,16 +926,11 @@
       padding: 8px 13px;
       border-radius: 10px;
       font-size: 0.86rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 6px;
-      transition: 0.2s;
-    }
-
-    .lang-btn:hover {
-      border-color: var(--gold);
     }
 
     .lang-dropdown {
@@ -623,20 +938,13 @@
       position: absolute;
       top: 48px;
       right: 0;
-      width: 310px;
-      max-height: 360px;
-      overflow-y: auto;
+      width: 210px;
       background: #121520;
       border: 1px solid var(--border-gold);
       border-radius: 14px;
-      padding: 10px;
+      padding: 8px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
       z-index: 2000;
-    }
-
-    [dir="rtl"] .lang-dropdown {
-      right: auto;
-      left: 0;
     }
 
     .lang-dropdown.open {
@@ -644,38 +952,38 @@
     }
 
     .lang-dropdown-title {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.8px;
       color: var(--gold-light);
-      padding: 4px 8px 8px;
+      padding: 4px 8px 7px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .lang-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
     }
 
     .lang-option {
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid transparent;
       color: var(--text-main);
-      padding: 7px 9px;
+      padding: 8px 10px;
       border-radius: 8px;
-      font-size: 0.82rem;
+      font-size: 0.85rem;
+      font-weight: 600;
       text-align: left;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 6px;
-      transition: 0.15s;
+      gap: 8px;
     }
 
     .lang-option:hover, .lang-option.active {
-      background: rgba(245, 158, 11, 0.15);
+      background: rgba(245, 158, 11, 0.16);
       border-color: var(--border-gold);
       color: var(--gold-light);
     }
@@ -693,13 +1001,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: transform 0.2s, box-shadow 0.2s;
       box-shadow: 0 6px 22px rgba(245, 158, 11, 0.28);
-    }
-
-    .btn-gold:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 28px rgba(245, 158, 11, 0.45);
     }
 
     .btn-green {
@@ -715,13 +1017,12 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: 0.2s;
       box-shadow: 0 6px 22px rgba(16, 185, 129, 0.28);
     }
 
-    .btn-green:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 28px rgba(16, 185, 129, 0.45);
+    .btn-green:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     .btn-outline {
@@ -737,378 +1038,92 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: 0.2s;
     }
 
-    .btn-outline:hover {
-      border-color: var(--gold);
-      background: rgba(245, 158, 11, 0.08);
-    }
-
-    /* HERO */
-    .hero {
-      padding: 60px 0 48px;
-      text-align: center;
-    }
-
+    /* HERO, SERVICES, PRICING, CONTACT */
+    .hero { padding: 60px 0 48px; text-align: center; }
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid var(--border-gold);
-      color: var(--gold-light);
-      padding: 6px 16px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-bottom: 20px;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(245, 158, 11, 0.12); border: 1px solid var(--border-gold);
+      color: var(--gold-light); padding: 6px 16px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 700; margin-bottom: 20px;
     }
-
     .hero h1 {
-      font-size: clamp(2.1rem, 5vw, 3.65rem);
-      font-weight: 900;
-      line-height: 1.12;
-      letter-spacing: -1px;
-      max-width: 840px;
-      margin: 0 auto 18px;
+      font-size: clamp(2.1rem, 5vw, 3.65rem); font-weight: 900; line-height: 1.12;
+      max-width: 840px; margin: 0 auto 18px;
     }
-
     .hero h1 span {
       background: linear-gradient(90deg, #fde68a, #f59e0b, #a855f7);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
+    .hero p { color: var(--text-muted); font-size: 1.05rem; max-width: 650px; margin: 0 auto 30px; }
+    .hero-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 44px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 840px; margin: 0 auto; }
+    .stat-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 20px 14px; }
+    .stat-num { font-size: 1.6rem; font-weight: 900; color: var(--gold-light); }
+    .stat-label { font-size: 0.84rem; color: var(--text-muted); margin-top: 2px; }
 
-    .hero p {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      max-width: 650px;
-      margin: 0 auto 30px;
-    }
+    section { padding: 52px 0; }
+    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 36px; }
+    .sec-tag { color: var(--gold-light); font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1.4px; margin-bottom: 8px; }
+    .sec-head h2 { font-size: clamp(1.65rem, 3.5vw, 2.4rem); font-weight: 900; margin-bottom: 10px; }
+    .sec-head p { color: var(--text-muted); font-size: 0.96rem; }
 
-    .hero-btns {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 44px;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      max-width: 840px;
-      margin: 0 auto;
-    }
-
-    .stat-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(12px);
-      border-radius: 16px;
-      padding: 20px 14px;
-    }
-
-    .stat-num {
-      font-size: 1.6rem;
-      font-weight: 900;
-      color: var(--gold-light);
-    }
-
-    .stat-label {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    /* SECTIONS */
-    section {
-      padding: 52px 0;
-    }
-
-    .sec-head {
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto 36px;
-    }
-
-    .sec-tag {
-      color: var(--gold-light);
-      font-size: 0.8rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1.4px;
-      margin-bottom: 8px;
-    }
-
-    .sec-head h2 {
-      font-size: clamp(1.65rem, 3.5vw, 2.4rem);
-      font-weight: 900;
-      margin-bottom: 10px;
-      letter-spacing: -0.5px;
-    }
-
-    .sec-head p {
-      color: var(--text-muted);
-      font-size: 0.96rem;
-    }
-
-    /* SERVICES & PRICING */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 22px;
-    }
-
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(14px);
-      border-radius: 20px;
-      padding: 26px;
-      transition: 0.25s;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px;
+      padding: 26px; display: flex; flex-direction: column; justify-content: space-between;
     }
-
-    .card:hover {
-      background: var(--bg-card-hover);
-      border-color: var(--border-gold);
-      transform: translateY(-4px);
-    }
-
     .icon-box {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid var(--border-gold);
-      color: var(--gold-light);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 16px;
+      width: 48px; height: 48px; border-radius: 14px; background: rgba(245, 158, 11, 0.12);
+      border: 1px solid var(--border-gold); color: var(--gold-light);
+      display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
     }
+    .card h3 { font-size: 1.18rem; font-weight: 800; margin-bottom: 10px; }
+    .card p { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 16px; }
 
-    .card h3 {
-      font-size: 1.18rem;
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
+    .currency-bar { display: flex; justify-content: center; margin-bottom: 34px; }
+    .currency-toggle { background: var(--bg-card); border: 1px solid var(--border-gold); padding: 5px; border-radius: 14px; display: inline-flex; gap: 6px; }
+    .curr-btn { padding: 9px 22px; border-radius: 10px; border: none; background: transparent; color: var(--text-muted); font-weight: 700; font-size: 0.9rem; cursor: pointer; }
+    .curr-btn.active { background: linear-gradient(135deg, var(--gold-light), #d97706); color: #05060a; }
+    .price-card { position: relative; }
+    .price-card.featured { border: 1.5px solid var(--gold); background: linear-gradient(180deg, rgba(245, 158, 11, 0.09) 0%, var(--bg-card) 100%); }
+    .popular-tag { position: absolute; top: -12px; right: 20px; background: var(--gold); color: #05060a; font-size: 0.74rem; font-weight: 900; padding: 4px 12px; border-radius: 999px; }
+    .discount-badge { position: absolute; top: -12px; left: 20px; background: var(--green); color: #04130d; font-size: 0.74rem; font-weight: 900; padding: 4px 10px; border-radius: 999px; }
+    .price-row { display: flex; align-items: baseline; gap: 10px; margin: 14px 0 4px; flex-wrap: wrap; }
+    .price-old { font-size: 1.15rem; font-weight: 700; color: var(--text-muted); text-decoration: line-through; opacity: 0.8; }
+    .price-main { font-size: 2.3rem; font-weight: 900; color: var(--text-main); line-height: 1.1; }
+    .price-sub { font-size: 0.86rem; color: var(--gold-light); font-weight: 600; margin-bottom: 18px; }
+    .feat-list { list-style: none; margin-bottom: 24px; display: flex; flex-direction: column; gap: 10px; }
+    .feat-list li { font-size: 0.9rem; color: #cbd5e1; display: flex; align-items: center; gap: 9px; }
+    .feat-list li::before { content: "✓"; color: var(--green); font-weight: 900; }
 
-    .card p {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      margin-bottom: 16px;
-    }
-
-    .currency-bar {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 34px;
-    }
-
-    .currency-toggle {
-      background: var(--bg-card);
-      border: 1px solid var(--border-gold);
-      padding: 5px;
-      border-radius: 14px;
-      display: inline-flex;
-      gap: 6px;
-    }
-
-    .curr-btn {
-      padding: 9px 22px;
-      border-radius: 10px;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .curr-btn.active {
-      background: linear-gradient(135deg, var(--gold-light), #d97706);
-      color: #05060a;
-    }
-
-    .price-card {
-      position: relative;
-    }
-
-    .price-card.featured {
-      border: 1.5px solid var(--gold);
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.09) 0%, var(--bg-card) 100%);
-    }
-
-    .popular-tag {
-      position: absolute;
-      top: -12px;
-      right: 20px;
-      background: var(--gold);
-      color: #05060a;
-      font-size: 0.74rem;
-      font-weight: 900;
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-
-    .discount-badge {
-      position: absolute;
-      top: -12px;
-      left: 20px;
-      background: var(--green);
-      color: #04130d;
-      font-size: 0.74rem;
-      font-weight: 900;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .price-row {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      margin: 14px 0 4px;
-      flex-wrap: wrap;
-    }
-
-    .price-old {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-decoration: line-through;
-      opacity: 0.8;
-    }
-
-    .price-main {
-      font-size: 2.3rem;
-      font-weight: 900;
-      color: var(--text-main);
-      line-height: 1.1;
-    }
-
-    .price-sub {
-      font-size: 0.86rem;
-      color: var(--gold-light);
-      font-weight: 600;
-      margin-bottom: 18px;
-    }
-
-    .feat-list {
-      list-style: none;
-      margin-bottom: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .feat-list li {
-      font-size: 0.9rem;
-      color: #cbd5e1;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .feat-list li::before {
-      content: "✓";
-      color: var(--green);
-      font-weight: 900;
-    }
-
-    /* CONTACT & SELL FORMS */
     .contact-wrap {
-      display: grid;
-      grid-template-columns: 1fr 1.25fr;
-      gap: 26px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(14px);
-      border-radius: 22px;
-      padding: 32px;
+      display: grid; grid-template-columns: 1fr 1.25fr; gap: 26px;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 22px; padding: 32px;
     }
-
-    .info-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    .info-label {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .info-val {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .form-group {
-      margin-bottom: 15px;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 0.83rem;
-      color: #cbd5e1;
-      margin-bottom: 6px;
-      font-weight: 700;
-    }
-
+    .info-item { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 20px; }
+    .info-label { font-size: 0.8rem; color: var(--text-muted); }
+    .info-val { font-size: 1rem; font-weight: 800; color: var(--text-main); }
+    .form-group { margin-bottom: 15px; }
+    .form-label { display: block; font-size: 0.83rem; color: #cbd5e1; margin-bottom: 6px; font-weight: 700; }
     .form-group input, .form-group select, .form-group textarea {
-      width: 100%;
-      background: #080a10;
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 0.94rem;
-      outline: none;
-      transition: 0.2s;
+      width: 100%; background: #080a10; border: 1px solid var(--border); color: var(--text-main);
+      padding: 12px 14px; border-radius: 12px; font-size: 0.94rem; outline: none;
     }
-
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-      border-color: var(--gold);
-    }
-
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
     .success-toast {
-      display: none;
-      background: rgba(16, 185, 129, 0.16);
-      border: 1px solid var(--green);
-      color: #6ee7b7;
-      padding: 14px 16px;
-      border-radius: 12px;
-      margin-top: 14px;
-      font-size: 0.9rem;
-      font-weight: 600;
+      display: none; background: rgba(16, 185, 129, 0.16); border: 1px solid var(--green);
+      color: #6ee7b7; padding: 14px 16px; border-radius: 12px; margin-top: 14px; font-size: 0.9rem; font-weight: 600;
     }
 
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 30px 0;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.88rem;
-      margin-top: 40px;
-    }
+    footer { border-top: 1px solid var(--border); padding: 30px 0; text-align: center; color: var(--text-muted); font-size: 0.88rem; margin-top: 40px; }
 
     @media (max-width: 820px) {
-      .stats-grid {
-        grid-template-columns: 1fr;
-      }
-      .contact-wrap {
-        grid-template-columns: 1fr;
-        padding: 20px;
-      }
+      .stats-grid { grid-template-columns: 1fr; }
+      .contact-wrap { grid-template-columns: 1fr; padding: 20px; }
+      .live-dot { display: none; }
+      .sticker-builder-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -1129,6 +1144,8 @@
       </a>
 
       <div class="nav-actions">
+        <span class="live-dot" id="dbStatusBadge">Canlı Baza</span>
+
         <button class="lang-btn" id="langBtn" type="button">
           <span id="currentFlag">🇦🇿</span>
           <span id="currentLangCode">AZ</span>
@@ -1136,7 +1153,7 @@
         </button>
 
         <div class="lang-dropdown" id="langDropdown">
-          <div class="lang-dropdown-title" data-i18n="select_lang">Dil Seçimi (24 Dil)</div>
+          <div class="lang-dropdown-title" data-i18n="select_lang">Dil Seçimi</div>
           <div class="lang-grid" id="langGrid"></div>
         </div>
 
@@ -1166,9 +1183,7 @@
     </div>
   </header>
 
-  <!-- ========================================================= -->
   <!-- PANEL 1: AGENTLİK XİDMƏTLƏRİ (50% ENDİRİM) -->
-  <!-- ========================================================= -->
   <div id="panel-agency" class="tab-panel active">
     <section class="hero">
       <div class="container">
@@ -1262,17 +1277,17 @@
           <div class="card price-card">
             <div class="discount-badge">-50%</div>
             <div>
-              <h3 data-i18n="p1_name">Start Paketi</h3>
+              <h3>Start Paketi</h3>
               <div class="price-row">
                 <span class="price-old" id="p1_old">350 ₼</span>
                 <span class="price-main" id="p1_main">175 ₼</span>
               </div>
               <div class="price-sub" id="p1_sub">≈ 3.500 ₺ / ay (əvvəl 7.000 ₺)</div>
               <ul class="feat-list">
-                <li data-i18n="p1_f1">12 Kreativ Post & Story Dizaynı</li>
-                <li data-i18n="p1_f2">Instagram & Facebook Reklam İdarəsi</li>
-                <li data-i18n="p1_f3">Hədəf Kütlə Analizi</li>
-                <li data-i18n="p1_f4">Aylıq Performans Hesabatı</li>
+                <li>12 Kreativ Post & Story Dizaynı</li>
+                <li>Instagram & Facebook Reklam İdarəsi</li>
+                <li>Hədəf Kütlə Analizi</li>
+                <li>Aylıq Performans Hesabatı</li>
               </ul>
             </div>
             <button class="btn-outline" onclick="orderWhatsApp('Start Paketi (50% Endirim)', '175 AZN / 3.500 TRY')" data-i18n="choose_pkg">50% Endirimlə Seç</button>
@@ -1282,17 +1297,17 @@
             <div class="discount-badge">-50%</div>
             <div class="popular-tag" data-i18n="popular_badge">ƏN ÇOX SEÇİLƏN</div>
             <div>
-              <h3 data-i18n="p2_name">Growth Pro Paketi</h3>
+              <h3>Growth Pro Paketi</h3>
               <div class="price-row">
                 <span class="price-old" id="p2_old">650 ₼</span>
                 <span class="price-main" id="p2_main">325 ₼</span>
               </div>
               <div class="price-sub" id="p2_sub">≈ 6.500 ₺ / ay (əvvəl 13.000 ₺)</div>
               <ul class="feat-list">
-                <li data-i18n="p2_f1">20 Kreativ Post + 8 Reels Montajı</li>
-                <li data-i18n="p2_f2">Meta + TikTok + Google Ads İdarəsi</li>
-                <li data-i18n="p2_f3">Satış Odaklı Reklam Strategiyası</li>
-                <li data-i18n="p2_f4">Həftəlik Optimallaşdırma & Hesabat</li>
+                <li>20 Kreativ Post + 8 Reels Montajı</li>
+                <li>Meta + TikTok + Google Ads İdarəsi</li>
+                <li>Satış Odaklı Reklam Strategiyası</li>
+                <li>Həftəlik Optimallaşdırma & Hesabat</li>
               </ul>
             </div>
             <button class="btn-gold" onclick="orderWhatsApp('Growth Pro Paketi (50% Endirim)', '325 AZN / 6.500 TRY')" data-i18n="choose_pkg">50% Endirimlə Seç</button>
@@ -1301,17 +1316,17 @@
           <div class="card price-card">
             <div class="discount-badge">-50%</div>
             <div>
-              <h3 data-i18n="p3_name">VIP Tam Brend Paketi</h3>
+              <h3>VIP Tam Brend Paketi</h3>
               <div class="price-row">
                 <span class="price-old" id="p3_old">1.200 ₼</span>
                 <span class="price-main" id="p3_main">600 ₼</span>
               </div>
               <div class="price-sub" id="p3_sub">≈ 12.000 ₺ / ay (əvvəl 24.000 ₺)</div>
               <ul class="feat-list">
-                <li data-i18n="p3_f1">Tam Sosial Media + Video Çəkiliş Dəstəyi</li>
-                <li data-i18n="p3_f2">Bütün Rəqəmsal Kanallarda Reklam İdarəsi</li>
-                <li data-i18n="p3_f3">Xüsusi Landing Page / Veb Dəstəyi</li>
-                <li data-i18n="p3_f4">7/24 Şəxsi Layihə Meneceri</li>
+                <li>Tam Sosial Media + Video Çəkiliş Dəstəyi</li>
+                <li>Bütün Rəqəmsal Kanallarda Reklam İdarəsi</li>
+                <li>Xüsusi Landing Page / Veb Dəstəyi</li>
+                <li>7/24 Şəxsi Layihə Meneceri</li>
               </ul>
             </div>
             <button class="btn-outline" onclick="orderWhatsApp('VIP Tam Brend Paketi (50% Endirim)', '600 AZN / 12.000 TRY')" data-i18n="choose_pkg">50% Endirimlə Seç</button>
@@ -1383,16 +1398,14 @@
     </section>
   </div>
 
-  <!-- ========================================================= -->
   <!-- PANEL 2: PUBG MOBILE HESABLARI -->
-  <!-- ========================================================= -->
   <div id="panel-pubg" class="tab-panel">
     <section>
       <div class="container">
         <div class="sec-head">
           <div class="sec-tag">🎮 PUBG MOBILE BAZARI</div>
           <h2>PUBG Mobile Hesab Alqı-Satqısı</h2>
-          <p>Alıcılar elanlardakı şəkil və videoları incələyib, yalnız Alievizm Agency aracılığı ilə təhlükəsiz şəkildə alış edə bilər.</p>
+          <p>Silahlar, X-Suit geyimləri, kask, maşın və materialların çıkartmaları ilə detallı göstərilən real hesablar.</p>
         </div>
 
         <div class="escrow-banner">
@@ -1411,9 +1424,7 @@
     </section>
   </div>
 
-  <!-- ========================================================= -->
   <!-- PANEL 3: CLASH OF CLANS ALQI-SATQI -->
-  <!-- ========================================================= -->
   <div id="panel-coc" class="tab-panel">
     <section>
       <div class="container">
@@ -1439,9 +1450,7 @@
     </section>
   </div>
 
-  <!-- ========================================================= -->
   <!-- PANEL 4: INSTAGRAM & TIKTOK PROFİLLƏRİ -->
-  <!-- ========================================================= -->
   <div id="panel-social" class="tab-panel">
     <section>
       <div class="container">
@@ -1467,52 +1476,50 @@
     </section>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- PANEL 5: MÜŞTƏRİ HESABINI SATIŞA QOYMA FORMU (ŞƏKİL + VİDEO) -->
-  <!-- ========================================================= -->
+  <!-- PANEL 5: MÜŞTƏRİ HESABINI SATIŞA QOYMA FORMU -->
   <div id="panel-sell" class="tab-panel">
     <section>
       <div class="container">
         <div class="sec-head">
           <div class="sec-tag">➕ REAL ELAN YERLƏŞDİR</div>
-          <h2>Hesabını Şəkil & Video ilə Satışa Qoy</h2>
-          <p>Alıcıların nəyi alacağını aydın görməsi üçün hesabınızın şəkillərini və ya ekran videosunu əlavə edin. Satış yalnız Alievizm Agency aracılığı ilə tamamlanır.</p>
+          <h2>Hesabını Şəkil, Video & Çıkartmalarla Satışa Qoy</h2>
+          <p>Sadəcə 7 AZN ödəyərək oyundakı silah, X-Suit, paltar, üz, maşın, kask və silah yüksəltmə materiallarının bütün çıkartmalarını elanınıza əlavə edin.</p>
         </div>
 
         <div class="contact-wrap">
           <div>
             <div class="info-item">
+              <div class="icon-box">✨</div>
+              <div>
+                <div class="info-label">7 AZN Tam Çıkartma Paketi</div>
+                <div class="info-val">Silah + Paltar + Maşın + Kask + Material</div>
+                <p style="color:var(--text-muted); font-size:0.86rem; margin-top:4px;">Buz Diyarı 7 sv, maxx silahlar, Raven X-Suit ⭐⭐, Mumya, Sara/Carlo üzü, Ferrari/Koenigsegg, Silah Materialı x4, Mythic kristal x11 kimi bütün çıkartmaları əlavə edin.</p>
+              </div>
+            </div>
+
+            <div class="info-item">
               <div class="icon-box">📸</div>
               <div>
-                <div class="info-label">Addım 1</div>
-                <div class="info-val">Şəkil və Video Əlavə Edin</div>
-                <p style="color:var(--text-muted); font-size:0.86rem; margin-top:4px;">Envanter, kənd görünüşü və ya profil statistikasının şəkil/videosunu yükləyin ki, alıcı nə aldığını görsün.</p>
+                <div class="info-label">Şəkil & Video Sübutu</div>
+                <div class="info-val">Bütün İstifadəçilərdə Canlı Görünür</div>
+                <p style="color:var(--text-muted); font-size:0.86rem; margin-top:4px;">Yüklənən şəkil və videolar Firebase Storage üzərindən bütün ziyarətçilərə anında göstərilir.</p>
               </div>
             </div>
 
             <div class="info-item">
               <div class="icon-box">🛡️</div>
               <div>
-                <div class="info-label">Addım 2</div>
-                <div class="info-val">Alıcı Birbaşa Aracıya Yönləndirilir</div>
-                <p style="color:var(--text-muted); font-size:0.86rem; margin-top:4px;">Şəxsi telefon nömrəniz vitrində gizli qalır. Alıcı almaq istədikdə Alievizm Agency sizinlə əlaqə saxlayır.</p>
-              </div>
-            </div>
-
-            <div class="info-item">
-              <div class="icon-box">💳</div>
-              <div>
-                <div class="info-label">Addım 3</div>
-                <div class="info-val">Təhlükəsiz Təhvil & Ödəniş</div>
-                <p style="color:var(--text-muted); font-size:0.86rem; margin-top:4px;">Hesab yoxlanılıb alıcıya təhvil verildikdən sonra ödənişiniz təhlükəsiz şəkildə sizə çatdırılır.</p>
+                <div class="info-label">Məcburi Aracı Sistemi</div>
+                <div class="info-val">Birbaşa Alievizm Agency Nəzarəti</div>
+                <p style="color:var(--text-muted); font-size:0.86rem; margin-top:4px;">Alıcı almaq istədikdə birbaşa Alievizm Agency WhatsApp xəttinə yönləndirilir.</p>
               </div>
             </div>
           </div>
 
-          <form onsubmit="submitNewListing(event)">
+          <form id="sellForm">
             <div class="form-group">
               <label class="form-label">Kateqoriya Seçin *</label>
-              <select id="sell_cat" required>
+              <select id="sell_cat" required onchange="toggleStickerStudio()">
                 <option value="pubg">🎮 PUBG Mobile Hesabı</option>
                 <option value="coc">🏰 Clash of Clans Hesabı</option>
                 <option value="social">📱 Instagram / TikTok Profili</option>
@@ -1521,27 +1528,55 @@
 
             <div class="form-group">
               <label class="form-label">Elan Başlığı *</label>
-              <input type="text" id="sell_title" placeholder="Məs: 75 Səviyyə Buz Diyarı M416 və ya TH16 Kənd" required />
+              <input type="text" id="sell_title" placeholder="Məs: Buz Diyarı M416 (7 sv) + Raven X-Suit + Ferrari" required />
+            </div>
+
+            <!-- PUBG MOBILE 7 AZN ÇIKARTMA SEÇİCİSİ -->
+            <div class="sticker-studio" id="pubgStickerStudio">
+              <div class="sticker-studio-head">
+                <div class="sticker-studio-title">🎖️ PUBG Mobile Çıkartmaları (Tam Paket)</div>
+                <button type="button" class="sticker-price-tag" id="stickerStatusBtn" onclick="openStickerModal()">
+                  🔒 7 AZN Paketini Aç
+                </button>
+              </div>
+
+              <div class="sticker-cat-tabs">
+                <button type="button" class="st-cat-btn active" onclick="filterStickers('weapons', this)">🔫 Silahlar</button>
+                <button type="button" class="st-cat-btn" onclick="filterStickers('xsuits', this)">👑 X-Suit & Paltar</button>
+                <button type="button" class="st-cat-btn" onclick="filterStickers('cars', this)">🏎️ Maşınlar</button>
+                <button type="button" class="st-cat-btn" onclick="filterStickers('gears', this)">🪖 Kask & Çanta</button>
+                <button type="button" class="st-cat-btn" onclick="filterStickers('items', this)">💎 Material & Token</button>
+              </div>
+
+              <div class="sticker-grid" id="stickerGrid"></div>
+
+              <div class="sticker-builder-row">
+                <input type="text" id="stickerLevelInput" placeholder="Qeyd / Səviyyə (Məs: 7 sv, maxx, 6 lvl, ⭐⭐)" />
+                <input type="number" id="stickerRepeatInput" min="1" max="15" value="1" title="Neçə ədəd ikona yan-yana görünsün" placeholder="Say" />
+                <button type="button" class="btn-gold" style="padding: 9px 14px; font-size: 0.82rem;" onclick="addStickerLine()">+ Əlavə Et</button>
+              </div>
+
+              <div class="selected-stickers-list" id="addedStickersList"></div>
             </div>
 
             <div class="form-group">
-              <label class="form-label">Hesab Haqqında Məlumat (Vergüllə ayırın) *</label>
-              <textarea id="sell_specs" rows="3" placeholder="Məs: 40 Destansı, Təmiz Bağlantı, İlk E-poçt verilir" required></textarea>
+              <label class="form-label">Hesab Haqqında Əlavə Məlumat (Vergüllə ayırın) *</label>
+              <textarea id="sell_specs" rows="2" placeholder="Məs: Təmiz Bağlantı, İlk E-poçt verilir, 7 Chat..." required></textarea>
             </div>
 
             <div class="form-group">
               <label class="form-label">Hesab Şəkilləri və ya Videosu Əlavə Et *</label>
               <div class="media-upload-box" onclick="document.getElementById('sell_media').click()">
                 <div class="media-upload-title">📁 Şəkil və ya Video Seçmək Üçün Toxunun</div>
-                <div class="media-upload-hint">Alıcıların görməsi üçün şəkil (JPG, PNG) və ya qısa video (MP4) əlavə edə bilərsiniz</div>
-                <input type="file" id="sell_media" accept="image/*,video/*" multiple style="display:none" onchange="handleMediaSelect(event)" />
+                <div class="media-upload-hint">Bütün ziyarətçilərin canlı görməsi üçün şəkil (JPG, PNG) və ya video (MP4) yükləyin</div>
+                <input type="file" id="sell_media" accept="image/*,video/*" multiple style="display:none" />
               </div>
               <div class="preview-strip" id="mediaPreviewStrip"></div>
             </div>
 
             <div class="form-group">
               <label class="form-label">Satış Qiyməti (AZN ₼) *</label>
-              <input type="number" id="sell_price" min="1" placeholder="Məs: 120" required />
+              <input type="number" id="sell_price" min="1" placeholder="Məs: 245" required />
             </div>
 
             <div class="form-group">
@@ -1549,10 +1584,17 @@
               <input type="text" id="sell_contact" placeholder="Məs: Elvin - +994 50 XXX XX XX" required />
             </div>
 
-            <button type="submit" class="btn-green" style="width:100%">Elanı Vitrində Yayımla & Aracıya Bildir</button>
+            <div class="upload-progress-wrap" id="uploadProgressWrap">
+              <div class="upload-progress-text" id="uploadProgressText">Firebase bazasına yüklənir... 0%</div>
+              <div class="upload-progress-track">
+                <div class="upload-progress-fill" id="uploadProgressFill"></div>
+              </div>
+            </div>
+
+            <button type="submit" id="submitListingBtn" class="btn-green" style="width:100%">Elanı Canlı Vitrində Yayımla</button>
 
             <div class="success-toast" id="sellSuccessBox">
-              ✅ Elanınız şəkil/video ilə birlikdə vitrinə əlavə olundu! Alıcılar şəxsi nömrənizi görmədən birbaşa Alievizm Agency aracılığı ilə yönləndiriləcək.
+              ✅ Elanınız şəkil, video və çıkartmalarla birlikdə canlı bazaya yükləndi! Bütün istifadəçilər artıq görə bilər.
             </div>
           </form>
         </div>
@@ -1560,7 +1602,24 @@
     </section>
   </div>
 
-  <!-- LIGHTBOX MODAL (ŞƏKİL VƏ VİDEONU BÖYÜTMƏK ÜÇÜN) -->
+  <!-- 7 AZN PUBG STICKER PACK MODAL -->
+  <div class="modal-backdrop" id="stickerModal" onclick="closeStickerModal(event)">
+    <div class="modal-card">
+      <div style="font-size: 2.2rem;">🎖️</div>
+      <h3>PUBG Mobile Çıkartma Paketi — 7 AZN</h3>
+      <p>Sadəcə <strong>7 AZN</strong> ödəyərək oyundakı bütün silahlar (Buz Diyarı 7 sv, AKM, AWM, M762), X-Suit & Mumya geyimləri, üz modelləri, Ferrari/Koenigsegg maşınları, kask/çantalar və silah yüksəltmə materiallarının çıkartmalarını aktivləşdirin.</p>
+      <a href="https://wa.me/994516162691?text=Salam%20Alievizm%20Agency!%20PUBG%20Mobile%20%C3%A7%C4%B1xartma%20paketini%20(7%20AZN)%20aktivl%C9%99%C5%9Fdirm%C9%99k%20ist%C9%99yir%C9%99m." target="_blank" class="btn-gold" style="width:100%">
+        💳 WhatsApp ilə 7 AZN Ödə & Kod Al
+      </a>
+      <div class="unlock-code-row">
+        <input type="text" id="stickerUnlockCodeInput" placeholder="Aktivasiya kodunu yazın..." />
+        <button type="button" class="btn-green" style="padding: 10px 14px;" onclick="verifyStickerCode()">Aç</button>
+      </div>
+      <button type="button" class="btn-outline" style="width:100%; margin-top: 10px;" onclick="closeStickerModal(event, true)">Bağla</button>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL -->
   <div class="lightbox" id="mediaLightbox" onclick="closeLightbox(event)">
     <div class="lightbox-inner" id="lightboxContent"></div>
   </div>
@@ -1571,538 +1630,67 @@
     </div>
   </footer>
 
-  <script>
-    const ESCROW_WA = "994516162691";
-    let pendingMediaFiles = []; // { type: 'image' | 'video', url: string }
-    let sessionListings = [];   // Fake elan yoxdur — yalnız real əlavə olunan elanlar
+  <!-- FIREBASE REALTIME DATABASE & STORAGE MODULAR SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref as dbRef, push, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getStorage, ref as stRef, uploadBytesResumable, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
-    function handleMediaSelect(event) {
-      const files = Array.from(event.target.files || []);
-      files.forEach(file => {
-        const isVideo = file.type.startsWith("video/");
-        const isImage = file.type.startsWith("image/");
-        if (!isImage && !isVideo) return;
-
-        const reader = new FileReader();
-        reader.onload = function(e) {
-          pendingMediaFiles.push({
-            type: isVideo ? "video" : "image",
-            url: e.target.result
-          });
-          renderMediaPreviews();
-        };
-        reader.readAsDataURL(file);
-      });
-      event.target.value = "";
-    }
-
-    function removePendingMedia(index) {
-      pendingMediaFiles.splice(index, 1);
-      renderMediaPreviews();
-    }
-
-    function renderMediaPreviews() {
-      const strip = document.getElementById("mediaPreviewStrip");
-      strip.innerHTML = "";
-      pendingMediaFiles.forEach((m, idx) => {
-        const div = document.createElement("div");
-        div.className = "preview-card";
-        if (m.type === "video") {
-          div.innerHTML = `<video src="${m.url}" muted></video><button type="button" class="preview-remove" onclick="removePendingMedia(${idx})">✕</button>`;
-        } else {
-          div.innerHTML = `<img src="${m.url}" alt="preview" /><button type="button" class="preview-remove" onclick="removePendingMedia(${idx})">✕</button>`;
-        }
-        strip.appendChild(div);
-      });
-    }
-
-    function openLightbox(type, url) {
-      const box = document.getElementById("mediaLightbox");
-      const content = document.getElementById("lightboxContent");
-      if (type === "video") {
-        content.innerHTML = `<button type="button" class="lightbox-close" onclick="closeLightbox(event, true)">✕</button><video src="${url}" controls autoplay></video>`;
-      } else {
-        content.innerHTML = `<button type="button" class="lightbox-close" onclick="closeLightbox(event, true)">✕</button><img src="${url}" alt="Elan mediası" />`;
-      }
-      box.classList.add("open");
-    }
-
-    function closeLightbox(e, force) {
-      if (force || e.target.id === "mediaLightbox") {
-        document.getElementById("mediaLightbox").classList.remove("open");
-        document.getElementById("lightboxContent").innerHTML = "";
-      }
-    }
-
-    function getAllRealListings() {
-      try {
-        const stored = JSON.parse(localStorage.getItem("alievizm_real_listings_v2") || "[]");
-        const map = new Map();
-        [...sessionListings, ...stored].forEach(item => map.set(item.id, item));
-        return Array.from(map.values());
-      } catch (e) {
-        return sessionListings;
-      }
-    }
-
-    function renderMarketplace() {
-      const all = getAllRealListings();
-      const categories = [
-        { key: "pubg", wrapId: "wrap-pubg", cntId: "cnt-pubg", label: "PUBG Mobile" },
-        { key: "coc", wrapId: "wrap-coc", cntId: "cnt-coc", label: "Clash of Clans" },
-        { key: "social", wrapId: "wrap-social", cntId: "cnt-social", label: "Instagram / TikTok" }
-      ];
-
-      categories.forEach(cat => {
-        const items = all.filter(x => x.category === cat.key);
-        const cntEl = document.getElementById(cat.cntId);
-        if (cntEl) cntEl.textContent = items.length;
-
-        const wrap = document.getElementById(cat.wrapId);
-        if (!wrap) return;
-
-        if (items.length === 0) {
-          wrap.innerHTML = `
-            <div class="empty-state">
-              <div class="empty-icon">📭</div>
-              <h3>Hazırda bu bölmədə aktiv elan yoxdur</h3>
-              <p>İlk real elanı siz yerləşdirin — hesabınızın şəkil və videosunu əlavə edin, alıcılar Alievizm Agency aracılığı ilə sizinlə əlaqəyə keçsin.</p>
-              <button type="button" class="btn-green" onclick="switchTab('sell', '${cat.label}')">+ İlk Elanı Yerləşdir</button>
-            </div>
-          `;
-          return;
-        }
-
-        const grid = document.createElement("div");
-        grid.className = "market-grid";
-
-        items.forEach(item => {
-          const mediaList = item.media || [];
-          let mediaHtml = "";
-
-          if (mediaList.length > 0) {
-            const first = mediaList[0];
-            const mainEl = first.type === "video"
-              ? `<video class="acc-main-media" src="${first.url}" controls muted onclick="openLightbox('video', '${first.url}')"></video>`
-              : `<img class="acc-main-media" src="${first.url}" alt="${escapeHtml(item.title)}" onclick="openLightbox('image', '${first.url}')" />`;
-
-            let thumbsHtml = "";
-            if (mediaList.length > 1) {
-              thumbsHtml = `<div class="acc-thumbs">` + mediaList.map(m => {
-                return m.type === "video"
-                  ? `<video class="acc-thumb-item" src="${m.url}" muted onclick="openLightbox('video', '${m.url}')"></video>`
-                  : `<img class="acc-thumb-item" src="${m.url}" alt="thumb" onclick="openLightbox('image', '${m.url}')" />`;
-              }).join("") + `</div>`;
-            }
-
-            mediaHtml = `<div class="acc-media-box">${mainEl}${thumbsHtml}</div>`;
-          }
-
-          const specsHtml = item.specs.map(s => `<li>${escapeHtml(s)}</li>`).join("");
-          const card = document.createElement("div");
-          card.className = "acc-card";
-          card.innerHTML = `
-            ${mediaHtml}
-            <div class="acc-body">
-              <div class="acc-top">
-                <span class="acc-cat-pill">${escapeHtml(item.badge)}</span>
-                <span class="acc-id">Kod: #${escapeHtml(item.id)}</span>
-              </div>
-              <div class="acc-title">${escapeHtml(item.title)}</div>
-              <ul class="acc-specs">${specsHtml}</ul>
-              <div class="acc-footer">
-                <div class="acc-price-row">
-                  <div class="acc-price">${escapeHtml(String(item.price))} ₼</div>
-                  <div class="acc-escrow-tag">🛡️ Yalnız Aracı ilə Satılır</div>
-                </div>
-                <button type="button" class="btn-gold" style="width:100%" onclick="buyViaEscrow('${escapeAttr(item.id)}', '${escapeAttr(item.badge)}', '${escapeAttr(item.title)}', '${escapeAttr(String(item.price))}')">
-                  🛡️ Aracı ilə Al (Alievizm Güvəni)
-                </button>
-              </div>
-            </div>
-          `;
-          grid.appendChild(card);
-        });
-
-        wrap.innerHTML = "";
-        wrap.appendChild(grid);
-      });
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-    }
-
-    function escapeAttr(str) {
-      return String(str).replace(/'/g, "\\'").replace(/"/g, "&quot;");
-    }
-
-    function buyViaEscrow(id, cat, title, price) {
-      const msg = `Salam Alievizm Agency (Aracı)! Saytınızdakı hesabı almaq istəyirəm:\n• Elan Kodu: #${id}\n• Kateqoriya: ${cat}\n• Məhsul: ${title}\n• Qiymət: ${price} AZN\n\nÖzbaşına əməliyyat etmədən öncə aracı vasitəsilə alış-veriş üçün məlumat ala bilərəm?`;
-      window.open(`https://wa.me/${ESCROW_WA}?text=${encodeURIComponent(msg)}`, "_blank");
-    }
-
-    function submitNewListing(e) {
-      e.preventDefault();
-      if (pendingMediaFiles.length === 0) {
-        alert("Zəhmət olmasa alıcıların hesabı görməsi üçün ən azı 1 şəkil və ya video əlavə edin.");
-        return;
-      }
-
-      const cat = document.getElementById("sell_cat").value;
-      const title = document.getElementById("sell_title").value.trim();
-      const specsRaw = document.getElementById("sell_specs").value.trim();
-      const price = document.getElementById("sell_price").value.trim();
-      const contact = document.getElementById("sell_contact").value.trim();
-
-      const badgeMap = {
-        pubg: "PUBG Mobile",
-        coc: "Clash of Clans",
-        social: "Instagram / TikTok"
-      };
-
-      const prefixMap = {
-        pubg: "PUBG",
-        coc: "COC",
-        social: "SOC"
-      };
-
-      const randomCode = prefixMap[cat] + "-" + Math.floor(100 + Math.random() * 899);
-      const specsList = specsRaw.split(",").map(s => s.trim()).filter(Boolean);
-      if (specsList.length === 0) specsList.push("Alievizm Agency Aracı Güvənci");
-
-      const newListing = {
-        id: randomCode,
-        category: cat,
-        badge: badgeMap[cat],
-        title: title,
-        specs: specsList,
-        price: price,
-        media: [...pendingMediaFiles]
-      };
-
-      sessionListings.unshift(newListing);
-      try {
-        const stored = JSON.parse(localStorage.getItem("alievizm_real_listings_v2") || "[]");
-        stored.unshift(newListing);
-        localStorage.setItem("alievizm_real_listings_v2", JSON.stringify(stored));
-      } catch (err) {
-        // Böyük video faylları localStorage limitini aşarsa cari sessiyada aktiv qalır
-      }
-
-      renderMarketplace();
-      document.getElementById("sellSuccessBox").style.display = "block";
-
-      const mediaSummary = `${pendingMediaFiles.filter(m => m.type === "image").length} şəkil, ${pendingMediaFiles.filter(m => m.type === "video").length} video`;
-      const waMsg = `Salam Alievizm Agency! Saytda yeni hesab elanı yerləşdirdim (Aracı satış üçün):\n• Kod: #${randomCode}\n• Kateqoriya: ${badgeMap[cat]}\n• Başlıq: ${title}\n• Media: ${mediaSummary}\n• Qiymət: ${price} AZN\n• Satıcı Əlaqə: ${contact}`;
-      window.open(`https://wa.me/${ESCROW_WA}?text=${encodeURIComponent(waMsg)}`, "_blank");
-
-      pendingMediaFiles = [];
-      renderMediaPreviews();
-      e.target.reset();
-    }
-
-    function switchTab(tabName, preselectCat) {
-      document.querySelectorAll(".cat-tab").forEach(btn => {
-        btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
-      });
-      document.querySelectorAll(".tab-panel").forEach(panel => {
-        panel.classList.remove("active");
-      });
-      const targetPanel = document.getElementById("panel-" + tabName);
-      if (targetPanel) targetPanel.classList.add("active");
-
-      const activeBtn = document.querySelector(`.cat-tab[data-tab="${tabName}"]`);
-      if (activeBtn) {
-        activeBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-      }
-
-      if (tabName === "sell" && preselectCat) {
-        const sel = document.getElementById("sell_cat");
-        if (preselectCat === "PUBG Mobile") sel.value = "pubg";
-        if (preselectCat === "Clash of Clans") sel.value = "coc";
-        if (preselectCat === "Instagram / TikTok") sel.value = "social";
-      }
-
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    /* 24 DİL & QİYMƏT SİSTEMİ */
-    const LANGUAGES = [
-      { code: "az", flag: "🇦🇿", name: "Azərbaycan dili", dir: "ltr" },
-      { code: "tr", flag: "🇹🇷", name: "Türkçe", dir: "ltr" },
-      { code: "en", flag: "🇬🇧", name: "English", dir: "ltr" },
-      { code: "ru", flag: "🇷🇺", name: "Русский", dir: "ltr" },
-      { code: "de", flag: "🇩🇪", name: "Deutsch", dir: "ltr" },
-      { code: "fr", flag: "🇫🇷", name: "Français", dir: "ltr" },
-      { code: "es", flag: "🇪🇸", name: "Español", dir: "ltr" },
-      { code: "it", flag: "🇮🇹", name: "Italiano", dir: "ltr" },
-      { code: "pt", flag: "🇵🇹", name: "Português", dir: "ltr" },
-      { code: "ar", flag: "🇸🇦", name: "العربية", dir: "rtl" },
-      { code: "fa", flag: "🇮🇷", name: "فارسی", dir: "rtl" },
-      { code: "ka", flag: "🇬🇪", name: "ქართული", dir: "ltr" },
-      { code: "uk", flag: "🇺🇦", name: "Українська", dir: "ltr" },
-      { code: "kk", flag: "🇰🇿", name: "Қазақша", dir: "ltr" },
-      { code: "uz", flag: "🇺🇿", name: "Oʻzbekcha", dir: "ltr" },
-      { code: "pl", flag: "🇵🇱", name: "Polski", dir: "ltr" },
-      { code: "nl", flag: "🇳🇱", name: "Nederlands", dir: "ltr" },
-      { code: "sv", flag: "🇸🇪", name: "Svenska", dir: "ltr" },
-      { code: "el", flag: "🇬🇷", name: "Ελληνικά", dir: "ltr" },
-      { code: "ko", flag: "🇰🇷", name: "한국어", dir: "ltr" },
-      { code: "ja", flag: "🇯🇵", name: "日本語", dir: "ltr" },
-      { code: "zh", flag: "🇨🇳", name: "中文", dir: "ltr" },
-      { code: "hi", flag: "🇮🇳", name: "हिन्दी", dir: "ltr" },
-      { code: "ro", flag: "🇷🇴", name: "Română", dir: "ltr" }
-    ];
-
-    const TRANSLATIONS = {
-      az: {
-        promo_text: "Agentlik paketlərində 50% ENDİRİM + Rəsmi Aracı Güvənci ilə Hesab Alqı-Satqısı!",
-        select_lang: "Dil Seçimi (24 Dil)",
-        nav_cta: "WhatsApp",
-        tab_agency: "Agentlik Xidmətləri (50% Endirim)",
-        tab_pubg: "PUBG Mobile Hesabları",
-        tab_coc: "Clash of Clans Alqı-Satqı",
-        tab_social: "Instagram & TikTok Profilləri",
-        tab_sell: "Hesabını Satışa Qoy",
-        hero_badge: "🔥 Xüsusi Kampaniya: Bütün Paketlərdə 50% Endirim",
-        hero_title: "Brendinizi Rəqəmsalda Zirvəyə Daşıyırıq",
-        hero_sub: "Bakı, Sumqayıt və Türkiyə bazarlarında yüksək dönüşümlü performans reklamları, təsirli kreativ dizaynlar və müasir veb həlləri ilə brendinizi yarı qiymətə rəqiblərinizin önünə keçirin.",
-        hero_btn1: "50% Endirimlə Təklif Al",
-        hero_btn2: "Endirimli Paketlərə Bax",
-        stat_1: "Ortalama ROAS Gəliri",
-        stat_2: "Bütün Xidmətlərdə Endirim",
-        stat_3: "Bakı, Sumqayıt & Qlobal Xidmət",
-        srv_tag: "XİDMƏTLƏRİMİZ",
-        srv_title: "360° Rəqəmsal İnkişaf Həlləri",
-        srv_sub: "Brendinizin rəqəmsaldakı hər toxunma nöqtəsini ölçülə bilən satış və prestijə çeviririk.",
-        s1_title: "Performans Reklamları (Meta & Google)",
-        s1_desc: "Instagram, Facebook, TikTok və Google Ads üzərindən hədəf kütlənizə birbaşa çatan, satış və müştəri axını gətirən reklam kampaniyaları.",
-        s2_title: "Sosial Media İdarəçiliyi & Dizayn",
-        s2_desc: "Brendinizə özəl kontent planlaması, Reels ssenariləri, premium post dizaynları və peşəkar səhifə idarəçiliyi.",
-        s3_title: "Veb Sayt & Mobil Həllər",
-        s3_desc: "Sürətli, müasir, mobil uyğun korporativ saytlar, e-ticarət mağazaları və WhatsApp inteqrasiyalı satış səhifələri.",
-        details_btn: "50% Endirimlə Ətraflı",
-        prc_tag: "50% ENDİRİMLİ PAKETLƏR",
-        prc_title: "Bütün Paketlərdə Yarı Qiymət Fürsəti",
-        prc_sub: "Kampaniya müddətində bütün paketləri 50% endirimlə həm Azərbaycan Manatı (AZN ₼), həm də Türk Lirəsi (TRY ₺) ilə sifariş edin.",
-        popular_badge: "ƏN ÇOX SEÇİLƏN",
-        choose_pkg: "50% Endirimlə Seç",
-        cnt_tag: "ƏLAQƏ",
-        cnt_title: "50% Endirimdən İndi Yararlanın",
-        cnt_sub: "Bakı, Sumqayıt və ya dünyanın istənilən nöqtəsindən bizimlə birbaşa əlaqə saxlayın.",
-        loc_label: "Konum",
-        send_wa: "50% Endirimlə WhatsApp-a Göndər"
-      },
-      tr: {
-        promo_text: "Ajans paketlerinde %50 İNDİRİM + Resmi Aracı Güvencesiyle Hesap Alım-Satımı!",
-        select_lang: "Dil Seçimi (24 Dil)",
-        nav_cta: "WhatsApp",
-        tab_agency: "Ajans Hizmetleri (%50 İndirim)",
-        tab_pubg: "PUBG Mobile Hesapları",
-        tab_coc: "Clash of Clans Alım-Satım",
-        tab_social: "Instagram & TikTok Profilleri",
-        tab_sell: "Hesabını Satışa Koy",
-        hero_badge: "🔥 Özel Kampanya: Tüm Paketlerde %50 İndirim",
-        hero_title: "Markanızı Dijitalde Zirveye Taşıyoruz",
-        hero_sub: "Bakü, Sumgayıt ve Türkiye pazarlarında yüksek dönüşümlü performans reklamları, etkileyici kreatif tasarımlar ve modern web çözümleri ile markanızı yarı fiyatına öne çıkarın.",
-        hero_btn1: "%50 İndirimle Teklif Al",
-        hero_btn2: "İndirimli Paketleri İncele",
-        stat_1: "Ortalama ROAS Getirisi",
-        stat_2: "Tüm Hizmetlerde İndirim",
-        stat_3: "Bakü, Sumgayıt & Global Hizmet",
-        srv_tag: "HİZMETLERİMİZ",
-        srv_title: "360° Dijital Büyüme Çözümleri",
-        srv_sub: "Markanızın dijitaldeki her temas noktasını ölçülebilir satış ve prestije dönüştürüyoruz.",
-        s1_title: "Performans Reklamları (Meta & Google)",
-        s1_desc: "Instagram, Facebook, TikTok ve Google Ads üzerinden hedef kitlenize doğrudan ulaşan, satış getiren reklam kampanyaları.",
-        s2_title: "Sosyal Medya Yönetimi & Tasarım",
-        s2_desc: "Markanıza özel içerik planlaması, Reels senaryoları, premium post tasarımları ve profesyonel hesap yönetimi.",
-        s3_title: "Web Sitesi & Mobil Çözümler",
-        s3_desc: "Hızlı, modern, mobil uyumlu kurumsal siteler, e-ticaret mağazaları ve WhatsApp entegrasyonlu satış sayfaları.",
-        details_btn: "%50 İndirimle Detaylı Bilgi",
-        prc_tag: "%50 İNDİRİMLİ PAKETLER",
-        prc_title: "Tüm Paketlerde Yarı Fiyat Fırsatı",
-        prc_sub: "Kampanya süresince tüm paketleri %50 indirimle hem Azerbaycan Manatı (AZN ₼) hem de Türk Lirası (TRY ₺) olarak sipariş edin.",
-        popular_badge: "EN ÇOK TERCİH EDİLEN",
-        choose_pkg: "%50 İndirimle Seç",
-        cnt_tag: "İLETİŞİM",
-        cnt_title: "%50 İndirimden Şimdi Yararlanın",
-        cnt_sub: "Bakü, Sumgayıt veya dünyanın herhangi bir yerinden bizimle doğrudan iletişime geçin.",
-        loc_label: "Konum",
-        send_wa: "%50 İndirimle WhatsApp'a Gönder"
-      },
-      en: {
-        promo_text: "50% OFF Agency Packages + Verified Escrow Account Marketplace!",
-        select_lang: "Select Language (24)",
-        nav_cta: "WhatsApp",
-        tab_agency: "Agency Services (50% Off)",
-        tab_pubg: "PUBG Mobile Accounts",
-        tab_coc: "Clash of Clans Market",
-        tab_social: "Instagram & TikTok Accounts",
-        tab_sell: "List Your Account",
-        hero_badge: "🔥 Special Offer: 50% Off All Packages",
-        hero_title: "Elevating Your Brand to the Digital Peak",
-        hero_sub: "High-converting performance ads, impactful creative designs, and modern web solutions across Baku, Sumgait, Turkey, and global markets — now at half price.",
-        hero_btn1: "Get 50% Off Quote",
-        hero_btn2: "View Discounted Packages",
-        stat_1: "Average ROAS Return",
-        stat_2: "Off All Digital Services",
-        stat_3: "Baku, Sumgait & Global Reach",
-        srv_tag: "OUR SERVICES",
-        srv_title: "360° Digital Growth Solutions",
-        srv_sub: "We turn every digital touchpoint of your brand into measurable sales and prestige.",
-        s1_title: "Performance Ads (Meta & Google)",
-        s1_desc: "Targeted ad campaigns on Instagram, Facebook, TikTok, and Google Ads engineered to drive consistent leads and sales.",
-        s2_title: "Social Media Management & Design",
-        s2_desc: "Custom content calendars, Reels scripts, premium post designs, and full community management.",
-        s3_title: "Websites & Mobile Solutions",
-        s3_desc: "Fast, modern, mobile-first corporate websites, e-commerce stores, and WhatsApp-integrated landing pages.",
-        details_btn: "Learn More (50% Off)",
-        prc_tag: "50% OFF PACKAGES",
-        prc_title: "Half-Price Deal on All Packages",
-        prc_sub: "Order any package with 50% off in both Azerbaijani Manat (AZN ₼) and Turkish Lira (TRY ₺).",
-        popular_badge: "MOST POPULAR",
-        choose_pkg: "Claim 50% Off",
-        cnt_tag: "CONTACT",
-        cnt_title: "Claim Your 50% Discount Today",
-        cnt_sub: "Reach out directly from Baku, Sumgait, or anywhere in the world.",
-        loc_label: "Location",
-        send_wa: "Send with 50% Off on WhatsApp"
-      },
-      ru: {
-        promo_text: "Скидка 50% на пакеты агентства + Безопасный маркетплейс аккаунтов через гаранта!",
-        select_lang: "Выбор языка (24)",
-        nav_cta: "WhatsApp",
-        tab_agency: "Услуги Агентства (-50%)",
-        tab_pubg: "Аккаунты PUBG Mobile",
-        tab_coc: "Clash of Clans Биржа",
-        tab_social: "Instagram и TikTok Профили",
-        tab_sell: "Выставить Аккаунт",
-        hero_badge: "🔥 Спецпредложение: Скидка 50% на все пакеты",
-        hero_title: "Выводим Ваш Бренд на Вершину Диджитала",
-        hero_sub: "Высококонверсионная таргетированная реклама, креативный дизайн и современные веб-решения в Баку, Сумгаите и Турции за полцены.",
-        hero_btn1: "Получить расчёт (-50%)",
-        hero_btn2: "Пакеты со скидкой",
-        stat_1: "Средний возврат ROAS",
-        stat_2: "Скидка на все услуги",
-        stat_3: "Баку, Сумгаит и весь мир",
-        srv_tag: "НАШИ УСЛУГИ",
-        srv_title: "360° Решения для Роста Бизнеса",
-        srv_sub: "Превращаем каждую точку касания с брендом в измеримые продажи и престиж.",
-        s1_title: "Performance-реклама (Meta & Google)",
-        s1_desc: "Рекламные кампании в Instagram, Facebook, TikTok и Google Ads, приводящие целевых клиентов и продажи.",
-        s2_title: "SMM и Креативный Дизайн",
-        s2_desc: "Контент-планы, сценарии для Reels, премиальный дизайн постов и профессиональное ведение аккаунтов.",
-        s3_title: "Веб-сайты и Мобильные Решения",
-        s3_desc: "Быстрые корпоративные сайты, интернет-магазины и лендинги с интеграцией WhatsApp.",
-        details_btn: "Подробнее (-50%)",
-        prc_tag: "ПАКЕТЫ СО СКИДКОЙ 50%",
-        prc_title: "Все пакеты за полцены",
-        prc_sub: "Заказывайте пакеты со скидкой 50% в азербайджанских манатах (AZN ₼) и турецких лирах (TRY ₺).",
-        popular_badge: "ПОПУЛЯРНЫЙ ВЫБОР",
-        choose_pkg: "Выбрать (-50%)",
-        cnt_tag: "КОНТАКТЫ",
-        cnt_title: "Воспользуйтесь скидкой 50% прямо сейчас",
-        cnt_sub: "Свяжитесь с нами напрямую из Баку, Сумгаита или любой точки мира.",
-        loc_label: "Локация",
-        send_wa: "Отправить в WhatsApp (-50%)"
-      }
+    const FIREBASE_CONFIG = {
+      apiKey: "BURAYA_API_KEY_YAZIN",
+      authDomain: "BURAYA_PROJECT_ID.firebaseapp.com",
+      databaseURL: "https://BURAYA_PROJECT_ID-default-rtdb.firebaseio.com",
+      projectId: "BURAYA_PROJECT_ID",
+      storageBucket: "BURAYA_PROJECT_ID.appspot.com",
+      messagingSenderId: "BURAYA_SENDER_ID",
+      appId: "BURAYA_APP_ID"
     };
 
-    let currentCurrency = "AZN";
-    let currentLang = localStorage.getItem("alievizm_lang") || "az";
+    const isFirebaseConfigured = FIREBASE_CONFIG.apiKey && !FIREBASE_CONFIG.apiKey.includes("BURAYA_");
+    let db = null;
+    let storage = null;
 
-    function renderLangGrid() {
-      const grid = document.getElementById("langGrid");
-      grid.innerHTML = "";
-      LANGUAGES.forEach(l => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "lang-option" + (l.code === currentLang ? " active" : "");
-        btn.innerHTML = `<span>${l.flag}</span><span>${l.name}</span>`;
-        btn.onclick = () => setLanguage(l.code);
-        grid.appendChild(btn);
-      });
-    }
-
-    function setLanguage(code) {
-      const langObj = LANGUAGES.find(x => x.code === code) || LANGUAGES[0];
-      currentLang = langObj.code;
-      localStorage.setItem("alievizm_lang", currentLang);
-
-      document.documentElement.lang = langObj.code;
-      document.documentElement.dir = langObj.dir;
-      document.getElementById("currentFlag").textContent = langObj.flag;
-      document.getElementById("currentLangCode").textContent = langObj.code.toUpperCase();
-
-      const dict = TRANSLATIONS[code] || TRANSLATIONS["en"];
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key]) el.textContent = dict[key];
-      });
-
-      renderLangGrid();
-      document.getElementById("langDropdown").classList.remove("open");
-    }
-
-    document.getElementById("langBtn").addEventListener("click", (e) => {
-      e.stopPropagation();
-      document.getElementById("langDropdown").classList.toggle("open");
-    });
-
-    document.addEventListener("click", () => {
-      document.getElementById("langDropdown").classList.remove("open");
-    });
-
-    function setCurrency(curr) {
-      currentCurrency = curr;
-      document.getElementById("btnAZN").classList.toggle("active", curr === "AZN");
-      document.getElementById("btnTRY").classList.toggle("active", curr === "TRY");
-
-      if (curr === "AZN") {
-        document.getElementById("p1_old").textContent = "350 ₼";
-        document.getElementById("p1_main").textContent = "175 ₼";
-        document.getElementById("p1_sub").textContent = "≈ 3.500 ₺ / ay (əvvəl 7.000 ₺)";
-
-        document.getElementById("p2_old").textContent = "650 ₼";
-        document.getElementById("p2_main").textContent = "325 ₼";
-        document.getElementById("p2_sub").textContent = "≈ 6.500 ₺ / ay (əvvəl 13.000 ₺)";
-
-        document.getElementById("p3_old").textContent = "1.200 ₼";
-        document.getElementById("p3_main").textContent = "600 ₼";
-        document.getElementById("p3_sub").textContent = "≈ 12.000 ₺ / ay (əvvəl 24.000 ₺)";
-      } else {
-        document.getElementById("p1_old").textContent = "7.000 ₺";
-        document.getElementById("p1_main").textContent = "3.500 ₺";
-        document.getElementById("p1_sub").textContent = "≈ 175 ₼ / ay (əvvəl 350 ₼)";
-
-        document.getElementById("p2_old").textContent = "13.000 ₺";
-        document.getElementById("p2_main").textContent = "6.500 ₺";
-        document.getElementById("p2_sub").textContent = "≈ 325 ₼ / ay (əvvəl 650 ₼)";
-
-        document.getElementById("p3_old").textContent = "24.000 ₺";
-        document.getElementById("p3_main").textContent = "12.000 ₺";
-        document.getElementById("p3_sub").textContent = "≈ 600 ₼ / ay (əvvəl 1.200 ₼)";
+    if (isFirebaseConfigured) {
+      try {
+        const app = initializeApp(FIREBASE_CONFIG);
+        db = getDatabase(app);
+        storage = getStorage(app);
+        document.getElementById("dbStatusBadge").textContent = "🟢 Firebase Canlı";
+      } catch (e) {
+        document.getElementById("dbStatusBadge").textContent = "⚠️ Lokal Rejim";
       }
+    } else {
+      document.getElementById("dbStatusBadge").textContent = "⚙️ Firebase Gözlənilir";
     }
 
-    function orderWhatsApp(pkgName, priceText) {
-      const text = `Salam Alievizm Agency! "${pkgName}" (${priceText}) paketi ilə maraqlanıram. Ətraflı məlumat ala bilərəm?`;
-      window.open(`https://wa.me/${ESCROW_WA}?text=${encodeURIComponent(text)}`, "_blank");
-    }
+    const ESCROW_WA = "994516162691";
+    const STICKER_UNLOCK_CODE = "ALIEVIZM7";
 
-    function sendFormWhatsApp(e) {
-      e.preventDefault();
-      const name = document.getElementById("f_name").value.trim();
-      const pkg = document.getElementById("f_pkg").value;
-      const msg = document.getElementById("f_msg").value.trim();
-      const text = `Salam Alievizm Agency!\nAd/Şirkət: ${name}\nSeçilən Paket: ${pkg}\nMesaj: ${msg || "-"}`;
-      window.open(`https://wa.me/${ESCROW_WA}?text=${encodeURIComponent(text)}`, "_blank");
-    }
+    // BÜTÜN PUBG MOBILE ÇIKARTMALARI (SİLAH, X-SUIT, PALTAR, ÜZ, MAŞIN, KASK, ÇANTA, MATERİAL)
+    const PUBG_STICKERS = [
+      // SİLAHLAR
+      { id: "m4_glacier", cat: "weapons", name: "Buz Diyarı M416", icon: "❄️", style: "st-glacier" },
+      { id: "akm_glacier", cat: "weapons", name: "Buz Diyarı AKM", icon: "🧊", style: "st-glacier" },
+      { id: "m4_fool", cat: "weapons", name: "M416 Fool (Təlxək)", icon: "🃏", style: "st-mythic" },
+      { id: "m4_lizard", cat: "weapons", name: "M416 Kərtənkələ", icon: "🦎", style: "st-gold" },
+      { id: "m4_shinobi", cat: "weapons", name: "M416 Shinobi Kami", icon: "👹", style: "st-mythic" },
+      { id: "m4_techno", cat: "weapons", name: "M416 TechnoCore", icon: "💠", style: "st-glacier" },
+      { id: "m4_silver", cat: "weapons", name: "M416 Silver Guru", icon: "⚔️", style: "st-gold" },
+      { id: "akm_hellfire", cat: "weapons", name: "AKM Hellfire", icon: "🔥", style: "st-car" },
+      { id: "akm_desert", cat: "weapons", name: "AKM Çöl Fosili", icon: "🦂", style: "st-gold" },
+      { id: "m762_pony", cat: "weapons", name: "M762 Midilli", icon: "🦄", style: "st-xsuit" },
+      { id: "m762_stray", cat: "weapons", name: "M762 Rebel", icon: "🩸", style: "st-mythic" },
+      { id: "awm_godzilla", cat: "weapons", name: "AWM Godzilla", icon: "🦖", style: "st-mythic" },
+      { id: "awm_field", cat: "weapons", name: "AWM Field Commander", icon: "🎯", style: "st-gold" },
+      { id: "ump_emp", cat: "weapons", name: "UMP45 EMP", icon: "⚡", style: "st-glacier" },
+      { id: "ump_anniv", cat: "weapons", name: "UMP45 Kristal", icon: "🔮", style: "st-xsuit" },
+      { id: "scar_water", cat: "weapons", name: "SCAR-L Su Blasteri", icon: "🌊", style: "st-glacier" },
+      { id: "groza_forest", cat: "weapons", name: "Groza Meşə", icon: "🌿", style: "st-gear" },
+      { id: "dp28_enigma", cat: "weapons", name: "DP-28 Enigma", icon: "🛡️", style: "st-gold" },
+      { id: "mg3_dragon", cat: "weapons", name: "MG3 Əjdaha", icon: "🐉", style: "st-mythic" },
+      { id: "kill_chat", cat: "weapons", name: "Kill Chat (Ölüm Mesajı)", icon: "💀", style: "st-mythic" },
 
-    renderMarketplace();
-    setLanguage(currentLang);
-  </script>
-</body>
-  </html>
+      // X-SUIT, PALTAR & ÜZ MODELLƏRİ
+      { id: "raven_xsuit", cat: "xsuits", name: "Raven X-Suit", icon: "🦅", style: "st-xsuit" },
+      { id: "pharaoh_xsuit", cat: "xsuits", name: "Pharaoh X-Suit", icon: "👑", style: "st-gold" },
+      { id: "poseidon_xsuit", cat: "xsuits", name: "Poseidon X-Suit", icon: "🔱", style:
