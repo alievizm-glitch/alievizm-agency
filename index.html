@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>Alievizm Agency | Rəqəmsal Reklam & Kreativ Agentlik</title>
+  <title>Alievizm Agency | Rəqəmsal Reklam & Kreativ Agentlik — 50% Endirim</title>
   <style>
     :root {
       --bg-main: #08090d;
@@ -17,6 +17,7 @@
       --gold-light: #fbbf24;
       --purple: #7c3aed;
       --green: #10b981;
+      --red: #ef4444;
     }
 
     * {
@@ -58,6 +59,31 @@
       max-width: 1180px;
       margin: 0 auto;
       padding: 0 20px;
+    }
+
+    /* TOP PROMO BANNER */
+    .promo-bar {
+      background: linear-gradient(90deg, #b45309, #f59e0b, #d97706);
+      color: #08090d;
+      text-align: center;
+      padding: 9px 14px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .promo-pill {
+      background: #08090d;
+      color: var(--gold-light);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 900;
     }
 
     /* HEADER & NAVBAR */
@@ -252,7 +278,7 @@
 
     /* HERO */
     .hero {
-      padding: 72px 0 56px;
+      padding: 64px 0 56px;
       text-align: center;
     }
 
@@ -461,11 +487,39 @@
       border-radius: 999px;
     }
 
+    .discount-badge {
+      position: absolute;
+      top: -12px;
+      left: 20px;
+      background: var(--green);
+      color: #04130d;
+      font-size: 0.75rem;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin: 14px 0 4px;
+      flex-wrap: wrap;
+    }
+
+    .price-old {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      opacity: 0.8;
+    }
+
     .price-main {
-      font-size: 2.2rem;
+      font-size: 2.25rem;
       font-weight: 800;
       color: var(--text-main);
-      margin: 12px 0 4px;
+      line-height: 1.1;
     }
 
     .price-sub {
@@ -569,6 +623,13 @@
 </head>
 <body>
 
+  <!-- TOP PROMO BANNER -->
+  <div class="promo-bar">
+    <span class="promo-pill">-50% ENDİRİM</span>
+    <span data-i18n="promo_text">Bütün reklam və rəqəmsal paketlərdə 50% ENDİRİM kampaniyası başladı!</span>
+    <a href="#pricing" style="text-decoration: underline;" data-i18n="promo_cta">Qiymətlərə Bax →</a>
+  </div>
+
   <!-- HEADER -->
   <header>
     <div class="container nav-wrap">
@@ -579,7 +640,7 @@
 
       <nav class="nav-links">
         <a href="#services" data-i18n="nav_services">Xidmətlər</a>
-        <a href="#pricing" data-i18n="nav_pricing">Paketlər (AZN / TRY)</a>
+        <a href="#pricing" data-i18n="nav_pricing">Paketlər (50% Endirim)</a>
         <a href="#contact" data-i18n="nav_contact">Əlaqə</a>
       </nav>
 
@@ -603,13 +664,13 @@
   <!-- HERO -->
   <section class="hero">
     <div class="container">
-      <div class="badge" data-i18n="hero_badge">Alievizm Agency • Bakı & Sumqayıt Mərkəzli Rəqəmsal Güc</div>
+      <div class="badge" data-i18n="hero_badge">🔥 Xüsusi Kampaniya: Bütün Paketlərdə 50% Endirim</div>
       <h1><span data-i18n="hero_title">Brendinizi Rəqəmsalda Zirvəyə Daşıyırıq</span></h1>
-      <p data-i18n="hero_sub">Bakı, Sumqayıt və Türkiyə bazarlarında yüksək dönüşümlü performans reklamları, təsirli kreativ dizaynlar və müasir veb həlləri ilə brendinizi rəqiblərinizin önünə keçiririk.</p>
+      <p data-i18n="hero_sub">Bakı, Sumqayıt və Türkiyə bazarlarında yüksək dönüşümlü performans reklamları, təsirli kreativ dizaynlar və müasir veb həlləri ilə brendinizi yarı qiymətə rəqiblərinizin önünə keçirin.</p>
 
       <div class="hero-btns">
-        <a href="https://wa.me/994516162691" target="_blank" class="btn-gold" data-i18n="hero_btn1">WhatsApp ilə Sürətli Təklif</a>
-        <a href="#pricing" class="btn-outline" data-i18n="hero_btn2">Paketlərə Bax</a>
+        <a href="https://wa.me/994516162691?text=Salam%20Alievizm%20Agency!%2050%25%20endirim%20kampaniyas%C4%B1%20haqq%C4%B1nda%20m%C9%99lumat%20almaq%20ist%C9%99yir%C9%99m." target="_blank" class="btn-gold" data-i18n="hero_btn1">50% Endirimlə Təklif Al</a>
+        <a href="#pricing" class="btn-outline" data-i18n="hero_btn2">Endirimli Paketlərə Bax</a>
       </div>
 
       <div class="stats-grid">
@@ -618,8 +679,8 @@
           <div class="stat-label" data-i18n="stat_1">Ortalama ROAS Gəliri</div>
         </div>
         <div class="stat-box">
-          <div class="stat-num">150+</div>
-          <div class="stat-label" data-i18n="stat_2">Uğurlu Kampaniya</div>
+          <div class="stat-num">50% OFF</div>
+          <div class="stat-label" data-i18n="stat_2">Bütün Xidmətlərdə Endirim</div>
         </div>
         <div class="stat-box">
           <div class="stat-num">AZ & TR</div>
@@ -647,7 +708,7 @@
             <h3 data-i18n="s1_title">Performans Reklamları (Meta & Google)</h3>
             <p data-i18n="s1_desc">Instagram, Facebook, TikTok və Google Ads üzərindən hədəf kütlənizə birbaşa çatan, satış və müştəri axını gətirən reklam kampaniyaları.</p>
           </div>
-          <a href="https://wa.me/994516162691" target="_blank" class="btn-outline" data-i18n="details_btn">Ətraflı Məlumat</a>
+          <a href="https://wa.me/994516162691?text=Salam!%2050%25%20endiriml%C9%99%20Performans%20Reklamlar%C4%B1%20haqq%C4%B1nda%20m%C9%99lumat%20almaq%20ist%C9%99yir%C9%99m." target="_blank" class="btn-outline" data-i18n="details_btn">50% Endirimlə Ətraflı</a>
         </div>
 
         <div class="card">
@@ -658,7 +719,7 @@
             <h3 data-i18n="s2_title">Sosial Media İdarəçiliyi & Dizayn</h3>
             <p data-i18n="s2_desc">Brendinizə özəl kontent planlaması, Reels ssenariləri, premium post dizaynları və peşəkar səhifə idarəçiliyi.</p>
           </div>
-          <a href="https://wa.me/994516162691" target="_blank" class="btn-outline" data-i18n="details_btn">Ətraflı Məlumat</a>
+          <a href="https://wa.me/994516162691?text=Salam!%2050%25%20endiriml%C9%99%20Sosial%20Media%20%C4%B0dar%C9%99%C3%A7iliyi%20haqq%C4%B1nda%20m%C9%99lumat%20almaq%20ist%C9%99yir%C9%99m." target="_blank" class="btn-outline" data-i18n="details_btn">50% Endirimlə Ətraflı</a>
         </div>
 
         <div class="card">
@@ -669,7 +730,7 @@
             <h3 data-i18n="s3_title">Veb Sayt & Mobil Həllər</h3>
             <p data-i18n="s3_desc">Sürətli, müasir, mobil uyğun korporativ saytlar, e-ticarət mağazaları və WhatsApp inteqrasiyalı satış səhifələri.</p>
           </div>
-          <a href="https://wa.me/994516162691" target="_blank" class="btn-outline" data-i18n="details_btn">Ətraflı Məlumat</a>
+          <a href="https://wa.me/994516162691?text=Salam!%2050%25%20endiriml%C9%99%20Veb%20Sayt%20v%C9%99%20Mobil%20H%C9%99ll%C9%99r%20haqq%C4%B1nda%20m%C9%99lumat%20almaq%20ist%C9%99yir%C9%99m." target="_blank" class="btn-outline" data-i18n="details_btn">50% Endirimlə Ətraflı</a>
         </div>
       </div>
     </div>
@@ -679,9 +740,9 @@
   <section id="pricing">
     <div class="container">
       <div class="sec-head">
-        <div class="sec-tag" data-i18n="prc_tag">PAKETLƏR VƏ QİYMƏTLƏR</div>
-        <h2 data-i18n="prc_title">Şəffaf & Çevik Reklam Paketləri</h2>
-        <p data-i18n="prc_sub">Qiymətləri həm Azərbaycan Manatı (AZN ₼), həm də Türk Lirəsi (TRY ₺) ilə rahatlıqla müqayisə edin.</p>
+        <div class="sec-tag" data-i18n="prc_tag">50% ENDİRİMLİ PAKETLƏR</div>
+        <h2 data-i18n="prc_title">Bütün Paketlərdə Yarı Qiymət Fürsəti</h2>
+        <p data-i18n="prc_sub">Kampaniya müddətində bütün paketləri 50% endirimlə həm Azərbaycan Manatı (AZN ₼), həm də Türk Lirəsi (TRY ₺) ilə sifariş edin.</p>
       </div>
 
       <div class="currency-bar">
@@ -694,10 +755,14 @@
       <div class="grid-3">
         <!-- START -->
         <div class="card price-card">
+          <div class="discount-badge">-50%</div>
           <div>
             <h3 data-i18n="p1_name">Start Paketi</h3>
-            <div class="price-main" id="p1_main">350 ₼</div>
-            <div class="price-sub" id="p1_sub">≈ 7.000 ₺ / ay</div>
+            <div class="price-row">
+              <span class="price-old" id="p1_old">350 ₼</span>
+              <span class="price-main" id="p1_main">175 ₼</span>
+            </div>
+            <div class="price-sub" id="p1_sub">≈ 3.500 ₺ / ay (əvvəl 7.000 ₺)</div>
             <ul class="feat-list">
               <li data-i18n="p1_f1">12 Kreativ Post & Story Dizaynı</li>
               <li data-i18n="p1_f2">Instagram & Facebook Reklam İdarəsi</li>
@@ -705,16 +770,20 @@
               <li data-i18n="p1_f4">Aylıq Performans Hesabatı</li>
             </ul>
           </div>
-          <button class="btn-outline" onclick="orderWhatsApp('Start Paketi', '350 AZN / 7.000 TRY')" data-i18n="choose_pkg">Paketi Seç</button>
+          <button class="btn-outline" onclick="orderWhatsApp('Start Paketi (50% Endirim)', '175 AZN / 3.500 TRY')" data-i18n="choose_pkg">50% Endirimlə Seç</button>
         </div>
 
         <!-- PRO -->
         <div class="card price-card featured">
+          <div class="discount-badge">-50%</div>
           <div class="popular-tag" data-i18n="popular_badge">ƏN ÇOX SEÇİLƏN</div>
           <div>
             <h3 data-i18n="p2_name">Growth Pro Paketi</h3>
-            <div class="price-main" id="p2_main">650 ₼</div>
-            <div class="price-sub" id="p2_sub">≈ 13.000 ₺ / ay</div>
+            <div class="price-row">
+              <span class="price-old" id="p2_old">650 ₼</span>
+              <span class="price-main" id="p2_main">325 ₼</span>
+            </div>
+            <div class="price-sub" id="p2_sub">≈ 6.500 ₺ / ay (əvvəl 13.000 ₺)</div>
             <ul class="feat-list">
               <li data-i18n="p2_f1">20 Kreativ Post + 8 Reels Montajı</li>
               <li data-i18n="p2_f2">Meta + TikTok + Google Ads İdarəsi</li>
@@ -722,15 +791,19 @@
               <li data-i18n="p2_f4">Həftəlik Optimallaşdırma & Hesabat</li>
             </ul>
           </div>
-          <button class="btn-gold" onclick="orderWhatsApp('Growth Pro Paketi', '650 AZN / 13.000 TRY')" data-i18n="choose_pkg">Paketi Seç</button>
+          <button class="btn-gold" onclick="orderWhatsApp('Growth Pro Paketi (50% Endirim)', '325 AZN / 6.500 TRY')" data-i18n="choose_pkg">50% Endirimlə Seç</button>
         </div>
 
         <!-- VIP -->
         <div class="card price-card">
+          <div class="discount-badge">-50%</div>
           <div>
             <h3 data-i18n="p3_name">VIP Tam Brend Paketi</h3>
-            <div class="price-main" id="p3_main">1.200 ₼</div>
-            <div class="price-sub" id="p3_sub">≈ 24.000 ₺ / ay</div>
+            <div class="price-row">
+              <span class="price-old" id="p3_old">1.200 ₼</span>
+              <span class="price-main" id="p3_main">600 ₼</span>
+            </div>
+            <div class="price-sub" id="p3_sub">≈ 12.000 ₺ / ay (əvvəl 24.000 ₺)</div>
             <ul class="feat-list">
               <li data-i18n="p3_f1">Tam Sosial Media + Video Çəkiliş Dəstəyi</li>
               <li data-i18n="p3_f2">Bütün Rəqəmsal Kanallarda Reklam İdarəsi</li>
@@ -738,7 +811,7 @@
               <li data-i18n="p3_f4">7/24 Şəxsi Layihə Meneceri</li>
             </ul>
           </div>
-          <button class="btn-outline" onclick="orderWhatsApp('VIP Tam Brend Paketi', '1.200 AZN / 24.000 TRY')" data-i18n="choose_pkg">Paketi Seç</button>
+          <button class="btn-outline" onclick="orderWhatsApp('VIP Tam Brend Paketi (50% Endirim)', '600 AZN / 12.000 TRY')" data-i18n="choose_pkg">50% Endirimlə Seç</button>
         </div>
       </div>
     </div>
@@ -749,7 +822,7 @@
     <div class="container">
       <div class="sec-head">
         <div class="sec-tag" data-i18n="cnt_tag">ƏLAQƏ</div>
-        <h2 data-i18n="cnt_title">Layihənizi Birlikdə Böyüdək</h2>
+        <h2 data-i18n="cnt_title">50% Endirimdən İndi Yararlanın</h2>
         <p data-i18n="cnt_sub">Bakı, Sumqayıt və ya dünyanın istənilən nöqtəsindən bizimlə birbaşa əlaqə saxlayın.</p>
       </div>
 
@@ -792,16 +865,16 @@
           </div>
           <div class="form-group">
             <select id="f_pkg">
-              <option value="Start Paketi (350 AZN / 7.000 TRY)">Start Paketi (350 AZN / 7.000 TRY)</option>
-              <option value="Growth Pro Paketi (650 AZN / 13.000 TRY)">Growth Pro Paketi (650 AZN / 13.000 TRY)</option>
-              <option value="VIP Tam Brend Paketi (1.200 AZN / 24.000 TRY)">VIP Tam Brend Paketi (1.200 AZN / 24.000 TRY)</option>
-              <option value="Xüsusi Veb Sayt / Reklam Layihəsi">Xüsusi Veb Sayt / Reklam Layihəsi</option>
+              <option value="Start Paketi - 50% Endirim (175 AZN / 3.500 TRY)">Start Paketi — 50% Endirim (175 AZN / 3.500 TRY)</option>
+              <option value="Growth Pro Paketi - 50% Endirim (325 AZN / 6.500 TRY)">Growth Pro Paketi — 50% Endirim (325 AZN / 6.500 TRY)</option>
+              <option value="VIP Tam Brend Paketi - 50% Endirim (600 AZN / 12.000 TRY)">VIP Tam Brend Paketi — 50% Endirim (600 AZN / 12.000 TRY)</option>
+              <option value="Xüsusi Veb Sayt / Reklam Layihəsi (50% Endirim)">Xüsusi Veb Sayt / Reklam Layihəsi (50% Endirim)</option>
             </select>
           </div>
           <div class="form-group">
             <textarea id="f_msg" rows="3" placeholder="Layihəniz haqqında qısa məlumat yazın..."></textarea>
           </div>
-          <button type="submit" class="btn-gold" style="width:100%" data-i18n="send_wa">WhatsApp ilə Göndər</button>
+          <button type="submit" class="btn-gold" style="width:100%" data-i18n="send_wa">50% Endirimlə WhatsApp-a Göndər</button>
         </form>
       </div>
     </div>
@@ -843,18 +916,20 @@
 
     const TRANSLATIONS = {
       az: {
+        promo_text: "Bütün reklam və rəqəmsal paketlərdə 50% ENDİRİM kampaniyası başladı!",
+        promo_cta: "Qiymətlərə Bax →",
         nav_services: "Xidmətlər",
-        nav_pricing: "Paketlər (AZN / TRY)",
+        nav_pricing: "Paketlər (50% Endirim)",
         nav_contact: "Əlaqə",
         select_lang: "Dil Seçimi (24 Dil)",
         nav_cta: "WhatsApp",
-        hero_badge: "Alievizm Agency • Bakı & Sumqayıt Mərkəzli Rəqəmsal Güc",
+        hero_badge: "🔥 Xüsusi Kampaniya: Bütün Paketlərdə 50% Endirim",
         hero_title: "Brendinizi Rəqəmsalda Zirvəyə Daşıyırıq",
-        hero_sub: "Bakı, Sumqayıt və Türkiyə bazarlarında yüksək dönüşümlü performans reklamları, təsirli kreativ dizaynlar və müasir veb həlləri ilə brendinizi rəqiblərinizin önünə keçiririk.",
-        hero_btn1: "WhatsApp ilə Sürətli Təklif",
-        hero_btn2: "Paketlərə Bax",
+        hero_sub: "Bakı, Sumqayıt və Türkiyə bazarlarında yüksək dönüşümlü performans reklamları, təsirli kreativ dizaynlar və müasir veb həlləri ilə brendinizi yarı qiymətə rəqiblərinizin önünə keçirin.",
+        hero_btn1: "50% Endirimlə Təklif Al",
+        hero_btn2: "Endirimli Paketlərə Bax",
         stat_1: "Ortalama ROAS Gəliri",
-        stat_2: "Uğurlu Kampaniya",
+        stat_2: "Bütün Xidmətlərdə Endirim",
         stat_3: "Bakı, Sumqayıt & Qlobal Xidmət",
         srv_tag: "XİDMƏTLƏRİMİZ",
         srv_title: "360° Rəqəmsal İnkişaf Həlləri",
@@ -865,31 +940,33 @@
         s2_desc: "Brendinizə özəl kontent planlaması, Reels ssenariləri, premium post dizaynları və peşəkar səhifə idarəçiliyi.",
         s3_title: "Veb Sayt & Mobil Həllər",
         s3_desc: "Sürətli, müasir, mobil uyğun korporativ saytlar, e-ticarət mağazaları və WhatsApp inteqrasiyalı satış səhifələri.",
-        details_btn: "Ətraflı Məlumat",
-        prc_tag: "PAKETLƏR VƏ QİYMƏTLƏR",
-        prc_title: "Şəffaf & Çevik Reklam Paketləri",
-        prc_sub: "Qiymətləri həm Azərbaycan Manatı (AZN ₼), həm də Türk Lirəsi (TRY ₺) ilə rahatlıqla müqayisə edin.",
+        details_btn: "50% Endirimlə Ətraflı",
+        prc_tag: "50% ENDİRİMLİ PAKETLƏR",
+        prc_title: "Bütün Paketlərdə Yarı Qiymət Fürsəti",
+        prc_sub: "Kampaniya müddətində bütün paketləri 50% endirimlə həm Azərbaycan Manatı (AZN ₼), həm də Türk Lirəsi (TRY ₺) ilə sifariş edin.",
         popular_badge: "ƏN ÇOX SEÇİLƏN",
-        choose_pkg: "Paketi Seç",
+        choose_pkg: "50% Endirimlə Seç",
         cnt_tag: "ƏLAQƏ",
-        cnt_title: "Layihənizi Birlikdə Böyüdək",
+        cnt_title: "50% Endirimdən İndi Yararlanın",
         cnt_sub: "Bakı, Sumqayıt və ya dünyanın istənilən nöqtəsindən bizimlə birbaşa əlaqə saxlayın.",
         loc_label: "Konum",
-        send_wa: "WhatsApp ilə Göndər"
+        send_wa: "50% Endirimlə WhatsApp-a Göndər"
       },
       tr: {
+        promo_text: "Tüm reklam ve dijital paketlerde %50 İNDİRİM kampanyası başladı!",
+        promo_cta: "Fiyatları Gör →",
         nav_services: "Hizmetler",
-        nav_pricing: "Paketler (AZN / TRY)",
+        nav_pricing: "Paketler (%50 İndirim)",
         nav_contact: "İletişim",
         select_lang: "Dil Seçimi (24 Dil)",
         nav_cta: "WhatsApp",
-        hero_badge: "Alievizm Agency • Bakü & Sumgayıt Merkezli Dijital Güç",
+        hero_badge: "🔥 Özel Kampanya: Tüm Paketlerde %50 İndirim",
         hero_title: "Markanızı Dijitalde Zirveye Taşıyoruz",
-        hero_sub: "Bakü, Sumgayıt ve Türkiye pazarlarında yüksek dönüşümlü performans reklamları, etkileyici kreatif tasarımlar ve modern web çözümleri ile markanızı öne çıkarıyoruz.",
-        hero_btn1: "WhatsApp ile Hızlı Teklif",
-        hero_btn2: "Paketleri İncele",
+        hero_sub: "Bakü, Sumgayıt ve Türkiye pazarlarında yüksek dönüşümlü performans reklamları, etkileyici kreatif tasarımlar ve modern web çözümleri ile markanızı yarı fiyatına öne çıkarın.",
+        hero_btn1: "%50 İndirimle Teklif Al",
+        hero_btn2: "İndirimli Paketleri İncele",
         stat_1: "Ortalama ROAS Getirisi",
-        stat_2: "Başarılı Kampanya",
+        stat_2: "Tüm Hizmetlerde İndirim",
         stat_3: "Bakü, Sumgayıt & Global Hizmet",
         srv_tag: "HİZMETLERİMİZ",
         srv_title: "360° Dijital Büyüme Çözümleri",
@@ -900,31 +977,33 @@
         s2_desc: "Markanıza özel içerik planlaması, Reels senaryoları, premium post tasarımları ve profesyonel hesap yönetimi.",
         s3_title: "Web Sitesi & Mobil Çözümler",
         s3_desc: "Hızlı, modern, mobil uyumlu kurumsal siteler, e-ticaret mağazaları ve WhatsApp entegrasyonlu satış sayfaları.",
-        details_btn: "Detaylı Bilgi",
-        prc_tag: "PAKETLER VE FİYATLAR",
-        prc_title: "Şeffaf & Esnek Reklam Paketleri",
-        prc_sub: "Fiyatları hem Azerbaycan Manatı (AZN ₼) hem de Türk Lirası (TRY ₺) olarak kolayca karşılaştırın.",
+        details_btn: "%50 İndirimle Detaylı Bilgi",
+        prc_tag: "%50 İNDİRİMLİ PAKETLER",
+        prc_title: "Tüm Paketlerde Yarı Fiyat Fırsatı",
+        prc_sub: "Kampanya süresince tüm paketleri %50 indirimle hem Azerbaycan Manatı (AZN ₼) hem de Türk Lirası (TRY ₺) olarak sipariş edin.",
         popular_badge: "EN ÇOK TERCİH EDİLEN",
-        choose_pkg: "Paketi Seç",
+        choose_pkg: "%50 İndirimle Seç",
         cnt_tag: "İLETİŞİM",
-        cnt_title: "Projenizi Birlikte Büyütelim",
+        cnt_title: "%50 İndirimden Şimdi Yararlanın",
         cnt_sub: "Bakü, Sumgayıt veya dünyanın herhangi bir yerinden bizimle doğrudan iletişime geçin.",
         loc_label: "Konum",
-        send_wa: "WhatsApp ile Gönder"
+        send_wa: "%50 İndirimle WhatsApp'a Gönder"
       },
       en: {
+        promo_text: "50% OFF campaign is now live on all advertising and digital packages!",
+        promo_cta: "View Prices →",
         nav_services: "Services",
-        nav_pricing: "Packages (AZN / TRY)",
+        nav_pricing: "Packages (50% Off)",
         nav_contact: "Contact",
         select_lang: "Select Language (24)",
         nav_cta: "WhatsApp",
-        hero_badge: "Alievizm Agency • Baku & Sumgait Digital Powerhouse",
+        hero_badge: "🔥 Special Offer: 50% Off All Packages",
         hero_title: "Elevating Your Brand to the Digital Peak",
-        hero_sub: "High-converting performance ads, impactful creative designs, and modern web solutions across Baku, Sumgait, Turkey, and global markets.",
-        hero_btn1: "Fast Quote on WhatsApp",
-        hero_btn2: "View Packages",
+        hero_sub: "High-converting performance ads, impactful creative designs, and modern web solutions across Baku, Sumgait, Turkey, and global markets — now at half price.",
+        hero_btn1: "Get 50% Off Quote",
+        hero_btn2: "View Discounted Packages",
         stat_1: "Average ROAS Return",
-        stat_2: "Successful Campaigns",
+        stat_2: "Off All Digital Services",
         stat_3: "Baku, Sumgait & Global Reach",
         srv_tag: "OUR SERVICES",
         srv_title: "360° Digital Growth Solutions",
@@ -935,31 +1014,33 @@
         s2_desc: "Custom content calendars, Reels scripts, premium post designs, and full community management.",
         s3_title: "Websites & Mobile Solutions",
         s3_desc: "Fast, modern, mobile-first corporate websites, e-commerce stores, and WhatsApp-integrated landing pages.",
-        details_btn: "Learn More",
-        prc_tag: "PACKAGES & PRICING",
-        prc_title: "Transparent & Flexible Ad Packages",
-        prc_sub: "Compare pricing effortlessly in both Azerbaijani Manat (AZN ₼) and Turkish Lira (TRY ₺).",
+        details_btn: "Learn More (50% Off)",
+        prc_tag: "50% OFF PACKAGES",
+        prc_title: "Half-Price Deal on All Packages",
+        prc_sub: "Order any package with 50% off in both Azerbaijani Manat (AZN ₼) and Turkish Lira (TRY ₺).",
         popular_badge: "MOST POPULAR",
-        choose_pkg: "Choose Package",
+        choose_pkg: "Claim 50% Off",
         cnt_tag: "CONTACT",
-        cnt_title: "Let's Grow Your Project Together",
+        cnt_title: "Claim Your 50% Discount Today",
         cnt_sub: "Reach out directly from Baku, Sumgait, or anywhere in the world.",
         loc_label: "Location",
-        send_wa: "Send via WhatsApp"
+        send_wa: "Send with 50% Off on WhatsApp"
       },
       ru: {
+        promo_text: "Акция! Скидка 50% на все рекламные и диджитал-пакеты уже стартовала!",
+        promo_cta: "Смотреть цены →",
         nav_services: "Услуги",
-        nav_pricing: "Пакеты (AZN / TRY)",
+        nav_pricing: "Пакеты (Скидка 50%)",
         nav_contact: "Контакты",
         select_lang: "Выбор языка (24)",
         nav_cta: "WhatsApp",
-        hero_badge: "Alievizm Agency • Цифровая сила Баку и Сумгаита",
+        hero_badge: "🔥 Спецпредложение: Скидка 50% на все пакеты",
         hero_title: "Выводим Ваш Бренд на Вершину Диджитала",
-        hero_sub: "Высококонверсионная таргетированная реклама, креативный дизайн и современные веб-решения в Баку, Сумгаите и Турции.",
-        hero_btn1: "Быстрый расчёт в WhatsApp",
-        hero_btn2: "Смотреть пакеты",
+        hero_sub: "Высококонверсионная таргетированная реклама, креативный дизайн и современные веб-решения в Баку, Сумгаите и Турции за полцены.",
+        hero_btn1: "Получить расчёт со скидкой 50%",
+        hero_btn2: "Пакеты со скидкой",
         stat_1: "Средний возврат ROAS",
-        stat_2: "Успешных кампаний",
+        stat_2: "Скидка на все услуги",
         stat_3: "Баку, Сумгаит и весь мир",
         srv_tag: "НАШИ УСЛУГИ",
         srv_title: "360° Решения для Роста Бизнеса",
@@ -970,17 +1051,17 @@
         s2_desc: "Контент-планы, сценарии для Reels, премиальный дизайн постов и профессиональное ведение аккаунтов.",
         s3_title: "Веб-сайты и Мобильные Решения",
         s3_desc: "Быстрые корпоративные сайты, интернет-магазины и лендинги с интеграцией WhatsApp.",
-        details_btn: "Подробнее",
-        prc_tag: "ПАКЕТЫ И ЦЕНЫ",
-        prc_title: "Прозрачные и Гибкие Пакеты",
-        prc_sub: "Сравнивайте цены в азербайджанских манатах (AZN ₼) и турецких лирах (TRY ₺).",
+        details_btn: "Подробнее (-50%)",
+        prc_tag: "ПАКЕТЫ СО СКИДКОЙ 50%",
+        prc_title: "Все пакеты за полцены",
+        prc_sub: "Заказывайте пакеты со скидкой 50% в азербайджанских манатах (AZN ₼) и турецких лирах (TRY ₺).",
         popular_badge: "ПОПУЛЯРНЫЙ ВЫБОР",
-        choose_pkg: "Выбрать пакет",
+        choose_pkg: "Выбрать со скидкой 50%",
         cnt_tag: "КОНТАКТЫ",
-        cnt_title: "Давайте Развивать Ваш Проект Вместе",
+        cnt_title: "Воспользуйтесь скидкой 50% прямо сейчас",
         cnt_sub: "Свяжитесь с нами напрямую из Баку, Сумгаита или любой точки мира.",
         loc_label: "Локация",
-        send_wa: "Отправить в WhatsApp"
+        send_wa: "Отправить в WhatsApp (-50%)"
       }
     };
 
@@ -1035,19 +1116,29 @@
       document.getElementById("btnTRY").classList.toggle("active", curr === "TRY");
 
       if (curr === "AZN") {
-        document.getElementById("p1_main").textContent = "350 ₼";
-        document.getElementById("p1_sub").textContent = "≈ 7.000 ₺ / ay";
-        document.getElementById("p2_main").textContent = "650 ₼";
-        document.getElementById("p2_sub").textContent = "≈ 13.000 ₺ / ay";
-        document.getElementById("p3_main").textContent = "1.200 ₼";
-        document.getElementById("p3_sub").textContent = "≈ 24.000 ₺ / ay";
+        document.getElementById("p1_old").textContent = "350 ₼";
+        document.getElementById("p1_main").textContent = "175 ₼";
+        document.getElementById("p1_sub").textContent = "≈ 3.500 ₺ / ay (əvvəl 7.000 ₺)";
+
+        document.getElementById("p2_old").textContent = "650 ₼";
+        document.getElementById("p2_main").textContent = "325 ₼";
+        document.getElementById("p2_sub").textContent = "≈ 6.500 ₺ / ay (əvvəl 13.000 ₺)";
+
+        document.getElementById("p3_old").textContent = "1.200 ₼";
+        document.getElementById("p3_main").textContent = "600 ₼";
+        document.getElementById("p3_sub").textContent = "≈ 12.000 ₺ / ay (əvvəl 24.000 ₺)";
       } else {
-        document.getElementById("p1_main").textContent = "7.000 ₺";
-        document.getElementById("p1_sub").textContent = "≈ 350 ₼ / ay";
-        document.getElementById("p2_main").textContent = "13.000 ₺";
-        document.getElementById("p2_sub").textContent = "≈ 650 ₼ / ay";
-        document.getElementById("p3_main").textContent = "24.000 ₺";
-        document.getElementById("p3_sub").textContent = "≈ 1.200 ₼ / ay";
+        document.getElementById("p1_old").textContent = "7.000 ₺";
+        document.getElementById("p1_main").textContent = "3.500 ₺";
+        document.getElementById("p1_sub").textContent = "≈ 175 ₼ / ay (əvvəl 350 ₼)";
+
+        document.getElementById("p2_old").textContent = "13.000 ₺";
+        document.getElementById("p2_main").textContent = "6.500 ₺";
+        document.getElementById("p2_sub").textContent = "≈ 325 ₼ / ay (əvvəl 650 ₼)";
+
+        document.getElementById("p3_old").textContent = "24.000 ₺";
+        document.getElementById("p3_main").textContent = "12.000 ₺";
+        document.getElementById("p3_sub").textContent = "≈ 600 ₼ / ay (əvvəl 1.200 ₼)";
       }
     }
 
@@ -1068,4 +1159,4 @@
     setLanguage(currentLang);
   </script>
 </body>
-                </html>
+  </html>
