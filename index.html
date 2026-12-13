@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>Alievizm Agency | Rəqəmsal Reklam & Kreativ Agentlik — 50% Endirim</title>
+  <title>Alievizm Agency | Rəqəmsal Reklam & Hesab Alqı-Satqı Platforması</title>
   <style>
     :root {
       --bg-main: #08090d;
@@ -17,7 +17,8 @@
       --gold-light: #fbbf24;
       --purple: #7c3aed;
       --green: #10b981;
-      --red: #ef4444;
+      --blue: #3b82f6;
+      --pink: #ec4899;
     }
 
     * {
@@ -91,7 +92,7 @@
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(8, 9, 13, 0.88);
+      background: rgba(8, 9, 13, 0.92);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
@@ -101,7 +102,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 70px;
+      height: 68px;
       gap: 12px;
     }
 
@@ -110,7 +111,7 @@
       align-items: center;
       gap: 10px;
       font-weight: 800;
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       letter-spacing: -0.3px;
     }
 
@@ -132,23 +133,241 @@
       color: var(--gold-light);
     }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      font-size: 0.92rem;
-      color: var(--text-muted);
-    }
-
-    .nav-links a:hover {
-      color: var(--gold-light);
-    }
-
     .nav-actions {
       display: flex;
       align-items: center;
       gap: 10px;
       position: relative;
+    }
+
+    /* HORIZONTAL SWIPE CATEGORY BAR */
+    .cat-bar-wrap {
+      background: rgba(17, 19, 28, 0.95);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 10px 0;
+    }
+
+    .cat-scroll {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 2px 20px;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .cat-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-tab {
+      flex: 0 0 auto;
+      background: #0d1018;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+
+    .cat-tab:hover {
+      border-color: var(--border-gold);
+      color: var(--text-main);
+    }
+
+    .cat-tab.active {
+      background: linear-gradient(135deg, var(--gold), #d97706);
+      color: #08090d;
+      border-color: var(--gold);
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.3);
+    }
+
+    .cat-tab.sell-tab {
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #34d399;
+    }
+
+    .cat-tab.sell-tab.active {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #04130d;
+      border-color: #10b981;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ESCROW NOTICE BOX */
+    .escrow-banner {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(245, 158, 11, 0.10));
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin: 28px auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .escrow-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      max-width: 780px;
+    }
+
+    .escrow-shield {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .escrow-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: #34d399;
+      margin-bottom: 2px;
+    }
+
+    .escrow-desc {
+      font-size: 0.86rem;
+      color: #cbd5e1;
+    }
+
+    /* MARKETPLACE CARDS */
+    .market-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 20px;
+      margin-top: 26px;
+    }
+
+    .acc-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.25s;
+      position: relative;
+    }
+
+    .acc-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-gold);
+      transform: translateY(-4px);
+    }
+
+    .acc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .acc-cat-pill {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--gold-light);
+      border: 1px solid var(--border-gold);
+    }
+
+    .acc-id {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .acc-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .acc-specs {
+      list-style: none;
+      margin: 10px 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .acc-specs li {
+      font-size: 0.87rem;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .acc-specs li::before {
+      content: "•";
+      color: var(--gold-light);
+      font-weight: 900;
+    }
+
+    .acc-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      margin-top: auto;
+    }
+
+    .acc-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .acc-price {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--gold-light);
+    }
+
+    .acc-escrow-tag {
+      font-size: 0.74rem;
+      color: #34d399;
+      font-weight: 700;
     }
 
     /* LANGUAGE DROPDOWN */
@@ -255,6 +474,28 @@
       box-shadow: 0 10px 26px rgba(245, 158, 11, 0.42);
     }
 
+    .btn-green {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #04130d;
+      font-weight: 800;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.2s;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-green:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.4);
+    }
+
     .btn-outline {
       background: rgba(255, 255, 255, 0.04);
       color: var(--text-main);
@@ -278,7 +519,7 @@
 
     /* HERO */
     .hero {
-      padding: 64px 0 56px;
+      padding: 58px 0 48px;
       text-align: center;
     }
 
@@ -297,7 +538,7 @@
     }
 
     .hero h1 {
-      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      font-size: clamp(2.1rem, 5vw, 3.5rem);
       font-weight: 800;
       line-height: 1.15;
       letter-spacing: -0.8px;
@@ -323,7 +564,7 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 12px;
-      margin-bottom: 48px;
+      margin-bottom: 44px;
     }
 
     .stats-grid {
@@ -355,13 +596,13 @@
 
     /* SECTIONS */
     section {
-      padding: 64px 0;
+      padding: 54px 0;
     }
 
     .sec-head {
       text-align: center;
       max-width: 660px;
-      margin: 0 auto 42px;
+      margin: 0 auto 36px;
     }
 
     .sec-tag {
@@ -374,7 +615,7 @@
     }
 
     .sec-head h2 {
-      font-size: clamp(1.65rem, 3.5vw, 2.4rem);
+      font-size: clamp(1.65rem, 3.5vw, 2.35rem);
       font-weight: 800;
       margin-bottom: 10px;
     }
@@ -551,7 +792,7 @@
       font-weight: 900;
     }
 
-    /* CONTACT SECTION */
+    /* CONTACT & SELL FORMS */
     .contact-wrap {
       display: grid;
       grid-template-columns: 1fr 1.2fr;
@@ -584,6 +825,14 @@
       margin-bottom: 14px;
     }
 
+    .form-label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
     .form-group input, .form-group select, .form-group textarea {
       width: 100%;
       background: #0a0c12;
@@ -599,6 +848,18 @@
       border-color: var(--gold);
     }
 
+    .success-toast {
+      display: none;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid var(--green);
+      color: #6ee7b7;
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
     footer {
       border-top: 1px solid var(--border);
       padding: 28px 0;
@@ -608,9 +869,6 @@
     }
 
     @media (max-width: 820px) {
-      .nav-links {
-        display: none;
-      }
       .stats-grid {
         grid-template-columns: 1fr;
       }
@@ -626,23 +884,16 @@
   <!-- TOP PROMO BANNER -->
   <div class="promo-bar">
     <span class="promo-pill">-50% ENDİRİM</span>
-    <span data-i18n="promo_text">Bütün reklam və rəqəmsal paketlərdə 50% ENDİRİM kampaniyası başladı!</span>
-    <a href="#pricing" style="text-decoration: underline;" data-i18n="promo_cta">Qiymətlərə Bax →</a>
+    <span data-i18n="promo_text">Agentlik paketlərində 50% ENDİRİM + Rəsmi Aracı Güvənci ilə Hesab Alqı-Satqısı!</span>
   </div>
 
   <!-- HEADER -->
   <header>
     <div class="container nav-wrap">
-      <a href="#" class="brand">
+      <a href="#" onclick="switchTab('agency')" class="brand">
         <div class="brand-icon">A</div>
         <div>Alievizm <span>Agency</span></div>
       </a>
-
-      <nav class="nav-links">
-        <a href="#services" data-i18n="nav_services">Xidmətlər</a>
-        <a href="#pricing" data-i18n="nav_pricing">Paketlər (50% Endirim)</a>
-        <a href="#contact" data-i18n="nav_contact">Əlaqə</a>
-      </nav>
 
       <div class="nav-actions">
         <button class="lang-btn" id="langBtn" type="button">
@@ -659,234 +910,603 @@
         <a href="https://wa.me/994516162691" target="_blank" class="btn-gold" data-i18n="nav_cta">WhatsApp</a>
       </div>
     </div>
+
+    <!-- SAĞA-SOLA SÜRÜŞDÜRMƏLİ KATEQORİYA ŞERİDİ -->
+    <div class="cat-bar-wrap">
+      <div class="cat-scroll" id="catScroll">
+        <button type="button" class="cat-tab active" data-tab="agency" onclick="switchTab('agency')">
+          🏢 <span data-i18n="tab_agency">Agentlik Xidmətləri (50% Endirim)</span>
+        </button>
+        <button type="button" class="cat-tab" data-tab="pubg" onclick="switchTab('pubg')">
+          🎮 <span data-i18n="tab_pubg">PUBG Mobile Hesabları</span>
+        </button>
+        <button type="button" class="cat-tab" data-tab="coc" onclick="switchTab('coc')">
+          🏰 <span data-i18n="tab_coc">Clash of Clans Alqı-Satqı</span>
+        </button>
+        <button type="button" class="cat-tab" data-tab="social" onclick="switchTab('social')">
+          📱 <span data-i18n="tab_social">Instagram & TikTok Profilləri</span>
+        </button>
+        <button type="button" class="cat-tab sell-tab" data-tab="sell" onclick="switchTab('sell')">
+          ➕ <span data-i18n="tab_sell">Hesabını Satışa Qoy</span>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="container">
-      <div class="badge" data-i18n="hero_badge">🔥 Xüsusi Kampaniya: Bütün Paketlərdə 50% Endirim</div>
-      <h1><span data-i18n="hero_title">Brendinizi Rəqəmsalda Zirvəyə Daşıyırıq</span></h1>
-      <p data-i18n="hero_sub">Bakı, Sumqayıt və Türkiyə bazarlarında yüksək dönüşümlü performans reklamları, təsirli kreativ dizaynlar və müasir veb həlləri ilə brendinizi yarı qiymətə rəqiblərinizin önünə keçirin.</p>
+  <!-- ========================================================= -->
+  <!-- PANEL 1: AGENTLİK XİDMƏTLƏRİ (50% ENDİRİM) -->
+  <!-- ========================================================= -->
+  <div id="panel-agency" class="tab-panel active">
+    <section class="hero">
+      <div class="container">
+        <div class="badge" data-i18n="hero_badge">🔥 Xüsusi Kampaniya: Bütün Paketlərdə 50% Endirim</div>
+        <h1><span data-i18n="hero_title">Brendinizi Rəqəmsalda Zirvəyə Daşıyırıq</span></h1>
+        <p data-i18n="hero_sub">Bakı, Sumqayıt və Türkiyə bazarlarında yüksək dönüşümlü performans reklamları, təsirli kreativ dizaynlar və müasir veb həlləri ilə brendinizi yarı qiymətə rəqiblərinizin önünə keçirin.</p>
 
-      <div class="hero-btns">
-        <a href="https://wa.me/994516162691?text=Salam%20Alievizm%20Agency!%2050%25%20endirim%20kampaniyas%C4%B1%20haqq%C4%B1nda%20m%C9%99lumat%20almaq%20ist%C9%99yir%C9%99m." target="_blank" class="btn-gold" data-i18n="hero_btn1">50% Endirimlə Təklif Al</a>
-        <a href="#pricing" class="btn-outline" data-i18n="hero_btn2">Endirimli Paketlərə Bax</a>
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-box">
-          <div class="stat-num">+320%</div>
-          <div class="stat-label" data-i18n="stat_1">Ortalama ROAS Gəliri</div>
+        <div class="hero-btns">
+          <a href="https://wa.me/994516162691?text=Salam%20Alievizm%20Agency!%2050%25%20endirim%20kampaniyas%C4%B1%20haqq%C4%B1nda%20m%C9%99lumat%20almaq%20ist%C9%99yir%C9%99m." target="_blank" class="btn-gold" data-i18n="hero_btn1">50% Endirimlə Təklif Al</a>
+          <a href="#pricing" class="btn-outline" data-i18n="hero_btn2">Endirimli Paketlərə Bax</a>
         </div>
-        <div class="stat-box">
-          <div class="stat-num">50% OFF</div>
-          <div class="stat-label" data-i18n="stat_2">Bütün Xidmətlərdə Endirim</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num">AZ & TR</div>
-          <div class="stat-label" data-i18n="stat_3">Bakı, Sumqayıt & Qlobal Xidmət</div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- SERVICES -->
-  <section id="services">
-    <div class="container">
-      <div class="sec-head">
-        <div class="sec-tag" data-i18n="srv_tag">XİDMƏTLƏRİMİZ</div>
-        <h2 data-i18n="srv_title">360° Rəqəmsal İnkişaf Həlləri</h2>
-        <p data-i18n="srv_sub">Brendinizin rəqəmsaldakı hər toxunma nöqtəsini ölçülə bilən satış və prestijə çeviririk.</p>
-      </div>
-
-      <div class="grid-3">
-        <div class="card">
-          <div>
-            <div class="icon-box">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
-            </div>
-            <h3 data-i18n="s1_title">Performans Reklamları (Meta & Google)</h3>
-            <p data-i18n="s1_desc">Instagram, Facebook, TikTok və Google Ads üzərindən hədəf kütlənizə birbaşa çatan, satış və müştəri axını gətirən reklam kampaniyaları.</p>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-num">+320%</div>
+            <div class="stat-label" data-i18n="stat_1">Ortalama ROAS Gəliri</div>
           </div>
-          <a href="https://wa.me/994516162691?text=Salam!%2050%25%20endiriml%C9%99%20Performans%20Reklamlar%C4%B1%20haqq%C4%B1nda%20m%C9%99lumat%20almaq%20ist%C9%99yir%C9%99m." target="_blank" class="btn-outline" data-i18n="details_btn">50% Endirimlə Ətraflı</a>
-        </div>
-
-        <div class="card">
-          <div>
-            <div class="icon-box">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-            </div>
-            <h3 data-i18n="s2_title">Sosial Media İdarəçiliyi & Dizayn</h3>
-            <p data-i18n="s2_desc">Brendinizə özəl kontent planlaması, Reels ssenariləri, premium post dizaynları və peşəkar səhifə idarəçiliyi.</p>
+          <div class="stat-box">
+            <div class="stat-num">50% OFF</div>
+            <div class="stat-label" data-i18n="stat_2">Bütün Xidmətlərdə Endirim</div>
           </div>
-          <a href="https://wa.me/994516162691?text=Salam!%2050%25%20endiriml%C9%99%20Sosial%20Media%20%C4%B0dar%C9%99%C3%A7iliyi%20haqq%C4%B1nda%20m%C9%99lumat%20almaq%20ist%C9%99yir%C9%99m." target="_blank" class="btn-outline" data-i18n="details_btn">50% Endirimlə Ətraflı</a>
-        </div>
-
-        <div class="card">
-          <div>
-            <div class="icon-box">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            </div>
-            <h3 data-i18n="s3_title">Veb Sayt & Mobil Həllər</h3>
-            <p data-i18n="s3_desc">Sürətli, müasir, mobil uyğun korporativ saytlar, e-ticarət mağazaları və WhatsApp inteqrasiyalı satış səhifələri.</p>
+          <div class="stat-box">
+            <div class="stat-num">AZ & TR</div>
+            <div class="stat-label" data-i18n="stat_3">Bakı, Sumqayıt & Qlobal Xidmət</div>
           </div>
-          <a href="https://wa.me/994516162691?text=Salam!%2050%25%20endiriml%C9%99%20Veb%20Sayt%20v%C9%99%20Mobil%20H%C9%99ll%C9%99r%20haqq%C4%B1nda%20m%C9%99lumat%20almaq%20ist%C9%99yir%C9%99m." target="_blank" class="btn-outline" data-i18n="details_btn">50% Endirimlə Ətraflı</a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- PRICING -->
-  <section id="pricing">
-    <div class="container">
-      <div class="sec-head">
-        <div class="sec-tag" data-i18n="prc_tag">50% ENDİRİMLİ PAKETLƏR</div>
-        <h2 data-i18n="prc_title">Bütün Paketlərdə Yarı Qiymət Fürsəti</h2>
-        <p data-i18n="prc_sub">Kampaniya müddətində bütün paketləri 50% endirimlə həm Azərbaycan Manatı (AZN ₼), həm də Türk Lirəsi (TRY ₺) ilə sifariş edin.</p>
-      </div>
-
-      <div class="currency-bar">
-        <div class="currency-toggle">
-          <button class="curr-btn active" id="btnAZN" onclick="setCurrency('AZN')">₼ AZN (Manat)</button>
-          <button class="curr-btn" id="btnTRY" onclick="setCurrency('TRY')">₺ TRY (TL)</button>
-        </div>
-      </div>
-
-      <div class="grid-3">
-        <!-- START -->
-        <div class="card price-card">
-          <div class="discount-badge">-50%</div>
-          <div>
-            <h3 data-i18n="p1_name">Start Paketi</h3>
-            <div class="price-row">
-              <span class="price-old" id="p1_old">350 ₼</span>
-              <span class="price-main" id="p1_main">175 ₼</span>
-            </div>
-            <div class="price-sub" id="p1_sub">≈ 3.500 ₺ / ay (əvvəl 7.000 ₺)</div>
-            <ul class="feat-list">
-              <li data-i18n="p1_f1">12 Kreativ Post & Story Dizaynı</li>
-              <li data-i18n="p1_f2">Instagram & Facebook Reklam İdarəsi</li>
-              <li data-i18n="p1_f3">Hədəf Kütlə Analizi</li>
-              <li data-i18n="p1_f4">Aylıq Performans Hesabatı</li>
-            </ul>
-          </div>
-          <button class="btn-outline" onclick="orderWhatsApp('Start Paketi (50% Endirim)', '175 AZN / 3.500 TRY')" data-i18n="choose_pkg">50% Endirimlə Seç</button>
+    <section id="services">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-tag" data-i18n="srv_tag">XİDMƏTLƏRİMİZ</div>
+          <h2 data-i18n="srv_title">360° Rəqəmsal İnkişaf Həlləri</h2>
+          <p data-i18n="srv_sub">Brendinizin rəqəmsaldakı hər toxunma nöqtəsini ölçülə bilən satış və prestijə çeviririk.</p>
         </div>
 
-        <!-- PRO -->
-        <div class="card price-card featured">
-          <div class="discount-badge">-50%</div>
-          <div class="popular-tag" data-i18n="popular_badge">ƏN ÇOX SEÇİLƏN</div>
-          <div>
-            <h3 data-i18n="p2_name">Growth Pro Paketi</h3>
-            <div class="price-row">
-              <span class="price-old" id="p2_old">650 ₼</span>
-              <span class="price-main" id="p2_main">325 ₼</span>
-            </div>
-            <div class="price-sub" id="p2_sub">≈ 6.500 ₺ / ay (əvvəl 13.000 ₺)</div>
-            <ul class="feat-list">
-              <li data-i18n="p2_f1">20 Kreativ Post + 8 Reels Montajı</li>
-              <li data-i18n="p2_f2">Meta + TikTok + Google Ads İdarəsi</li>
-              <li data-i18n="p2_f3">Satış Odaklı Reklam Strategiyası</li>
-              <li data-i18n="p2_f4">Həftəlik Optimallaşdırma & Hesabat</li>
-            </ul>
-          </div>
-          <button class="btn-gold" onclick="orderWhatsApp('Growth Pro Paketi (50% Endirim)', '325 AZN / 6.500 TRY')" data-i18n="choose_pkg">50% Endirimlə Seç</button>
-        </div>
-
-        <!-- VIP -->
-        <div class="card price-card">
-          <div class="discount-badge">-50%</div>
-          <div>
-            <h3 data-i18n="p3_name">VIP Tam Brend Paketi</h3>
-            <div class="price-row">
-              <span class="price-old" id="p3_old">1.200 ₼</span>
-              <span class="price-main" id="p3_main">600 ₼</span>
-            </div>
-            <div class="price-sub" id="p3_sub">≈ 12.000 ₺ / ay (əvvəl 24.000 ₺)</div>
-            <ul class="feat-list">
-              <li data-i18n="p3_f1">Tam Sosial Media + Video Çəkiliş Dəstəyi</li>
-              <li data-i18n="p3_f2">Bütün Rəqəmsal Kanallarda Reklam İdarəsi</li>
-              <li data-i18n="p3_f3">Xüsusi Landing Page / Veb Dəstəyi</li>
-              <li data-i18n="p3_f4">7/24 Şəxsi Layihə Meneceri</li>
-            </ul>
-          </div>
-          <button class="btn-outline" onclick="orderWhatsApp('VIP Tam Brend Paketi (50% Endirim)', '600 AZN / 12.000 TRY')" data-i18n="choose_pkg">50% Endirimlə Seç</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="container">
-      <div class="sec-head">
-        <div class="sec-tag" data-i18n="cnt_tag">ƏLAQƏ</div>
-        <h2 data-i18n="cnt_title">50% Endirimdən İndi Yararlanın</h2>
-        <p data-i18n="cnt_sub">Bakı, Sumqayıt və ya dünyanın istənilən nöqtəsindən bizimlə birbaşa əlaqə saxlayın.</p>
-      </div>
-
-      <div class="contact-wrap">
-        <div>
-          <div class="info-item">
-            <div class="icon-box">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            </div>
+        <div class="grid-3">
+          <div class="card">
             <div>
-              <div class="info-label">WhatsApp & Telefon</div>
-              <a href="https://wa.me/994516162691" target="_blank" class="info-val">+994 51 616 26 91</a>
+              <div class="icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+              </div>
+              <h3 data-i18n="s1_title">Performans Reklamları (Meta & Google)</h3>
+              <p data-i18n="s1_desc">Instagram, Facebook, TikTok və Google Ads üzərindən hədəf kütlənizə birbaşa çatan, satış və müştəri axını gətirən reklam kampaniyaları.</p>
             </div>
+            <a href="https://wa.me/994516162691?text=Salam!%2050%25%20endiriml%C9%99%20Performans%20Reklamlar%C4%B1%20haqq%C4%B1nda%20m%C9%99lumat%20almaq%20ist%C9%99yir%C9%99m." target="_blank" class="btn-outline" data-i18n="details_btn">50% Endirimlə Ətraflı</a>
           </div>
 
-          <div class="info-item">
-            <div class="icon-box">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            </div>
+          <div class="card">
             <div>
-              <div class="info-label">E-poçt</div>
-              <a href="mailto:alievizm@gmail.com" class="info-val">alievizm@gmail.com</a>
+              <div class="icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              </div>
+              <h3 data-i18n="s2_title">Sosial Media İdarəçiliyi & Dizayn</h3>
+              <p data-i18n="s2_desc">Brendinizə özəl kontent planlaması, Reels ssenariləri, premium post dizaynları və peşəkar səhifə idarəçiliyi.</p>
             </div>
+            <a href="https://wa.me/994516162691?text=Salam!%2050%25%20endiriml%C9%99%20Sosial%20Media%20%C4%B0dar%C9%99%C3%A7iliyi%20haqq%C4%B1nda%20m%C9%99lumat%20almaq%20ist%C9%99yir%C9%99m." target="_blank" class="btn-outline" data-i18n="details_btn">50% Endirimlə Ətraflı</a>
           </div>
 
-          <div class="info-item">
-            <div class="icon-box">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            </div>
+          <div class="card">
             <div>
-              <div class="info-label" data-i18n="loc_label">Konum</div>
-              <div class="info-val">Bakı, Sumqayıt (Azərbaycan)</div>
+              <div class="icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+              <h3 data-i18n="s3_title">Veb Sayt & Mobil Həllər</h3>
+              <p data-i18n="s3_desc">Sürətli, müasir, mobil uyğun korporativ saytlar, e-ticarət mağazaları və WhatsApp inteqrasiyalı satış səhifələri.</p>
             </div>
+            <a href="https://wa.me/994516162691?text=Salam!%2050%25%20endiriml%C9%99%20Veb%20Sayt%20v%C9%99%20Mobil%20H%C9%99ll%C9%99r%20haqq%C4%B1nda%20m%C9%99lumat%20almaq%20ist%C9%99yir%C9%99m." target="_blank" class="btn-outline" data-i18n="details_btn">50% Endirimlə Ətraflı</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-tag" data-i18n="prc_tag">50% ENDİRİMLİ PAKETLƏR</div>
+          <h2 data-i18n="prc_title">Bütün Paketlərdə Yarı Qiymət Fürsəti</h2>
+          <p data-i18n="prc_sub">Kampaniya müddətində bütün paketləri 50% endirimlə həm Azərbaycan Manatı (AZN ₼), həm də Türk Lirəsi (TRY ₺) ilə sifariş edin.</p>
+        </div>
+
+        <div class="currency-bar">
+          <div class="currency-toggle">
+            <button class="curr-btn active" id="btnAZN" onclick="setCurrency('AZN')">₼ AZN (Manat)</button>
+            <button class="curr-btn" id="btnTRY" onclick="setCurrency('TRY')">₺ TRY (TL)</button>
           </div>
         </div>
 
-        <form onsubmit="sendFormWhatsApp(event)">
-          <div class="form-group">
-            <input type="text" id="f_name" placeholder="Adınız / Şirkət adı" required />
+        <div class="grid-3">
+          <div class="card price-card">
+            <div class="discount-badge">-50%</div>
+            <div>
+              <h3 data-i18n="p1_name">Start Paketi</h3>
+              <div class="price-row">
+                <span class="price-old" id="p1_old">350 ₼</span>
+                <span class="price-main" id="p1_main">175 ₼</span>
+              </div>
+              <div class="price-sub" id="p1_sub">≈ 3.500 ₺ / ay (əvvəl 7.000 ₺)</div>
+              <ul class="feat-list">
+                <li data-i18n="p1_f1">12 Kreativ Post & Story Dizaynı</li>
+                <li data-i18n="p1_f2">Instagram & Facebook Reklam İdarəsi</li>
+                <li data-i18n="p1_f3">Hədəf Kütlə Analizi</li>
+                <li data-i18n="p1_f4">Aylıq Performans Hesabatı</li>
+              </ul>
+            </div>
+            <button class="btn-outline" onclick="orderWhatsApp('Start Paketi (50% Endirim)', '175 AZN / 3.500 TRY')" data-i18n="choose_pkg">50% Endirimlə Seç</button>
           </div>
-          <div class="form-group">
-            <select id="f_pkg">
-              <option value="Start Paketi - 50% Endirim (175 AZN / 3.500 TRY)">Start Paketi — 50% Endirim (175 AZN / 3.500 TRY)</option>
-              <option value="Growth Pro Paketi - 50% Endirim (325 AZN / 6.500 TRY)">Growth Pro Paketi — 50% Endirim (325 AZN / 6.500 TRY)</option>
-              <option value="VIP Tam Brend Paketi - 50% Endirim (600 AZN / 12.000 TRY)">VIP Tam Brend Paketi — 50% Endirim (600 AZN / 12.000 TRY)</option>
-              <option value="Xüsusi Veb Sayt / Reklam Layihəsi (50% Endirim)">Xüsusi Veb Sayt / Reklam Layihəsi (50% Endirim)</option>
-            </select>
+
+          <div class="card price-card featured">
+            <div class="discount-badge">-50%</div>
+            <div class="popular-tag" data-i18n="popular_badge">ƏN ÇOX SEÇİLƏN</div>
+            <div>
+              <h3 data-i18n="p2_name">Growth Pro Paketi</h3>
+              <div class="price-row">
+                <span class="price-old" id="p2_old">650 ₼</span>
+                <span class="price-main" id="p2_main">325 ₼</span>
+              </div>
+              <div class="price-sub" id="p2_sub">≈ 6.500 ₺ / ay (əvvəl 13.000 ₺)</div>
+              <ul class="feat-list">
+                <li data-i18n="p2_f1">20 Kreativ Post + 8 Reels Montajı</li>
+                <li data-i18n="p2_f2">Meta + TikTok + Google Ads İdarəsi</li>
+                <li data-i18n="p2_f3">Satış Odaklı Reklam Strategiyası</li>
+                <li data-i18n="p2_f4">Həftəlik Optimallaşdırma & Hesabat</li>
+              </ul>
+            </div>
+            <button class="btn-gold" onclick="orderWhatsApp('Growth Pro Paketi (50% Endirim)', '325 AZN / 6.500 TRY')" data-i18n="choose_pkg">50% Endirimlə Seç</button>
           </div>
-          <div class="form-group">
-            <textarea id="f_msg" rows="3" placeholder="Layihəniz haqqında qısa məlumat yazın..."></textarea>
+
+          <div class="card price-card">
+            <div class="discount-badge">-50%</div>
+            <div>
+              <h3 data-i18n="p3_name">VIP Tam Brend Paketi</h3>
+              <div class="price-row">
+                <span class="price-old" id="p3_old">1.200 ₼</span>
+                <span class="price-main" id="p3_main">600 ₼</span>
+              </div>
+              <div class="price-sub" id="p3_sub">≈ 12.000 ₺ / ay (əvvəl 24.000 ₺)</div>
+              <ul class="feat-list">
+                <li data-i18n="p3_f1">Tam Sosial Media + Video Çəkiliş Dəstəyi</li>
+                <li data-i18n="p3_f2">Bütün Rəqəmsal Kanallarda Reklam İdarəsi</li>
+                <li data-i18n="p3_f3">Xüsusi Landing Page / Veb Dəstəyi</li>
+                <li data-i18n="p3_f4">7/24 Şəxsi Layihə Meneceri</li>
+              </ul>
+            </div>
+            <button class="btn-outline" onclick="orderWhatsApp('VIP Tam Brend Paketi (50% Endirim)', '600 AZN / 12.000 TRY')" data-i18n="choose_pkg">50% Endirimlə Seç</button>
           </div>
-          <button type="submit" class="btn-gold" style="width:100%" data-i18n="send_wa">50% Endirimlə WhatsApp-a Göndər</button>
-        </form>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-tag" data-i18n="cnt_tag">ƏLAQƏ</div>
+          <h2 data-i18n="cnt_title">50% Endirimdən İndi Yararlanın</h2>
+          <p data-i18n="cnt_sub">Bakı, Sumqayıt və ya dünyanın istənilən nöqtəsindən bizimlə birbaşa əlaqə saxlayın.</p>
+        </div>
+
+        <div class="contact-wrap">
+          <div>
+            <div class="info-item">
+              <div class="icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <div class="info-label">WhatsApp & Telefon</div>
+                <a href="https://wa.me/994516162691" target="_blank" class="info-val">+994 51 616 26 91</a>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <div class="info-label">E-poçt</div>
+                <a href="mailto:alievizm@gmail.com" class="info-val">alievizm@gmail.com</a>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <div class="info-label" data-i18n="loc_label">Konum</div>
+                <div class="info-val">Bakı, Sumqayıt (Azərbaycan)</div>
+              </div>
+            </div>
+          </div>
+
+          <form onsubmit="sendFormWhatsApp(event)">
+            <div class="form-group">
+              <input type="text" id="f_name" placeholder="Adınız / Şirkət adı" required />
+            </div>
+            <div class="form-group">
+              <select id="f_pkg">
+                <option value="Start Paketi - 50% Endirim (175 AZN / 3.500 TRY)">Start Paketi — 50% Endirim (175 AZN / 3.500 TRY)</option>
+                <option value="Growth Pro Paketi - 50% Endirim (325 AZN / 6.500 TRY)">Growth Pro Paketi — 50% Endirim (325 AZN / 6.500 TRY)</option>
+                <option value="VIP Tam Brend Paketi - 50% Endirim (600 AZN / 12.000 TRY)">VIP Tam Brend Paketi — 50% Endirim (600 AZN / 12.000 TRY)</option>
+                <option value="Xüsusi Veb Sayt / Reklam Layihəsi (50% Endirim)">Xüsusi Veb Sayt / Reklam Layihəsi (50% Endirim)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <textarea id="f_msg" rows="3" placeholder="Layihəniz haqqında qısa məlumat yazın..."></textarea>
+            </div>
+            <button type="submit" class="btn-gold" style="width:100%" data-i18n="send_wa">50% Endirimlə WhatsApp-a Göndər</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- PANEL 2: PUBG MOBILE HESABLARI -->
+  <!-- ========================================================= -->
+  <div id="panel-pubg" class="tab-panel">
+    <section>
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-tag">🎮 PUBG MOBILE BAZARI</div>
+          <h2>Təsdiqlənmiş PUBG Mobile Hesabları</h2>
+          <p>Bütün hesablar yalnız Alievizm Agency rəsmi aracılığı (Escrow) ilə yoxlanılaraq təhlükəsiz şəkildə təhvil verilir.</p>
+        </div>
+
+        <div class="escrow-banner">
+          <div class="escrow-info">
+            <div class="escrow-shield">🛡️</div>
+            <div>
+              <div class="escrow-title">100% Aracı Güvənci (Alievizm Escrow)</div>
+              <div class="escrow-desc">Alıcı və satıcı özbaşına birbaşa əlaqəyə keçmir. Hesab məlumatları və ödəniş yalnız Alievizm Agency vasitəsilə yoxlanıldıqdan sonra təhvil verilir.</div>
+            </div>
+          </div>
+          <button type="button" class="btn-green" onclick="switchTab('sell', 'PUBG Mobile')">+ Öz PUBG Hesabını Sat</button>
+        </div>
+
+        <div class="market-grid" id="grid-pubg"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- PANEL 3: CLASH OF CLANS ALQI-SATQI -->
+  <!-- ========================================================= -->
+  <div id="panel-coc" class="tab-panel">
+    <section>
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-tag">🏰 CLASH OF CLANS BAZARI</div>
+          <h2>Clash of Clans Hesab Alqı-Satqısı</h2>
+          <p>Supercell ID bağlı, təmiz və güvənli kəndlər. Alış üçün məhsulun altındakı düymə ilə birbaşa aracıya yönləndirilirsiniz.</p>
+        </div>
+
+        <div class="escrow-banner">
+          <div class="escrow-info">
+            <div class="escrow-shield">🛡️</div>
+            <div>
+              <div class="escrow-title">Təhlükəsiz Supercell ID Təhvil Sistemi</div>
+              <div class="escrow-desc">Kəndin səviyyəsi, qəhrəmanlar və e-poçt dəyişikliyi Alievizm Agency tərəfindən yoxlanılır. Özbaşına ödəniş etməyin, yalnız aracı ilə alın.</div>
+            </div>
+          </div>
+          <button type="button" class="btn-green" onclick="switchTab('sell', 'Clash of Clans')">+ Öz CoC Kəndini Sat</button>
+        </div>
+
+        <div class="market-grid" id="grid-coc"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- PANEL 4: INSTAGRAM & TIKTOK PROFİLLƏRİ -->
+  <!-- ========================================================= -->
+  <div id="panel-social" class="tab-panel">
+    <section>
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-tag">📱 SOSİAL MEDİA BAZARI</div>
+          <h2>Instagram & TikTok Hesab Satışı</h2>
+          <p>Hazır izləyicili, kəşfəti açıq, canlı yayım və monetizasiya aktiv Instagram və TikTok profilləri.</p>
+        </div>
+
+        <div class="escrow-banner">
+          <div class="escrow-info">
+            <div class="escrow-shield">🛡️</div>
+            <div>
+              <div class="escrow-title">İlk E-poçt & Tam Təhlükəsizlik Zəmanəti</div>
+              <div class="escrow-desc">Satıcı məlumatları gizli saxlanılır. Profilin statistikası və ilkin e-poçt təhvili Alievizm Agency aracılığı ilə həyata keçirilir.</div>
+            </div>
+          </div>
+          <button type="button" class="btn-green" onclick="switchTab('sell', 'Instagram / TikTok')">+ Öz Profilini Sat</button>
+        </div>
+
+        <div class="market-grid" id="grid-social"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- PANEL 5: MÜŞTƏRİ HESABINI SATIŞA QOYMA FORMU -->
+  <!-- ========================================================= -->
+  <div id="panel-sell" class="tab-panel">
+    <section>
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-tag">➕ ELAN YERLƏŞDİR</div>
+          <h2>Hesabını Satışa Qoy (Aracı Güvənci ilə)</h2>
+          <p>PUBG Mobile, Clash of Clans, Instagram və ya TikTok hesabınızı satışa çıxarın. Müştəri almaq istədikdə Alievizm Agency aracı kimi sizinlə əlaqə saxlayacaq.</p>
+        </div>
+
+        <div class="contact-wrap">
+          <div>
+            <div class="info-item">
+              <div class="icon-box">🛡️</div>
+              <div>
+                <div class="info-label">Necə İşləyir?</div>
+                <div class="info-val">1. Elanınızı əlavə edirsiniz</div>
+                <p style="color:var(--text-muted); font-size:0.86rem; margin-top:4px;">Elanınız saytda müvafiq kateqoriyada (PUBG, CoC və ya Instagram/TikTok) dərc olunur, lakin şəxsi nömrəniz gizli qalır.</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="icon-box">🤝</div>
+              <div>
+                <div class="info-label">Aracı Sistemi</div>
+                <div class="info-val">2. Alıcı birbaşa Agentliyə yönləndirilir</div>
+                <p style="color:var(--text-muted); font-size:0.86rem; margin-top:4px;">Alıcı "Aracı ilə Al" düyməsinə basdıqda birbaşa Alievizm Agency WhatsApp xəttinə yönləndirilir və təhlükəsiz təhvil-təslim başlayır.</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="icon-box">💳</div>
+              <div>
+                <div class="info-label">Təhlükəsiz Ödəniş</div>
+                <div class="info-val">3. Hesab təhvil verilir, pulunuz köçürülür</div>
+                <p style="color:var(--text-muted); font-size:0.86rem; margin-top:4px;">Həm alıcı, həm də satıcı 100% dələduzluqdan qorunur.</p>
+              </div>
+            </div>
+          </div>
+
+          <form onsubmit="submitNewListing(event)">
+            <div class="form-group">
+              <label class="form-label">Kateqoriya Seçin *</label>
+              <select id="sell_cat" required>
+                <option value="pubg">🎮 PUBG Mobile Hesabı</option>
+                <option value="coc">🏰 Clash of Clans Hesabı</option>
+                <option value="social">📱 Instagram / TikTok Profili</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Elan Başlığı *</label>
+              <input type="text" id="sell_title" placeholder="Məs: 76 Səviyyə Buz Diyarı M416 (Lv.5) və ya TH16 Full Kənd" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Hesab Xüsusiyyətləri (Hər sətri vergüllə ayırın) *</label>
+              <textarea id="sell_specs" rows="3" placeholder="Məs: 45 Destansı, Fatih Çərçivə, Təmiz Bağlantı (Twitter/E-poçt)" required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Satış Qiyməti (AZN ₼) *</label>
+              <input type="number" id="sell_price" min="1" placeholder="Məs: 120" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Satıcı Adı & WhatsApp Nömrəsi (Yalnız Aracı görəcək) *</label>
+              <input type="text" id="sell_contact" placeholder="Məs: Rəşad - +994 50 XXX XX XX" required />
+            </div>
+
+            <button type="submit" class="btn-green" style="width:100%">Elanı Vitrində Yayımla & Aracıya Bildir</button>
+
+            <div class="success-toast" id="sellSuccessBox">
+              ✅ Elanınız uğurla vitrinə əlavə olundu! Alıcılar şəxsi nömrənizi görmədən birbaşa Alievizm Agency aracılığı ilə sizə yönləndiriləcək.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <footer>
     <div class="container">
-      © 2026 <strong>Alievizm Agency</strong> — Bakı & Sumqayıt | +994 51 616 26 91 | alievizm@gmail.com
+      © 2026 <strong>Alievizm Agency</strong> — Bakı & Sumqayıt | Rəsmi Aracı Xətti: +994 51 616 26 91 | alievizm@gmail.com
     </div>
   </footer>
 
   <script>
+    const ESCROW_WA = "994516162691";
+
+    const DEFAULT_LISTINGS = [
+      {
+        id: "PUBG-101",
+        category: "pubg",
+        badge: "PUBG Mobile",
+        title: "75 Səviyyə • Buz Diyarı M416 (Lv.5) + 52 Destansı",
+        specs: ["Buz Diyarı M416 (5 Lv.) + Ölüm Mesajı", "3 dəfə Fatih (Conqueror) Çərçivə", "Təmiz Tək Bağlantı • Aracı Zəmanətli"],
+        price: 180
+      },
+      {
+        id: "PUBG-102",
+        category: "pubg",
+        badge: "PUBG Mobile",
+        title: "68 Səviyyə • 3 Yüksəldilə Bilən Silah + 1200 UC",
+        specs: ["Firavun Zırhı + AKM Buz (Lv.4)", "Hesab daxilində 1.200 UC hazır", "E-poçt və nömrə dəyişikliyi tam aktiv"],
+        price: 110
+      },
+      {
+        id: "COC-201",
+        category: "coc",
+        badge: "Clash of Clans",
+        title: "TH16 Tam Maksimum Kənd • 235 Səviyyə",
+        specs: ["Bütün Qəhrəmanlar & Müdafiələr Max", "Supercell ID Təmiz E-poçt Təhvili", "6 İnşaatçı + 4.500 Daş (Gem)"],
+        price: 145
+      },
+      {
+        id: "COC-202",
+        category: "coc",
+        badge: "Clash of Clans",
+        title: "TH15 Güclü Müharibə Kəndi • 198 Səviyyə",
+        specs: ["Kraliça 90 Lv. • Kral 88 Lv.", "Xüsusi Klan Müharibəsi Düzeni", "Aracı ilə 5 dəqiqəyə tam təhvil"],
+        price: 75
+      },
+      {
+        id: "SOC-301",
+        category: "social",
+        badge: "Instagram Profil",
+        title: "48.5K Organik Azərbaycan İzləyicili Biznes Səhifəsi",
+        specs: ["100% Real & Aktiv AZ Auditoriyası", "Reels baxışları 15K - 80K arası", "İlkin E-poçt (OG Mail) ilə birlikdə"],
+        price: 160
+      },
+      {
+        id: "SOC-302",
+        category: "social",
+        badge: "TikTok Profil",
+        title: "62K TikTok Profili • Canlı Yayım & Hədiyyə Aktiv",
+        specs: ["Canlı Yayım (LIVE) & Oyun Yayımı Açıq", "Kəşfət aktiv • İhlalsız təmiz hesab", "Aracı nəzarəti ilə təhlükəsiz devr"],
+        price: 135
+      }
+    ];
+
+    function getListings() {
+      const saved = JSON.parse(localStorage.getItem("alievizm_market_listings") || "[]");
+      return [...saved, ...DEFAULT_LISTINGS];
+    }
+
+    function renderMarketplace() {
+      const all = getListings();
+      const grids = {
+        pubg: document.getElementById("grid-pubg"),
+        coc: document.getElementById("grid-coc"),
+        social: document.getElementById("grid-social")
+      };
+
+      Object.values(grids).forEach(g => { if (g) g.innerHTML = ""; });
+
+      all.forEach(item => {
+        const container = grids[item.category];
+        if (!container) return;
+
+        const specsHtml = item.specs.map(s => `<li>${escapeHtml(s)}</li>`).join("");
+        const card = document.createElement("div");
+        card.className = "acc-card";
+        card.innerHTML = `
+          <div>
+            <div class="acc-top">
+              <span class="acc-cat-pill">${escapeHtml(item.badge)}</span>
+              <span class="acc-id">Kod: #${escapeHtml(item.id)}</span>
+            </div>
+            <div class="acc-title">${escapeHtml(item.title)}</div>
+            <ul class="acc-specs">${specsHtml}</ul>
+          </div>
+          <div class="acc-footer">
+            <div class="acc-price-row">
+              <div class="acc-price">${escapeHtml(String(item.price))} ₼</div>
+              <div class="acc-escrow-tag">🛡️ Yalnız Aracı ilə Satılır</div>
+            </div>
+            <button type="button" class="btn-gold" style="width:100%" onclick="buyViaEscrow('${escapeAttr(item.id)}', '${escapeAttr(item.badge)}', '${escapeAttr(item.title)}', '${escapeAttr(String(item.price))}')">
+              🛡️ Aracı ilə Al (Alievizm Güvəni)
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/'/g, "\\'").replace(/"/g, "&quot;");
+    }
+
+    function buyViaEscrow(id, cat, title, price) {
+      const msg = `Salam Alievizm Agency (Aracı)! Saytınızdakı hesabı almaq istəyirəm:\n• Elan Kodu: #${id}\n• Kateqoriya: ${cat}\n• Məhsul: ${title}\n• Qiymət: ${price} AZN\n\nAracı vasitəsilə təhlükəsiz alış-veriş üçün məlumat verə bilərsiniz?`;
+      window.open(`https://wa.me/${ESCROW_WA}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function submitNewListing(e) {
+      e.preventDefault();
+      const cat = document.getElementById("sell_cat").value;
+      const title = document.getElementById("sell_title").value.trim();
+      const specsRaw = document.getElementById("sell_specs").value.trim();
+      const price = document.getElementById("sell_price").value.trim();
+      const contact = document.getElementById("sell_contact").value.trim();
+
+      const badgeMap = {
+        pubg: "PUBG Mobile",
+        coc: "Clash of Clans",
+        social: "Instagram / TikTok"
+      };
+
+      const prefixMap = {
+        pubg: "PUBG",
+        coc: "COC",
+        social: "SOC"
+      };
+
+      const randomCode = prefixMap[cat] + "-" + Math.floor(400 + Math.random() * 599);
+      const specsList = specsRaw.split(",").map(s => s.trim()).filter(Boolean);
+      if (specsList.length === 0) specsList.push("Alievizm Agency Aracı Güvənci");
+
+      const newListing = {
+        id: randomCode,
+        category: cat,
+        badge: badgeMap[cat],
+        title: title,
+        specs: specsList,
+        price: price
+      };
+
+      const saved = JSON.parse(localStorage.getItem("alievizm_market_listings") || "[]");
+      saved.unshift(newListing);
+      localStorage.setItem("alievizm_market_listings", JSON.stringify(saved));
+      renderMarketplace();
+
+      document.getElementById("sellSuccessBox").style.display = "block";
+
+      const waMsg = `Salam Alievizm Agency! Saytda yeni hesab elanı yerləşdirdim (Aracı satış üçün):\n• Kod: #${randomCode}\n• Kateqoriya: ${badgeMap[cat]}\n• Başlıq: ${title}\n• Qiymət: ${price} AZN\n• Satıcı Əlaqə: ${contact}`;
+      window.open(`https://wa.me/${ESCROW_WA}?text=${encodeURIComponent(waMsg)}`, "_blank");
+
+      e.target.reset();
+    }
+
+    function switchTab(tabName, preselectCat) {
+      document.querySelectorAll(".cat-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+      });
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.remove("active");
+      });
+      const targetPanel = document.getElementById("panel-" + tabName);
+      if (targetPanel) targetPanel.classList.add("active");
+
+      const activeBtn = document.querySelector(`.cat-tab[data-tab="${tabName}"]`);
+      if (activeBtn) {
+        activeBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+
+      if (tabName === "sell" && preselectCat) {
+        const sel = document.getElementById("sell_cat");
+        if (preselectCat === "PUBG Mobile") sel.value = "pubg";
+        if (preselectCat === "Clash of Clans") sel.value = "coc";
+        if (preselectCat === "Instagram / TikTok") sel.value = "social";
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* 24 DİL & QİYMƏT SİSTEMİ */
     const LANGUAGES = [
       { code: "az", flag: "🇦🇿", name: "Azərbaycan dili", dir: "ltr" },
       { code: "tr", flag: "🇹🇷", name: "Türkçe", dir: "ltr" },
@@ -916,13 +1536,14 @@
 
     const TRANSLATIONS = {
       az: {
-        promo_text: "Bütün reklam və rəqəmsal paketlərdə 50% ENDİRİM kampaniyası başladı!",
-        promo_cta: "Qiymətlərə Bax →",
-        nav_services: "Xidmətlər",
-        nav_pricing: "Paketlər (50% Endirim)",
-        nav_contact: "Əlaqə",
+        promo_text: "Agentlik paketlərində 50% ENDİRİM + Rəsmi Aracı Güvənci ilə Hesab Alqı-Satqısı!",
         select_lang: "Dil Seçimi (24 Dil)",
         nav_cta: "WhatsApp",
+        tab_agency: "Agentlik Xidmətləri (50% Endirim)",
+        tab_pubg: "PUBG Mobile Hesabları",
+        tab_coc: "Clash of Clans Alqı-Satqı",
+        tab_social: "Instagram & TikTok Profilləri",
+        tab_sell: "Hesabını Satışa Qoy",
         hero_badge: "🔥 Xüsusi Kampaniya: Bütün Paketlərdə 50% Endirim",
         hero_title: "Brendinizi Rəqəmsalda Zirvəyə Daşıyırıq",
         hero_sub: "Bakı, Sumqayıt və Türkiyə bazarlarında yüksək dönüşümlü performans reklamları, təsirli kreativ dizaynlar və müasir veb həlləri ilə brendinizi yarı qiymətə rəqiblərinizin önünə keçirin.",
@@ -953,13 +1574,14 @@
         send_wa: "50% Endirimlə WhatsApp-a Göndər"
       },
       tr: {
-        promo_text: "Tüm reklam ve dijital paketlerde %50 İNDİRİM kampanyası başladı!",
-        promo_cta: "Fiyatları Gör →",
-        nav_services: "Hizmetler",
-        nav_pricing: "Paketler (%50 İndirim)",
-        nav_contact: "İletişim",
+        promo_text: "Ajans paketlerinde %50 İNDİRİM + Resmi Aracı Güvencesiyle Hesap Alım-Satımı!",
         select_lang: "Dil Seçimi (24 Dil)",
         nav_cta: "WhatsApp",
+        tab_agency: "Ajans Hizmetleri (%50 İndirim)",
+        tab_pubg: "PUBG Mobile Hesapları",
+        tab_coc: "Clash of Clans Alım-Satım",
+        tab_social: "Instagram & TikTok Profilleri",
+        tab_sell: "Hesabını Satışa Koy",
         hero_badge: "🔥 Özel Kampanya: Tüm Paketlerde %50 İndirim",
         hero_title: "Markanızı Dijitalde Zirveye Taşıyoruz",
         hero_sub: "Bakü, Sumgayıt ve Türkiye pazarlarında yüksek dönüşümlü performans reklamları, etkileyici kreatif tasarımlar ve modern web çözümleri ile markanızı yarı fiyatına öne çıkarın.",
@@ -990,13 +1612,14 @@
         send_wa: "%50 İndirimle WhatsApp'a Gönder"
       },
       en: {
-        promo_text: "50% OFF campaign is now live on all advertising and digital packages!",
-        promo_cta: "View Prices →",
-        nav_services: "Services",
-        nav_pricing: "Packages (50% Off)",
-        nav_contact: "Contact",
+        promo_text: "50% OFF Agency Packages + Verified Escrow Account Marketplace!",
         select_lang: "Select Language (24)",
         nav_cta: "WhatsApp",
+        tab_agency: "Agency Services (50% Off)",
+        tab_pubg: "PUBG Mobile Accounts",
+        tab_coc: "Clash of Clans Market",
+        tab_social: "Instagram & TikTok Accounts",
+        tab_sell: "List Your Account",
         hero_badge: "🔥 Special Offer: 50% Off All Packages",
         hero_title: "Elevating Your Brand to the Digital Peak",
         hero_sub: "High-converting performance ads, impactful creative designs, and modern web solutions across Baku, Sumgait, Turkey, and global markets — now at half price.",
@@ -1027,17 +1650,18 @@
         send_wa: "Send with 50% Off on WhatsApp"
       },
       ru: {
-        promo_text: "Акция! Скидка 50% на все рекламные и диджитал-пакеты уже стартовала!",
-        promo_cta: "Смотреть цены →",
-        nav_services: "Услуги",
-        nav_pricing: "Пакеты (Скидка 50%)",
-        nav_contact: "Контакты",
+        promo_text: "Скидка 50% на пакеты агентства + Безопасный маркетплейс аккаунтов через гаранта!",
         select_lang: "Выбор языка (24)",
         nav_cta: "WhatsApp",
+        tab_agency: "Услуги Агентства (-50%)",
+        tab_pubg: "Аккаунты PUBG Mobile",
+        tab_coc: "Clash of Clans Биржа",
+        tab_social: "Instagram и TikTok Профили",
+        tab_sell: "Выставить Аккаунт",
         hero_badge: "🔥 Спецпредложение: Скидка 50% на все пакеты",
         hero_title: "Выводим Ваш Бренд на Вершину Диджитала",
         hero_sub: "Высококонверсионная таргетированная реклама, креативный дизайн и современные веб-решения в Баку, Сумгаите и Турции за полцены.",
-        hero_btn1: "Получить расчёт со скидкой 50%",
+        hero_btn1: "Получить расчёт (-50%)",
         hero_btn2: "Пакеты со скидкой",
         stat_1: "Средний возврат ROAS",
         stat_2: "Скидка на все услуги",
@@ -1056,7 +1680,7 @@
         prc_title: "Все пакеты за полцены",
         prc_sub: "Заказывайте пакеты со скидкой 50% в азербайджанских манатах (AZN ₼) и турецких лирах (TRY ₺).",
         popular_badge: "ПОПУЛЯРНЫЙ ВЫБОР",
-        choose_pkg: "Выбрать со скидкой 50%",
+        choose_pkg: "Выбрать (-50%)",
         cnt_tag: "КОНТАКТЫ",
         cnt_title: "Воспользуйтесь скидкой 50% прямо сейчас",
         cnt_sub: "Свяжитесь с нами напрямую из Баку, Сумгаита или любой точки мира.",
@@ -1144,7 +1768,7 @@
 
     function orderWhatsApp(pkgName, priceText) {
       const text = `Salam Alievizm Agency! "${pkgName}" (${priceText}) paketi ilə maraqlanıram. Ətraflı məlumat ala bilərəm?`;
-      window.open(`https://wa.me/994516162691?text=${encodeURIComponent(text)}`, "_blank");
+      window.open(`https://wa.me/${ESCROW_WA}?text=${encodeURIComponent(text)}`, "_blank");
     }
 
     function sendFormWhatsApp(e) {
@@ -1153,10 +1777,11 @@
       const pkg = document.getElementById("f_pkg").value;
       const msg = document.getElementById("f_msg").value.trim();
       const text = `Salam Alievizm Agency!\nAd/Şirkət: ${name}\nSeçilən Paket: ${pkg}\nMesaj: ${msg || "-"}`;
-      window.open(`https://wa.me/994516162691?text=${encodeURIComponent(text)}`, "_blank");
+      window.open(`https://wa.me/${ESCROW_WA}?text=${encodeURIComponent(text)}`, "_blank");
     }
 
+    renderMarketplace();
     setLanguage(currentLang);
   </script>
 </body>
-  </html>
+                                                                                              </html>
