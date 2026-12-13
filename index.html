@@ -3,29 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>Alievizm Agency | Rəqəmsal Reklam & Hesab Alqı-Satqı Platforması</title>
+  <title>Alievizm Agency | Rəqəmsal Reklam & Aracı Hesab Bazarı</title>
   <style>
     :root {
-      --bg-main: #08090d;
-      --bg-card: #11131c;
-      --bg-card-hover: #171a26;
+      --bg-main: #05060a;
+      --bg-surface: rgba(16, 19, 29, 0.72);
+      --bg-card: rgba(20, 24, 36, 0.85);
+      --bg-card-hover: rgba(28, 33, 50, 0.95);
       --border: rgba(255, 255, 255, 0.08);
       --border-gold: rgba(245, 158, 11, 0.45);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --gold: #f59e0b;
       --gold-light: #fbbf24;
-      --purple: #7c3aed;
+      --purple: #8b5cf6;
       --green: #10b981;
-      --blue: #3b82f6;
-      --pink: #ec4899;
+      --cyan: #06b6d4;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
     }
 
     html {
@@ -35,12 +35,15 @@
     }
 
     body {
-      background: radial-gradient(circle at 15% 10%, rgba(124, 58, 237, 0.14), transparent 38%),
-                  radial-gradient(circle at 85% 25%, rgba(245, 158, 11, 0.10), transparent 40%),
-                  var(--bg-main);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(139, 92, 246, 0.18), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(245, 158, 11, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.08), transparent 42%),
+        var(--bg-main);
       color: var(--text-main);
       line-height: 1.6;
       overflow-x: hidden;
+      min-height: 100vh;
     }
 
     a {
@@ -57,18 +60,20 @@
     }
 
     .container {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
     /* TOP PROMO BANNER */
     .promo-bar {
-      background: linear-gradient(90deg, #b45309, #f59e0b, #d97706);
-      color: #08090d;
+      background: linear-gradient(90deg, #92400e, #f59e0b, #d97706, #92400e);
+      background-size: 200% 100%;
+      animation: shimmerBar 6s linear infinite;
+      color: #05060a;
       text-align: center;
       padding: 9px 14px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 800;
       letter-spacing: 0.2px;
       display: flex;
@@ -78,23 +83,29 @@
       flex-wrap: wrap;
     }
 
-    .promo-pill {
-      background: #08090d;
-      color: var(--gold-light);
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 900;
+    @keyframes shimmerBar {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
     }
 
-    /* HEADER & NAVBAR */
+    .promo-pill {
+      background: #05060a;
+      color: var(--gold-light);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
+
+    /* GLASS HEADER */
     header {
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(8, 9, 13, 0.92);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(5, 6, 10, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -109,28 +120,30 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.18rem;
-      letter-spacing: -0.3px;
+      gap: 11px;
+      font-weight: 900;
+      font-size: 1.22rem;
+      letter-spacing: -0.4px;
     }
 
     .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--gold), #d97706);
-      color: #08090d;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-light), #d97706);
+      color: #05060a;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
-      font-size: 1.15rem;
-      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
+      font-size: 1.2rem;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.38);
     }
 
     .brand span {
-      color: var(--gold-light);
+      background: linear-gradient(90deg, #fbbf24, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .nav-actions {
@@ -142,8 +155,8 @@
 
     /* HORIZONTAL SWIPE CATEGORY BAR */
     .cat-bar-wrap {
-      background: rgba(17, 19, 28, 0.95);
-      border-bottom: 1px solid var(--border-gold);
+      background: rgba(12, 15, 24, 0.9);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.22);
       padding: 10px 0;
     }
 
@@ -156,7 +169,7 @@
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
       padding: 2px 20px;
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
     }
 
@@ -166,66 +179,78 @@
 
     .cat-tab {
       flex: 0 0 auto;
-      background: #0d1018;
+      background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
       color: var(--text-muted);
       padding: 10px 16px;
       border-radius: 12px;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      transition: 0.2s;
+      transition: all 0.22s ease;
       white-space: nowrap;
     }
 
     .cat-tab:hover {
       border-color: var(--border-gold);
       color: var(--text-main);
+      background: rgba(255, 255, 255, 0.06);
     }
 
     .cat-tab.active {
-      background: linear-gradient(135deg, var(--gold), #d97706);
-      color: #08090d;
+      background: linear-gradient(135deg, var(--gold-light), #d97706);
+      color: #05060a;
       border-color: var(--gold);
-      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.3);
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.35);
     }
 
     .cat-tab.sell-tab {
       border-color: rgba(16, 185, 129, 0.45);
       color: #34d399;
+      background: rgba(16, 185, 129, 0.07);
     }
 
     .cat-tab.sell-tab.active {
-      background: linear-gradient(135deg, #10b981, #059669);
+      background: linear-gradient(135deg, #34d399, #059669);
       color: #04130d;
       border-color: #10b981;
-      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+    }
+
+    .count-badge {
+      background: rgba(0, 0, 0, 0.28);
+      color: inherit;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
     }
 
     .tab-panel {
       display: none;
-      animation: fadeIn 0.25s ease;
+      animation: panelSlide 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .tab-panel.active {
       display: block;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
+    @keyframes panelSlide {
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     /* ESCROW NOTICE BOX */
     .escrow-banner {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(245, 158, 11, 0.10));
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      border-radius: 16px;
-      padding: 18px 22px;
-      margin: 28px auto 10px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(139, 92, 246, 0.10));
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      backdrop-filter: blur(12px);
+      border-radius: 18px;
+      padding: 20px 24px;
+      margin: 24px auto 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -236,60 +261,149 @@
     .escrow-info {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 15px;
       max-width: 780px;
     }
 
     .escrow-shield {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
       background: rgba(16, 185, 129, 0.18);
       border: 1px solid rgba(16, 185, 129, 0.5);
       color: var(--green);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.3rem;
+      font-size: 1.4rem;
       flex-shrink: 0;
     }
 
     .escrow-title {
       font-weight: 800;
-      font-size: 0.98rem;
+      font-size: 1rem;
       color: #34d399;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .escrow-desc {
-      font-size: 0.86rem;
+      font-size: 0.87rem;
       color: #cbd5e1;
     }
 
-    /* MARKETPLACE CARDS */
+    /* EMPTY STATE */
+    .empty-state {
+      background: var(--bg-card);
+      border: 1px dashed rgba(245, 158, 11, 0.35);
+      border-radius: 20px;
+      padding: 48px 24px;
+      text-align: center;
+      margin-top: 26px;
+    }
+
+    .empty-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 14px;
+    }
+
+    .empty-state h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      max-width: 480px;
+      margin: 0 auto 20px;
+    }
+
+    /* MARKETPLACE CARDS & MEDIA GALLERY */
     .market-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 22px;
       margin-top: 26px;
     }
 
     .acc-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
+      backdrop-filter: blur(14px);
+      border-radius: 20px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: 0.25s;
-      position: relative;
+      transition: all 0.25s ease;
     }
 
     .acc-card:hover {
       background: var(--bg-card-hover);
       border-color: var(--border-gold);
       transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .acc-media-box {
+      position: relative;
+      width: 100%;
+      background: #090b12;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .acc-main-media {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+    }
+
+    .acc-thumbs {
+      display: flex;
+      gap: 6px;
+      padding: 8px 12px;
+      overflow-x: auto;
+      background: rgba(5, 6, 10, 0.75);
+      scrollbar-width: none;
+    }
+
+    .acc-thumbs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .acc-thumb-item {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: 0.15s;
+    }
+
+    .acc-thumb-item:hover {
+      border-color: var(--gold-light);
+      transform: scale(1.05);
+    }
+
+    .acc-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
     }
 
     .acc-top {
@@ -297,7 +411,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .acc-cat-pill {
@@ -325,10 +439,10 @@
 
     .acc-specs {
       list-style: none;
-      margin: 10px 0 16px;
+      margin: 8px 0 16px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
 
     .acc-specs li {
@@ -340,9 +454,9 @@
     }
 
     .acc-specs li::before {
-      content: "•";
+      content: "✦";
       color: var(--gold-light);
-      font-weight: 900;
+      font-size: 0.75rem;
     }
 
     .acc-footer {
@@ -359,15 +473,129 @@
     }
 
     .acc-price {
-      font-size: 1.45rem;
+      font-size: 1.5rem;
       font-weight: 900;
       color: var(--gold-light);
     }
 
     .acc-escrow-tag {
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       color: #34d399;
       font-weight: 700;
+    }
+
+    /* MEDIA UPLOAD DROPZONE & PREVIEW */
+    .media-upload-box {
+      background: #090b12;
+      border: 1.5px dashed rgba(245, 158, 11, 0.45);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .media-upload-box:hover {
+      border-color: var(--gold-light);
+      background: rgba(245, 158, 11, 0.05);
+    }
+
+    .media-upload-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+
+    .media-upload-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .preview-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .preview-card {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-gold);
+      aspect-ratio: 1 / 1;
+      background: #05060a;
+    }
+
+    .preview-card img, .preview-card video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .preview-remove {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(239, 68, 68, 0.92);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* LIGHTBOX MODAL */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 4, 8, 0.92);
+      backdrop-filter: blur(10px);
+      z-index: 5000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 900px;
+      max-height: 88vh;
+      position: relative;
+    }
+
+    .lightbox-inner img, .lightbox-inner video {
+      max-width: 100%;
+      max-height: 84vh;
+      border-radius: 14px;
+      border: 1px solid var(--border-gold);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #05060a;
+      border: none;
+      font-weight: 900;
+      font-size: 1rem;
+      cursor: pointer;
     }
 
     /* LANGUAGE DROPDOWN */
@@ -453,11 +681,11 @@
     }
 
     .btn-gold {
-      background: linear-gradient(135deg, var(--gold), #d97706);
-      color: #08090d;
-      font-weight: 700;
-      padding: 10px 18px;
-      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold-light), #d97706);
+      color: #05060a;
+      font-weight: 800;
+      padding: 11px 18px;
+      border-radius: 12px;
       font-size: 0.9rem;
       border: none;
       cursor: pointer;
@@ -466,20 +694,20 @@
       justify-content: center;
       gap: 8px;
       transition: transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.28);
+      box-shadow: 0 6px 22px rgba(245, 158, 11, 0.28);
     }
 
     .btn-gold:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.42);
+      box-shadow: 0 10px 28px rgba(245, 158, 11, 0.45);
     }
 
     .btn-green {
-      background: linear-gradient(135deg, #10b981, #059669);
+      background: linear-gradient(135deg, #34d399, #059669);
       color: #04130d;
       font-weight: 800;
       padding: 11px 18px;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 0.9rem;
       border: none;
       cursor: pointer;
@@ -488,12 +716,12 @@
       justify-content: center;
       gap: 8px;
       transition: 0.2s;
-      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.25);
+      box-shadow: 0 6px 22px rgba(16, 185, 129, 0.28);
     }
 
     .btn-green:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.4);
+      box-shadow: 0 10px 28px rgba(16, 185, 129, 0.45);
     }
 
     .btn-outline {
@@ -501,8 +729,8 @@
       color: var(--text-main);
       border: 1px solid var(--border);
       font-weight: 600;
-      padding: 10px 18px;
-      border-radius: 10px;
+      padding: 11px 18px;
+      border-radius: 12px;
       font-size: 0.9rem;
       cursor: pointer;
       display: inline-flex;
@@ -519,7 +747,7 @@
 
     /* HERO */
     .hero {
-      padding: 58px 0 48px;
+      padding: 60px 0 48px;
       text-align: center;
     }
 
@@ -530,24 +758,24 @@
       background: rgba(245, 158, 11, 0.12);
       border: 1px solid var(--border-gold);
       color: var(--gold-light);
-      padding: 6px 14px;
+      padding: 6px 16px;
       border-radius: 999px;
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 20px;
     }
 
     .hero h1 {
-      font-size: clamp(2.1rem, 5vw, 3.5rem);
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.8px;
-      max-width: 820px;
+      font-size: clamp(2.1rem, 5vw, 3.65rem);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -1px;
+      max-width: 840px;
       margin: 0 auto 18px;
     }
 
     .hero h1 span {
-      background: linear-gradient(90deg, #fbbf24, #f59e0b, #a855f7);
+      background: linear-gradient(90deg, #fde68a, #f59e0b, #a855f7);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -571,20 +799,21 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
-      max-width: 820px;
+      max-width: 840px;
       margin: 0 auto;
     }
 
     .stat-box {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 14px;
+      backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: 20px 14px;
     }
 
     .stat-num {
-      font-size: 1.55rem;
-      font-weight: 800;
+      font-size: 1.6rem;
+      font-weight: 900;
       color: var(--gold-light);
     }
 
@@ -596,28 +825,29 @@
 
     /* SECTIONS */
     section {
-      padding: 54px 0;
+      padding: 52px 0;
     }
 
     .sec-head {
       text-align: center;
-      max-width: 660px;
+      max-width: 680px;
       margin: 0 auto 36px;
     }
 
     .sec-tag {
       color: var(--gold-light);
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-size: 0.8rem;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 1.2px;
+      letter-spacing: 1.4px;
       margin-bottom: 8px;
     }
 
     .sec-head h2 {
-      font-size: clamp(1.65rem, 3.5vw, 2.35rem);
-      font-weight: 800;
+      font-size: clamp(1.65rem, 3.5vw, 2.4rem);
+      font-weight: 900;
       margin-bottom: 10px;
+      letter-spacing: -0.5px;
     }
 
     .sec-head p {
@@ -625,17 +855,18 @@
       font-size: 0.96rem;
     }
 
-    /* SERVICES GRID */
+    /* SERVICES & PRICING */
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
     }
 
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      backdrop-filter: blur(14px);
+      border-radius: 20px;
       padding: 26px;
       transition: 0.25s;
       display: flex;
@@ -650,9 +881,9 @@
     }
 
     .icon-box {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
       background: rgba(245, 158, 11, 0.12);
       border: 1px solid var(--border-gold);
       color: var(--gold-light);
@@ -664,7 +895,7 @@
 
     .card h3 {
       font-size: 1.18rem;
-      font-weight: 700;
+      font-weight: 800;
       margin-bottom: 10px;
     }
 
@@ -674,7 +905,6 @@
       margin-bottom: 16px;
     }
 
-    /* PRICING & CURRENCY SWITCHER */
     .currency-bar {
       display: flex;
       justify-content: center;
@@ -685,14 +915,14 @@
       background: var(--bg-card);
       border: 1px solid var(--border-gold);
       padding: 5px;
-      border-radius: 12px;
+      border-radius: 14px;
       display: inline-flex;
       gap: 6px;
     }
 
     .curr-btn {
-      padding: 9px 20px;
-      border-radius: 9px;
+      padding: 9px 22px;
+      border-radius: 10px;
       border: none;
       background: transparent;
       color: var(--text-muted);
@@ -703,8 +933,8 @@
     }
 
     .curr-btn.active {
-      background: linear-gradient(135deg, var(--gold), #d97706);
-      color: #08090d;
+      background: linear-gradient(135deg, var(--gold-light), #d97706);
+      color: #05060a;
     }
 
     .price-card {
@@ -713,7 +943,7 @@
 
     .price-card.featured {
       border: 1.5px solid var(--gold);
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.08) 0%, var(--bg-card) 100%);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.09) 0%, var(--bg-card) 100%);
     }
 
     .popular-tag {
@@ -721,9 +951,9 @@
       top: -12px;
       right: 20px;
       background: var(--gold);
-      color: #08090d;
-      font-size: 0.75rem;
-      font-weight: 800;
+      color: #05060a;
+      font-size: 0.74rem;
+      font-weight: 900;
       padding: 4px 12px;
       border-radius: 999px;
     }
@@ -734,7 +964,7 @@
       left: 20px;
       background: var(--green);
       color: #04130d;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 900;
       padding: 4px 10px;
       border-radius: 999px;
@@ -757,8 +987,8 @@
     }
 
     .price-main {
-      font-size: 2.25rem;
-      font-weight: 800;
+      font-size: 2.3rem;
+      font-weight: 900;
       color: var(--text-main);
       line-height: 1.1;
     }
@@ -795,12 +1025,13 @@
     /* CONTACT & SELL FORMS */
     .contact-wrap {
       display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 24px;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 26px;
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 30px;
+      backdrop-filter: blur(14px);
+      border-radius: 22px;
+      padding: 32px;
     }
 
     .info-item {
@@ -817,31 +1048,32 @@
 
     .info-val {
       font-size: 1rem;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--text-main);
     }
 
     .form-group {
-      margin-bottom: 14px;
+      margin-bottom: 15px;
     }
 
     .form-label {
       display: block;
-      font-size: 0.82rem;
-      color: var(--text-muted);
+      font-size: 0.83rem;
+      color: #cbd5e1;
       margin-bottom: 6px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .form-group input, .form-group select, .form-group textarea {
       width: 100%;
-      background: #0a0c12;
+      background: #080a10;
       border: 1px solid var(--border);
       color: var(--text-main);
       padding: 12px 14px;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 0.94rem;
       outline: none;
+      transition: 0.2s;
     }
 
     .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
@@ -862,10 +1094,11 @@
 
     footer {
       border-top: 1px solid var(--border);
-      padding: 28px 0;
+      padding: 30px 0;
       text-align: center;
       color: var(--text-muted);
       font-size: 0.88rem;
+      margin-top: 40px;
     }
 
     @media (max-width: 820px) {
@@ -918,13 +1151,13 @@
           🏢 <span data-i18n="tab_agency">Agentlik Xidmətləri (50% Endirim)</span>
         </button>
         <button type="button" class="cat-tab" data-tab="pubg" onclick="switchTab('pubg')">
-          🎮 <span data-i18n="tab_pubg">PUBG Mobile Hesabları</span>
+          🎮 <span data-i18n="tab_pubg">PUBG Mobile Hesabları</span> <span class="count-badge" id="cnt-pubg">0</span>
         </button>
         <button type="button" class="cat-tab" data-tab="coc" onclick="switchTab('coc')">
-          🏰 <span data-i18n="tab_coc">Clash of Clans Alqı-Satqı</span>
+          🏰 <span data-i18n="tab_coc">Clash of Clans Alqı-Satqı</span> <span class="count-badge" id="cnt-coc">0</span>
         </button>
         <button type="button" class="cat-tab" data-tab="social" onclick="switchTab('social')">
-          📱 <span data-i18n="tab_social">Instagram & TikTok Profilləri</span>
+          📱 <span data-i18n="tab_social">Instagram & TikTok Profilləri</span> <span class="count-badge" id="cnt-social">0</span>
         </button>
         <button type="button" class="cat-tab sell-tab" data-tab="sell" onclick="switchTab('sell')">
           ➕ <span data-i18n="tab_sell">Hesabını Satışa Qoy</span>
@@ -1158,8 +1391,8 @@
       <div class="container">
         <div class="sec-head">
           <div class="sec-tag">🎮 PUBG MOBILE BAZARI</div>
-          <h2>Təsdiqlənmiş PUBG Mobile Hesabları</h2>
-          <p>Bütün hesablar yalnız Alievizm Agency rəsmi aracılığı (Escrow) ilə yoxlanılaraq təhlükəsiz şəkildə təhvil verilir.</p>
+          <h2>PUBG Mobile Hesab Alqı-Satqısı</h2>
+          <p>Alıcılar elanlardakı şəkil və videoları incələyib, yalnız Alievizm Agency aracılığı ilə təhlükəsiz şəkildə alış edə bilər.</p>
         </div>
 
         <div class="escrow-banner">
@@ -1167,13 +1400,13 @@
             <div class="escrow-shield">🛡️</div>
             <div>
               <div class="escrow-title">100% Aracı Güvənci (Alievizm Escrow)</div>
-              <div class="escrow-desc">Alıcı və satıcı özbaşına birbaşa əlaqəyə keçmir. Hesab məlumatları və ödəniş yalnız Alievizm Agency vasitəsilə yoxlanıldıqdan sonra təhvil verilir.</div>
+              <div class="escrow-desc">Alıcı və satıcı özbaşına birbaşa alış-veriş etmir. Məhsulu almaq üçün düyməyə basdıqda birbaşa aracıya yönləndirilirsiniz.</div>
             </div>
           </div>
           <button type="button" class="btn-green" onclick="switchTab('sell', 'PUBG Mobile')">+ Öz PUBG Hesabını Sat</button>
         </div>
 
-        <div class="market-grid" id="grid-pubg"></div>
+        <div id="wrap-pubg"></div>
       </div>
     </section>
   </div>
@@ -1187,7 +1420,7 @@
         <div class="sec-head">
           <div class="sec-tag">🏰 CLASH OF CLANS BAZARI</div>
           <h2>Clash of Clans Hesab Alqı-Satqısı</h2>
-          <p>Supercell ID bağlı, təmiz və güvənli kəndlər. Alış üçün məhsulun altındakı düymə ilə birbaşa aracıya yönləndirilirsiniz.</p>
+          <p>Kənd şəkilləri və videolarına baxın, almaq üçün birbaşa Alievizm Agency aracısına müraciət edin.</p>
         </div>
 
         <div class="escrow-banner">
@@ -1195,13 +1428,13 @@
             <div class="escrow-shield">🛡️</div>
             <div>
               <div class="escrow-title">Təhlükəsiz Supercell ID Təhvil Sistemi</div>
-              <div class="escrow-desc">Kəndin səviyyəsi, qəhrəmanlar və e-poçt dəyişikliyi Alievizm Agency tərəfindən yoxlanılır. Özbaşına ödəniş etməyin, yalnız aracı ilə alın.</div>
+              <div class="escrow-desc">Özbaşına ödəniş etməyin. Kəndin məlumatları və e-poçt dəyişikliyi Alievizm Agency nəzarəti ilə təhvil verilir.</div>
             </div>
           </div>
           <button type="button" class="btn-green" onclick="switchTab('sell', 'Clash of Clans')">+ Öz CoC Kəndini Sat</button>
         </div>
 
-        <div class="market-grid" id="grid-coc"></div>
+        <div id="wrap-coc"></div>
       </div>
     </section>
   </div>
@@ -1214,8 +1447,8 @@
       <div class="container">
         <div class="sec-head">
           <div class="sec-tag">📱 SOSİAL MEDİA BAZARI</div>
-          <h2>Instagram & TikTok Hesab Satışı</h2>
-          <p>Hazır izləyicili, kəşfəti açıq, canlı yayım və monetizasiya aktiv Instagram və TikTok profilləri.</p>
+          <h2>Instagram & TikTok Profil Alqı-Satqısı</h2>
+          <p>Statistika şəkilləri və ekran videolarını görərək bəyəndiyiniz profili rəsmi aracı güvənci ilə əldə edin.</p>
         </div>
 
         <div class="escrow-banner">
@@ -1223,55 +1456,55 @@
             <div class="escrow-shield">🛡️</div>
             <div>
               <div class="escrow-title">İlk E-poçt & Tam Təhlükəsizlik Zəmanəti</div>
-              <div class="escrow-desc">Satıcı məlumatları gizli saxlanılır. Profilin statistikası və ilkin e-poçt təhvili Alievizm Agency aracılığı ilə həyata keçirilir.</div>
+              <div class="escrow-desc">Satıcı məlumatları gizli qalır. Alış-verişə başlamazdan öncə məhsulu almaq üçün birbaşa aracıya yönləndirilirsiniz.</div>
             </div>
           </div>
           <button type="button" class="btn-green" onclick="switchTab('sell', 'Instagram / TikTok')">+ Öz Profilini Sat</button>
         </div>
 
-        <div class="market-grid" id="grid-social"></div>
+        <div id="wrap-social"></div>
       </div>
     </section>
   </div>
 
   <!-- ========================================================= -->
-  <!-- PANEL 5: MÜŞTƏRİ HESABINI SATIŞA QOYMA FORMU -->
+  <!-- PANEL 5: MÜŞTƏRİ HESABINI SATIŞA QOYMA FORMU (ŞƏKİL + VİDEO) -->
   <!-- ========================================================= -->
   <div id="panel-sell" class="tab-panel">
     <section>
       <div class="container">
         <div class="sec-head">
-          <div class="sec-tag">➕ ELAN YERLƏŞDİR</div>
-          <h2>Hesabını Satışa Qoy (Aracı Güvənci ilə)</h2>
-          <p>PUBG Mobile, Clash of Clans, Instagram və ya TikTok hesabınızı satışa çıxarın. Müştəri almaq istədikdə Alievizm Agency aracı kimi sizinlə əlaqə saxlayacaq.</p>
+          <div class="sec-tag">➕ REAL ELAN YERLƏŞDİR</div>
+          <h2>Hesabını Şəkil & Video ilə Satışa Qoy</h2>
+          <p>Alıcıların nəyi alacağını aydın görməsi üçün hesabınızın şəkillərini və ya ekran videosunu əlavə edin. Satış yalnız Alievizm Agency aracılığı ilə tamamlanır.</p>
         </div>
 
         <div class="contact-wrap">
           <div>
             <div class="info-item">
-              <div class="icon-box">🛡️</div>
+              <div class="icon-box">📸</div>
               <div>
-                <div class="info-label">Necə İşləyir?</div>
-                <div class="info-val">1. Elanınızı əlavə edirsiniz</div>
-                <p style="color:var(--text-muted); font-size:0.86rem; margin-top:4px;">Elanınız saytda müvafiq kateqoriyada (PUBG, CoC və ya Instagram/TikTok) dərc olunur, lakin şəxsi nömrəniz gizli qalır.</p>
+                <div class="info-label">Addım 1</div>
+                <div class="info-val">Şəkil və Video Əlavə Edin</div>
+                <p style="color:var(--text-muted); font-size:0.86rem; margin-top:4px;">Envanter, kənd görünüşü və ya profil statistikasının şəkil/videosunu yükləyin ki, alıcı nə aldığını görsün.</p>
               </div>
             </div>
 
             <div class="info-item">
-              <div class="icon-box">🤝</div>
+              <div class="icon-box">🛡️</div>
               <div>
-                <div class="info-label">Aracı Sistemi</div>
-                <div class="info-val">2. Alıcı birbaşa Agentliyə yönləndirilir</div>
-                <p style="color:var(--text-muted); font-size:0.86rem; margin-top:4px;">Alıcı "Aracı ilə Al" düyməsinə basdıqda birbaşa Alievizm Agency WhatsApp xəttinə yönləndirilir və təhlükəsiz təhvil-təslim başlayır.</p>
+                <div class="info-label">Addım 2</div>
+                <div class="info-val">Alıcı Birbaşa Aracıya Yönləndirilir</div>
+                <p style="color:var(--text-muted); font-size:0.86rem; margin-top:4px;">Şəxsi telefon nömrəniz vitrində gizli qalır. Alıcı almaq istədikdə Alievizm Agency sizinlə əlaqə saxlayır.</p>
               </div>
             </div>
 
             <div class="info-item">
               <div class="icon-box">💳</div>
               <div>
-                <div class="info-label">Təhlükəsiz Ödəniş</div>
-                <div class="info-val">3. Hesab təhvil verilir, pulunuz köçürülür</div>
-                <p style="color:var(--text-muted); font-size:0.86rem; margin-top:4px;">Həm alıcı, həm də satıcı 100% dələduzluqdan qorunur.</p>
+                <div class="info-label">Addım 3</div>
+                <div class="info-val">Təhlükəsiz Təhvil & Ödəniş</div>
+                <p style="color:var(--text-muted); font-size:0.86rem; margin-top:4px;">Hesab yoxlanılıb alıcıya təhvil verildikdən sonra ödənişiniz təhlükəsiz şəkildə sizə çatdırılır.</p>
               </div>
             </div>
           </div>
@@ -1288,12 +1521,22 @@
 
             <div class="form-group">
               <label class="form-label">Elan Başlığı *</label>
-              <input type="text" id="sell_title" placeholder="Məs: 76 Səviyyə Buz Diyarı M416 (Lv.5) və ya TH16 Full Kənd" required />
+              <input type="text" id="sell_title" placeholder="Məs: 75 Səviyyə Buz Diyarı M416 və ya TH16 Kənd" required />
             </div>
 
             <div class="form-group">
-              <label class="form-label">Hesab Xüsusiyyətləri (Hər sətri vergüllə ayırın) *</label>
-              <textarea id="sell_specs" rows="3" placeholder="Məs: 45 Destansı, Fatih Çərçivə, Təmiz Bağlantı (Twitter/E-poçt)" required></textarea>
+              <label class="form-label">Hesab Haqqında Məlumat (Vergüllə ayırın) *</label>
+              <textarea id="sell_specs" rows="3" placeholder="Məs: 40 Destansı, Təmiz Bağlantı, İlk E-poçt verilir" required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Hesab Şəkilləri və ya Videosu Əlavə Et *</label>
+              <div class="media-upload-box" onclick="document.getElementById('sell_media').click()">
+                <div class="media-upload-title">📁 Şəkil və ya Video Seçmək Üçün Toxunun</div>
+                <div class="media-upload-hint">Alıcıların görməsi üçün şəkil (JPG, PNG) və ya qısa video (MP4) əlavə edə bilərsiniz</div>
+                <input type="file" id="sell_media" accept="image/*,video/*" multiple style="display:none" onchange="handleMediaSelect(event)" />
+              </div>
+              <div class="preview-strip" id="mediaPreviewStrip"></div>
             </div>
 
             <div class="form-group">
@@ -1303,18 +1546,23 @@
 
             <div class="form-group">
               <label class="form-label">Satıcı Adı & WhatsApp Nömrəsi (Yalnız Aracı görəcək) *</label>
-              <input type="text" id="sell_contact" placeholder="Məs: Rəşad - +994 50 XXX XX XX" required />
+              <input type="text" id="sell_contact" placeholder="Məs: Elvin - +994 50 XXX XX XX" required />
             </div>
 
             <button type="submit" class="btn-green" style="width:100%">Elanı Vitrində Yayımla & Aracıya Bildir</button>
 
             <div class="success-toast" id="sellSuccessBox">
-              ✅ Elanınız uğurla vitrinə əlavə olundu! Alıcılar şəxsi nömrənizi görmədən birbaşa Alievizm Agency aracılığı ilə sizə yönləndiriləcək.
+              ✅ Elanınız şəkil/video ilə birlikdə vitrinə əlavə olundu! Alıcılar şəxsi nömrənizi görmədən birbaşa Alievizm Agency aracılığı ilə yönləndiriləcək.
             </div>
           </form>
         </div>
       </div>
     </section>
+  </div>
+
+  <!-- LIGHTBOX MODAL (ŞƏKİL VƏ VİDEONU BÖYÜTMƏK ÜÇÜN) -->
+  <div class="lightbox" id="mediaLightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-inner" id="lightboxContent"></div>
   </div>
 
   <footer>
@@ -1325,100 +1573,159 @@
 
   <script>
     const ESCROW_WA = "994516162691";
+    let pendingMediaFiles = []; // { type: 'image' | 'video', url: string }
+    let sessionListings = [];   // Fake elan yoxdur — yalnız real əlavə olunan elanlar
 
-    const DEFAULT_LISTINGS = [
-      {
-        id: "PUBG-101",
-        category: "pubg",
-        badge: "PUBG Mobile",
-        title: "75 Səviyyə • Buz Diyarı M416 (Lv.5) + 52 Destansı",
-        specs: ["Buz Diyarı M416 (5 Lv.) + Ölüm Mesajı", "3 dəfə Fatih (Conqueror) Çərçivə", "Təmiz Tək Bağlantı • Aracı Zəmanətli"],
-        price: 180
-      },
-      {
-        id: "PUBG-102",
-        category: "pubg",
-        badge: "PUBG Mobile",
-        title: "68 Səviyyə • 3 Yüksəldilə Bilən Silah + 1200 UC",
-        specs: ["Firavun Zırhı + AKM Buz (Lv.4)", "Hesab daxilində 1.200 UC hazır", "E-poçt və nömrə dəyişikliyi tam aktiv"],
-        price: 110
-      },
-      {
-        id: "COC-201",
-        category: "coc",
-        badge: "Clash of Clans",
-        title: "TH16 Tam Maksimum Kənd • 235 Səviyyə",
-        specs: ["Bütün Qəhrəmanlar & Müdafiələr Max", "Supercell ID Təmiz E-poçt Təhvili", "6 İnşaatçı + 4.500 Daş (Gem)"],
-        price: 145
-      },
-      {
-        id: "COC-202",
-        category: "coc",
-        badge: "Clash of Clans",
-        title: "TH15 Güclü Müharibə Kəndi • 198 Səviyyə",
-        specs: ["Kraliça 90 Lv. • Kral 88 Lv.", "Xüsusi Klan Müharibəsi Düzeni", "Aracı ilə 5 dəqiqəyə tam təhvil"],
-        price: 75
-      },
-      {
-        id: "SOC-301",
-        category: "social",
-        badge: "Instagram Profil",
-        title: "48.5K Organik Azərbaycan İzləyicili Biznes Səhifəsi",
-        specs: ["100% Real & Aktiv AZ Auditoriyası", "Reels baxışları 15K - 80K arası", "İlkin E-poçt (OG Mail) ilə birlikdə"],
-        price: 160
-      },
-      {
-        id: "SOC-302",
-        category: "social",
-        badge: "TikTok Profil",
-        title: "62K TikTok Profili • Canlı Yayım & Hədiyyə Aktiv",
-        specs: ["Canlı Yayım (LIVE) & Oyun Yayımı Açıq", "Kəşfət aktiv • İhlalsız təmiz hesab", "Aracı nəzarəti ilə təhlükəsiz devr"],
-        price: 135
+    function handleMediaSelect(event) {
+      const files = Array.from(event.target.files || []);
+      files.forEach(file => {
+        const isVideo = file.type.startsWith("video/");
+        const isImage = file.type.startsWith("image/");
+        if (!isImage && !isVideo) return;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          pendingMediaFiles.push({
+            type: isVideo ? "video" : "image",
+            url: e.target.result
+          });
+          renderMediaPreviews();
+        };
+        reader.readAsDataURL(file);
+      });
+      event.target.value = "";
+    }
+
+    function removePendingMedia(index) {
+      pendingMediaFiles.splice(index, 1);
+      renderMediaPreviews();
+    }
+
+    function renderMediaPreviews() {
+      const strip = document.getElementById("mediaPreviewStrip");
+      strip.innerHTML = "";
+      pendingMediaFiles.forEach((m, idx) => {
+        const div = document.createElement("div");
+        div.className = "preview-card";
+        if (m.type === "video") {
+          div.innerHTML = `<video src="${m.url}" muted></video><button type="button" class="preview-remove" onclick="removePendingMedia(${idx})">✕</button>`;
+        } else {
+          div.innerHTML = `<img src="${m.url}" alt="preview" /><button type="button" class="preview-remove" onclick="removePendingMedia(${idx})">✕</button>`;
+        }
+        strip.appendChild(div);
+      });
+    }
+
+    function openLightbox(type, url) {
+      const box = document.getElementById("mediaLightbox");
+      const content = document.getElementById("lightboxContent");
+      if (type === "video") {
+        content.innerHTML = `<button type="button" class="lightbox-close" onclick="closeLightbox(event, true)">✕</button><video src="${url}" controls autoplay></video>`;
+      } else {
+        content.innerHTML = `<button type="button" class="lightbox-close" onclick="closeLightbox(event, true)">✕</button><img src="${url}" alt="Elan mediası" />`;
       }
-    ];
+      box.classList.add("open");
+    }
 
-    function getListings() {
-      const saved = JSON.parse(localStorage.getItem("alievizm_market_listings") || "[]");
-      return [...saved, ...DEFAULT_LISTINGS];
+    function closeLightbox(e, force) {
+      if (force || e.target.id === "mediaLightbox") {
+        document.getElementById("mediaLightbox").classList.remove("open");
+        document.getElementById("lightboxContent").innerHTML = "";
+      }
+    }
+
+    function getAllRealListings() {
+      try {
+        const stored = JSON.parse(localStorage.getItem("alievizm_real_listings_v2") || "[]");
+        const map = new Map();
+        [...sessionListings, ...stored].forEach(item => map.set(item.id, item));
+        return Array.from(map.values());
+      } catch (e) {
+        return sessionListings;
+      }
     }
 
     function renderMarketplace() {
-      const all = getListings();
-      const grids = {
-        pubg: document.getElementById("grid-pubg"),
-        coc: document.getElementById("grid-coc"),
-        social: document.getElementById("grid-social")
-      };
+      const all = getAllRealListings();
+      const categories = [
+        { key: "pubg", wrapId: "wrap-pubg", cntId: "cnt-pubg", label: "PUBG Mobile" },
+        { key: "coc", wrapId: "wrap-coc", cntId: "cnt-coc", label: "Clash of Clans" },
+        { key: "social", wrapId: "wrap-social", cntId: "cnt-social", label: "Instagram / TikTok" }
+      ];
 
-      Object.values(grids).forEach(g => { if (g) g.innerHTML = ""; });
+      categories.forEach(cat => {
+        const items = all.filter(x => x.category === cat.key);
+        const cntEl = document.getElementById(cat.cntId);
+        if (cntEl) cntEl.textContent = items.length;
 
-      all.forEach(item => {
-        const container = grids[item.category];
-        if (!container) return;
+        const wrap = document.getElementById(cat.wrapId);
+        if (!wrap) return;
 
-        const specsHtml = item.specs.map(s => `<li>${escapeHtml(s)}</li>`).join("");
-        const card = document.createElement("div");
-        card.className = "acc-card";
-        card.innerHTML = `
-          <div>
-            <div class="acc-top">
-              <span class="acc-cat-pill">${escapeHtml(item.badge)}</span>
-              <span class="acc-id">Kod: #${escapeHtml(item.id)}</span>
+        if (items.length === 0) {
+          wrap.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon">📭</div>
+              <h3>Hazırda bu bölmədə aktiv elan yoxdur</h3>
+              <p>İlk real elanı siz yerləşdirin — hesabınızın şəkil və videosunu əlavə edin, alıcılar Alievizm Agency aracılığı ilə sizinlə əlaqəyə keçsin.</p>
+              <button type="button" class="btn-green" onclick="switchTab('sell', '${cat.label}')">+ İlk Elanı Yerləşdir</button>
             </div>
-            <div class="acc-title">${escapeHtml(item.title)}</div>
-            <ul class="acc-specs">${specsHtml}</ul>
-          </div>
-          <div class="acc-footer">
-            <div class="acc-price-row">
-              <div class="acc-price">${escapeHtml(String(item.price))} ₼</div>
-              <div class="acc-escrow-tag">🛡️ Yalnız Aracı ilə Satılır</div>
+          `;
+          return;
+        }
+
+        const grid = document.createElement("div");
+        grid.className = "market-grid";
+
+        items.forEach(item => {
+          const mediaList = item.media || [];
+          let mediaHtml = "";
+
+          if (mediaList.length > 0) {
+            const first = mediaList[0];
+            const mainEl = first.type === "video"
+              ? `<video class="acc-main-media" src="${first.url}" controls muted onclick="openLightbox('video', '${first.url}')"></video>`
+              : `<img class="acc-main-media" src="${first.url}" alt="${escapeHtml(item.title)}" onclick="openLightbox('image', '${first.url}')" />`;
+
+            let thumbsHtml = "";
+            if (mediaList.length > 1) {
+              thumbsHtml = `<div class="acc-thumbs">` + mediaList.map(m => {
+                return m.type === "video"
+                  ? `<video class="acc-thumb-item" src="${m.url}" muted onclick="openLightbox('video', '${m.url}')"></video>`
+                  : `<img class="acc-thumb-item" src="${m.url}" alt="thumb" onclick="openLightbox('image', '${m.url}')" />`;
+              }).join("") + `</div>`;
+            }
+
+            mediaHtml = `<div class="acc-media-box">${mainEl}${thumbsHtml}</div>`;
+          }
+
+          const specsHtml = item.specs.map(s => `<li>${escapeHtml(s)}</li>`).join("");
+          const card = document.createElement("div");
+          card.className = "acc-card";
+          card.innerHTML = `
+            ${mediaHtml}
+            <div class="acc-body">
+              <div class="acc-top">
+                <span class="acc-cat-pill">${escapeHtml(item.badge)}</span>
+                <span class="acc-id">Kod: #${escapeHtml(item.id)}</span>
+              </div>
+              <div class="acc-title">${escapeHtml(item.title)}</div>
+              <ul class="acc-specs">${specsHtml}</ul>
+              <div class="acc-footer">
+                <div class="acc-price-row">
+                  <div class="acc-price">${escapeHtml(String(item.price))} ₼</div>
+                  <div class="acc-escrow-tag">🛡️ Yalnız Aracı ilə Satılır</div>
+                </div>
+                <button type="button" class="btn-gold" style="width:100%" onclick="buyViaEscrow('${escapeAttr(item.id)}', '${escapeAttr(item.badge)}', '${escapeAttr(item.title)}', '${escapeAttr(String(item.price))}')">
+                  🛡️ Aracı ilə Al (Alievizm Güvəni)
+                </button>
+              </div>
             </div>
-            <button type="button" class="btn-gold" style="width:100%" onclick="buyViaEscrow('${escapeAttr(item.id)}', '${escapeAttr(item.badge)}', '${escapeAttr(item.title)}', '${escapeAttr(String(item.price))}')">
-              🛡️ Aracı ilə Al (Alievizm Güvəni)
-            </button>
-          </div>
-        `;
-        container.appendChild(card);
+          `;
+          grid.appendChild(card);
+        });
+
+        wrap.innerHTML = "";
+        wrap.appendChild(grid);
       });
     }
 
@@ -1431,12 +1738,17 @@
     }
 
     function buyViaEscrow(id, cat, title, price) {
-      const msg = `Salam Alievizm Agency (Aracı)! Saytınızdakı hesabı almaq istəyirəm:\n• Elan Kodu: #${id}\n• Kateqoriya: ${cat}\n• Məhsul: ${title}\n• Qiymət: ${price} AZN\n\nAracı vasitəsilə təhlükəsiz alış-veriş üçün məlumat verə bilərsiniz?`;
+      const msg = `Salam Alievizm Agency (Aracı)! Saytınızdakı hesabı almaq istəyirəm:\n• Elan Kodu: #${id}\n• Kateqoriya: ${cat}\n• Məhsul: ${title}\n• Qiymət: ${price} AZN\n\nÖzbaşına əməliyyat etmədən öncə aracı vasitəsilə alış-veriş üçün məlumat ala bilərəm?`;
       window.open(`https://wa.me/${ESCROW_WA}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
     function submitNewListing(e) {
       e.preventDefault();
+      if (pendingMediaFiles.length === 0) {
+        alert("Zəhmət olmasa alıcıların hesabı görməsi üçün ən azı 1 şəkil və ya video əlavə edin.");
+        return;
+      }
+
       const cat = document.getElementById("sell_cat").value;
       const title = document.getElementById("sell_title").value.trim();
       const specsRaw = document.getElementById("sell_specs").value.trim();
@@ -1455,7 +1767,7 @@
         social: "SOC"
       };
 
-      const randomCode = prefixMap[cat] + "-" + Math.floor(400 + Math.random() * 599);
+      const randomCode = prefixMap[cat] + "-" + Math.floor(100 + Math.random() * 899);
       const specsList = specsRaw.split(",").map(s => s.trim()).filter(Boolean);
       if (specsList.length === 0) specsList.push("Alievizm Agency Aracı Güvənci");
 
@@ -1465,19 +1777,28 @@
         badge: badgeMap[cat],
         title: title,
         specs: specsList,
-        price: price
+        price: price,
+        media: [...pendingMediaFiles]
       };
 
-      const saved = JSON.parse(localStorage.getItem("alievizm_market_listings") || "[]");
-      saved.unshift(newListing);
-      localStorage.setItem("alievizm_market_listings", JSON.stringify(saved));
-      renderMarketplace();
+      sessionListings.unshift(newListing);
+      try {
+        const stored = JSON.parse(localStorage.getItem("alievizm_real_listings_v2") || "[]");
+        stored.unshift(newListing);
+        localStorage.setItem("alievizm_real_listings_v2", JSON.stringify(stored));
+      } catch (err) {
+        // Böyük video faylları localStorage limitini aşarsa cari sessiyada aktiv qalır
+      }
 
+      renderMarketplace();
       document.getElementById("sellSuccessBox").style.display = "block";
 
-      const waMsg = `Salam Alievizm Agency! Saytda yeni hesab elanı yerləşdirdim (Aracı satış üçün):\n• Kod: #${randomCode}\n• Kateqoriya: ${badgeMap[cat]}\n• Başlıq: ${title}\n• Qiymət: ${price} AZN\n• Satıcı Əlaqə: ${contact}`;
+      const mediaSummary = `${pendingMediaFiles.filter(m => m.type === "image").length} şəkil, ${pendingMediaFiles.filter(m => m.type === "video").length} video`;
+      const waMsg = `Salam Alievizm Agency! Saytda yeni hesab elanı yerləşdirdim (Aracı satış üçün):\n• Kod: #${randomCode}\n• Kateqoriya: ${badgeMap[cat]}\n• Başlıq: ${title}\n• Media: ${mediaSummary}\n• Qiymət: ${price} AZN\n• Satıcı Əlaqə: ${contact}`;
       window.open(`https://wa.me/${ESCROW_WA}?text=${encodeURIComponent(waMsg)}`, "_blank");
 
+      pendingMediaFiles = [];
+      renderMediaPreviews();
       e.target.reset();
     }
 
@@ -1784,4 +2105,4 @@
     setLanguage(currentLang);
   </script>
 </body>
-                                                                                              </html>
+  </html>
